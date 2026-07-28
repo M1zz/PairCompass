@@ -1,0 +1,77 @@
+import CoreLocation
+import Observation
+
+/// Thin observable wrapper around CLLocationManager.
+/// Publishes exactly what the compass needs: where I am, and where the phone points.
+@Observable
+final class LocationService: NSObject, CLLocationManagerDelegate {
+
+    private let manager = CLLocationManager()
+
+    private(set) var location: CLLocation?
+    /// Degrees clockwise from true north (falls back to magnetic north).
+    private(set) var heading: Double?
+    private(set) var headingAccuracy: Double?
+    private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
+
+    let isHeadingHardwareAvailable = CLLocationManager.headingAvailable()
+
+    var isAuthorized: Bool {
+        authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways
+    }
+
+    override init() {
+        super.init()
+        manager.delegate = self
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.distanceFilter = 3          // metres
+        manager.headingFilter = 1           // degrees
+        manager.headingOrientation = .portrait
+        authorizationStatus = manager.authorizationStatus
+    }
+
+    func requestAuthorization() {
+        guard authorizationStatus == .notDetermined else { return }
+        manager.requestWhenInUseAuthorization()
+    }
+
+    func start() {
+        guard isAuthorized else { return }
+        manager.startUpdatingLocation()
+        if isHeadingHardwareAvailable {
+            manager.startUpdatingHeading()
+        }
+    }
+
+    func stop() {
+        manager.stopUpdatingLocation()
+        manager.stopUpdatingHeading()
+    }
+
+    // MARK: - CLLocationManagerDelegate
+
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        authorizationStatus = manager.authorizationStatus
+        if isAuthorized { start() }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        guard let latest = locations.last, latest.horizontalAccuracy >= 0 else { return }
+        location = latest
+    }
+
+    func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
+        guard newHeading.headingAccuracy >= 0 else { return }
+        headingAccuracy = newHeading.headingAccuracy
+        heading = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
+    }
+
+    func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool {
+        true
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        // Transient CoreLocation errors are expected indoors; the UI already
+        // shows staleness, so there is nothing useful to surface here.
+    }
+}
