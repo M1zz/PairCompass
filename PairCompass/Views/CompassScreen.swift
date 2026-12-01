@@ -40,6 +40,12 @@ struct CompassScreen: View {
                 background
 
                 VStack(spacing: 14) {
+                    // Above the grey-out, never inside it: the one control that
+                    // has to stay live and legible when everything else dims.
+                    if model.isInGroup {
+                        sharingBar
+                    }
+
                     Group {
                         if isBlockedByPermission {
                             permissionState
@@ -63,19 +69,16 @@ struct CompassScreen: View {
             }
             .navigationTitle("나침반")
             .navigationBarTitleDisplayMode(.inline)
+            // The switch is not in a toolbar at all. `.bottomBar` shares its
+            // strip with the floating tab bar, which clipped the label to a
+            // sliver of green; the navigation bar clamps an item to a round
+            // glass capsule and truncated it to 「공」. It lives in the content.
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task { await model.refreshNow() }
                     } label: {
                         Image(systemName: "arrow.clockwise")
-                    }
-                }
-
-                if model.isInGroup {
-                    ToolbarItemGroup(placement: .bottomBar) {
-                        Spacer()
-                        powerButton
                     }
                 }
             }
@@ -100,14 +103,59 @@ struct CompassScreen: View {
         }
     }
 
+    // MARK: - 콕 찌르기
+
+    /// Sits under the readout rather than in the bottom toolbar: the bottom bar
+    /// shares its strip with the floating tab bar, which swallowed the label.
+    /// Here it also reads as what it is — an action aimed at the person the
+    /// readout is currently about — and it is tinted in that person's colour.
+    private func pokeButton(for member: AppModel.Member) -> some View {
+        // `now` is read so the countdown re-renders every second.
+        let _ = now
+        let remaining = model.pokeCooldownRemaining(slot: member.slot)
+
+        return Button {
+            #if canImport(UIKit)
+            UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+            #endif
+            Task { await model.sendPoke(to: member.slot) }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "hand.tap.fill")
+                if remaining > 0 {
+                    // A sent poke leaves the button counting down rather than
+                    // just going grey, so the silence reads as "it went".
+                    Text("보냈어요 · \(Int(remaining.rounded()))초")
+                        .monospacedDigit()
+                        .contentTransition(.numericText())
+                } else {
+                    Text("\(member.name) 콕 찌르기")
+                }
+            }
+            .font(.subheadline.weight(.medium))
+            .lineLimit(1)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(member.color.opacity(remaining > 0 ? 0.10 : 0.18)))
+            .foregroundStyle(remaining > 0 ? AnyShapeStyle(.secondary) : AnyShapeStyle(member.color))
+        }
+        .buttonStyle(.plain)
+        .disabled(remaining > 0)
+        .animation(.easeInOut(duration: 0.2), value: remaining > 0)
+        .accessibilityHint("상대 폰에 알림을 보내 나침반을 켜 달라고 합니다")
+    }
+
     // MARK: - The master switch
 
-    /// The master switch: a power button sitting at the trailing end of the
-    /// bottom toolbar, so it is always within thumb reach without floating
-    /// over the dial.
-    private var powerButton: some View {
+    /// The master switch — the first thing on the first screen, as a full-width
+    /// row rather than a toolbar item. Both toolbars mangle it: the bottom one
+    /// is shared with the floating tab bar, and the navigation bar clamps an
+    /// item to a round capsule and truncates the words. Here it has room to say
+    /// what it is, and it sits outside the grey-out so it stays readable and
+    /// coloured when the rest of the screen goes quiet.
+    private var sharingBar: some View {
         let isOn = model.isSharing
-        let accent: Color = isOn ? .green : .gray
+        let accent: Color = isOn ? .green : .secondary
 
         return Button {
             #if canImport(UIKit)
@@ -115,23 +163,50 @@ struct CompassScreen: View {
             #endif
             model.isSharing.toggle()
         } label: {
-            HStack(spacing: 7) {
+            HStack(spacing: 11) {
                 ZStack {
                     Circle()
-                        .fill(accent.opacity(isOn ? 0.25 : 0.10))
+                        .fill(isOn ? Color.green.opacity(0.22) : Color.gray.opacity(0.12))
                     Circle()
-                        .strokeBorder(accent.opacity(isOn ? 0.9 : 0.35), lineWidth: 1.5)
+                        .strokeBorder(isOn ? Color.green.opacity(0.85) : Color.gray.opacity(0.35),
+                                      lineWidth: 1.5)
                     Image(systemName: "power")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(accent)
+                        .font(.system(size: 15, weight: .bold))
                         .symbolEffect(.pulse, isActive: isOn)
                 }
-                .frame(width: 30, height: 30)
+                .frame(width: 32, height: 32)
+                .foregroundStyle(isOn ? Color.green : Color.gray)
 
-                Text(isOn ? "공유 중" : "중지됨")
-                    .font(.footnote.weight(.semibold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(isOn ? "공유 중" : "공유 중지됨")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(accent)
+                    Text(subtitle(isOn: isOn))
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 0)
+
+                Text(isOn ? "끄기" : "켜기")
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(accent)
+                    .padding(.horizontal, 11)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(accent.opacity(0.16)))
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(isOn ? Color.green.opacity(0.10) : Color.gray.opacity(0.10))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(isOn ? Color.green.opacity(0.35) : Color.gray.opacity(0.25),
+                                  lineWidth: 1)
+            )
         }
         .buttonStyle(PowerButtonStyle())
         .accessibilityLabel("내 위치 공유")
@@ -155,7 +230,7 @@ struct CompassScreen: View {
         ContentUnavailableView {
             Label("공유가 꺼져 있습니다", systemImage: "pause.circle")
         } description: {
-            Text("오른쪽 아래 전원 버튼을 다시 켜면\n서로의 화살표가 바로 되살아납니다.")
+            Text("맨 위 공유 버튼을 다시 켜면\n서로의 화살표가 바로 되살아납니다.")
         }
     }
 
@@ -201,8 +276,7 @@ struct CompassScreen: View {
                 color: member.color,
                 isFocused: member.slot == model.focusedMember?.slot,
                 isStale: member.snapshot.isStale,
-                isPrecise: member.isPrecise,
-                label: member.bestDistance.map(shortDistance)
+                isPrecise: member.isPrecise
             )
         }
     }
@@ -335,6 +409,19 @@ struct CompassScreen: View {
                 }
 
                 trendLabel(for: member)
+
+                pokeButton(for: member)
+                    .padding(.top, 4)
+
+                // A poke that could not be sent has to say so here, next to the
+                // button that was pressed — not only in the 그룹 탭.
+                if let error = model.pokeError {
+                    Text(error)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .multilineTextAlignment(.center)
+                        .transition(.opacity)
+                }
             }
         }
     }

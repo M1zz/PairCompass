@@ -12,7 +12,12 @@ final class AppModel {
     let ranging = NearbyRangingService()
     let beacons = BeaconProximityService()
     let altitude = AltitudeService()
-    private let cloudKit = CloudKitSyncService()
+    let push = PushService.shared
+    /// Built on first use, so demo mode never touches CloudKit at all — the
+    /// app has to be usable before a container has been set up.
+    /// `@ObservationIgnored` keeps it a real stored property so `lazy` is legal —
+    /// the transport is never read as observable state anyway.
+    @ObservationIgnored private lazy var cloudKit = CloudKitSyncService()
     private let demo = DemoSyncService()
 
     private var service: BeaconSyncService { isDemoMode ? demo : cloudKit }
@@ -33,7 +38,12 @@ final class AppModel {
 
     /// My seat, 1...4. Zero while I have not claimed one.
     private(set) var mySlot: Int {
-        didSet { defaults.set(mySlot, forKey: Key.mySlot) }
+        didSet {
+            defaults.set(mySlot, forKey: Key.mySlot)
+            // A push only carries who sent it; the seat it was addressed to is
+            // implied by the subscription, so the receiver has to know its own.
+            push.mySlot = mySlot
+        }
     }
 
     var isSharing: Bool {
@@ -91,6 +101,11 @@ final class AppModel {
     private(set) var syncStatus: SyncStatus = .idle
     private(set) var lastPublishAt: Date?
     private(set) var lastFetchAt: Date?
+
+    /// When each seat was last poked, so the button can go quiet for a while.
+    private(set) var lastPokeSentAt: [Int: Date] = [:]
+    /// Why the last poke or subscription failed, for the 그룹 탭.
+    private(set) var pokeError: String?
 
     /// Stands in for the magnetometer on hardware that has none (the Simulator).
     /// The compass screen lets you drag the dial to change it.
@@ -159,6 +174,9 @@ final class AppModel {
     private var lastPublishedCoordinate: CLLocationCoordinate2D?
     private var previousDistances: [Int: CLLocationDistance] = [:]
     private var trends: [Int: DistanceTrend] = [:]
+    /// The group and seat the live poke subscription was built for, so it is
+    /// only rebuilt when one of them actually changes.
+    private var pokeSubscriptionKey: String?
     /// Per-seat barometer offset, learned while standing next to each other.
     private var pressureBias: [Int: Double] = [:]
 
@@ -204,6 +222,11 @@ final class AppModel {
         demo.scenario = demoScenario
         demo.memberCount = demoMemberCount
         demo.anchorProvider = { [weak self] in self?.myCoordinate }
+
+        // A stored property assignment does not run `didSet`, so the seat has
+        // to be handed over by hand the first time.
+        push.mySlot = mySlot
+        push.onPokeOpened = { [weak self] poke in self?.handleOpenedPoke(poke) }
     }
 
     // MARK: - Derived values used by the compass
@@ -301,6 +324,11 @@ final class AppModel {
         location.requestAuthorization()
         location.start()
         altitude.start()
+        push.clearBadge()
+        // A tap that cold-launched the app arrives before this model exists, so
+        // the poke waits in the buffer until there is somebody to act on it.
+        if let poke = push.openedPoke { handleOpenedPoke(poke) }
+        Task { await push.refreshAuthorizationStatus() }
         guard loop == nil else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled {
@@ -382,6 +410,8 @@ final class AppModel {
 
     func leaveGroup() async {
         await withdraw()
+        // Otherwise a group I have left keeps ringing this phone.
+        try? await service.unsubscribeFromPokes()
         groupCode = ""
         mySlot = 0
         resetLiveState()
@@ -397,6 +427,90 @@ final class AppModel {
     func refreshNow() async {
         await publishIfNeeded(force: true)
         await fetchGroup()
+        await refreshPokeSubscription()
+    }
+
+    // MARK: - 콕 찌르기
+
+    /// How long a seat stays un-pokeable after being poked. The group code is
+    /// the only secret here, so anyone holding it can ring somebody's phone —
+    /// a cooldown is the difference between a nudge and a doorbell prank.
+    let pokeCooldown: TimeInterval = 60
+
+    func pokeCooldownRemaining(slot: Int) -> TimeInterval {
+        guard let last = lastPokeSentAt[slot] else { return 0 }
+        return max(0, pokeCooldown - Date().timeIntervalSince(last))
+    }
+
+    func canPoke(slot: Int) -> Bool {
+        isInGroup && pokeCooldownRemaining(slot: slot) == 0
+    }
+
+    /// Rings one member's phone even though their app is closed. Works whether
+    /// or not *I* am sharing: "where are you" is exactly the question you ask
+    /// when the compass has nothing to show yet.
+    func sendPoke(to slot: Int) async {
+        guard canPoke(slot: slot) else { return }
+        // The demo answers with a notification to this very phone, so it needs
+        // my own permission. A real poke does not — that is the recipient's.
+        if isDemoMode, push.authorizationStatus == .notDetermined {
+            await push.requestAuthorization()
+        }
+        let poke = Poke(groupCode: groupCode,
+                        fromSlot: mySlot,
+                        toSlot: slot,
+                        fromName: displayName.isEmpty ? "친구" : displayName,
+                        sentAt: Date())
+        // Start the cooldown before the round trip, so an impatient double tap
+        // cannot send two.
+        lastPokeSentAt[slot] = Date()
+        do {
+            try await service.sendPoke(poke)
+            pokeError = nil
+        } catch {
+            lastPokeSentAt[slot] = nil
+            pokeError = error.localizedDescription
+        }
+    }
+
+    /// Somebody poked me and I tapped the banner. The useful reply is not a
+    /// message — it is becoming findable — so this turns sharing on, pins the
+    /// person who asked, and fetches at once.
+    private func handleOpenedPoke(_ poke: Poke) {
+        guard poke.groupCode.uppercased() == groupCode.uppercased() else { return }
+        push.openedPoke = nil
+        if !isSharing { isSharing = true }
+        if GroupSlot.all.contains(poke.fromSlot) { focusedSlot = poke.fromSlot }
+        Task { await refreshNow() }
+    }
+
+    /// Asks for notification permission, then stands up the subscription. Called
+    /// from the 그룹 탭 rather than at launch: a permission sheet on first run,
+    /// before the app has explained itself, is the fastest way to get refused.
+    func enablePokes() async {
+        await push.requestAuthorization()
+        await refreshPokeSubscription()
+    }
+
+    /// Idempotent, and cheap when nothing changed — so the loop can just call it.
+    private func refreshPokeSubscription() async {
+        guard isInGroup, !isDemoMode, push.isAuthorized else { return }
+        let key = "\(groupCode)-\(mySlot)"
+        guard pokeSubscriptionKey != key else { return }
+        do {
+            try await service.subscribeToPokes(groupCode: groupCode, slot: mySlot)
+            pokeSubscriptionKey = key
+            pokeError = nil
+        } catch {
+            // Not worth failing anything over: the 그룹 탭 reports it and the
+            // next tick tries again.
+            pokeError = error.localizedDescription
+        }
+    }
+
+    /// True when a poke sent to this phone would actually arrive.
+    var canReceivePokes: Bool {
+        isDemoMode ? push.isAuthorized : (push.canReceivePokes && pokeSubscriptionKey != nil)
     }
 
     // MARK: - Demo
@@ -432,6 +546,9 @@ final class AppModel {
     // MARK: - The loop
 
     private func tick() async {
+        // The subscription is outside the sharing guard on purpose: being
+        // pokeable is exactly what you want while you are *not* sharing.
+        await refreshPokeSubscription()
         guard isSharing else { return }
         await publishIfNeeded(force: false)
         await fetchGroup()
@@ -536,6 +653,9 @@ final class AppModel {
         previousDistances = [:]
         trends = [:]
         pressureBias = [:]
+        lastPokeSentAt = [:]
+        // Forces the subscription to be rebuilt for whatever group comes next.
+        pokeSubscriptionKey = nil
         lastPublishedCoordinate = nil
         lastFetchAt = nil
         ranging.stopAll()
@@ -695,9 +815,14 @@ final class AppModel {
         ranging.prepare(peerSlots: nearbySlots)
         for snapshot in others where nearbySlots.contains(snapshot.slot) {
             // They publish one token per seat; the one addressed to my seat is mine.
-            if let token = snapshot.nearbyTokens[mySlot] {
-                ranging.connect(peerSlot: snapshot.slot, tokenData: token)
-            }
+            guard let token = snapshot.nearbyTokens[mySlot] else { continue }
+            // Extended range reaches much further but reports distance only, so
+            // it is worth having while still far apart and actively harmful for
+            // the last few metres, where the arrow is the whole point. Both
+            // phones decide from the same pair of coordinates, so they agree.
+            let mapDistance = Geo.distance(from: me, to: snapshot.coordinate)
+            let mode = ranging.preferredMode(forPeerSlot: snapshot.slot, mapDistance: mapDistance)
+            ranging.connect(peerSlot: snapshot.slot, tokenData: token, mode: mode)
         }
     }
 }

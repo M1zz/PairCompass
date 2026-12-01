@@ -26,6 +26,9 @@ struct GroupScreen: View {
                 } else {
                     joinSection(model: model)
                 }
+                if model.isInGroup {
+                    pokeSection(model: model)
+                }
                 demoSection(model: model)
                 precisionSection
                 privacySection
@@ -221,6 +224,15 @@ struct GroupScreen: View {
                     }
                     .tint(member.color)
                 }
+                .swipeActions(edge: .trailing) {
+                    Button {
+                        Task { await model.sendPoke(to: member.slot) }
+                    } label: {
+                        Label("콕 찌르기", systemImage: "hand.tap.fill")
+                    }
+                    .tint(.orange)
+                    .disabled(!model.canPoke(slot: member.slot))
+                }
             }
 
             if model.members.isEmpty {
@@ -359,6 +371,44 @@ struct GroupScreen: View {
 
     // MARK: - Static info
 
+    /// 콕 찌르기 is the one feature that reaches somebody whose app is closed,
+    /// so it is also the one that needs a permission the rest of the app does
+    /// not — asked for here, in context, rather than on first launch.
+    private func pokeSection(model: AppModel) -> some View {
+        Section {
+            if model.canReceivePokes {
+                Label("콕 찌르기를 받을 수 있습니다", systemImage: "bell.badge")
+                    .foregroundStyle(.green)
+            } else if model.push.isAuthorized {
+                Label("알림은 허용됐지만 아직 등록 중입니다", systemImage: "clock")
+                    .foregroundStyle(.secondary)
+            } else {
+                Button {
+                    Task { await model.enablePokes() }
+                } label: {
+                    Label("알림 켜고 콕 찌르기 받기", systemImage: "bell")
+                }
+            }
+
+            if let error = model.pokeError {
+                Label(error, systemImage: "exclamationmark.triangle")
+                    .foregroundStyle(.orange)
+                    .font(.footnote)
+            }
+
+            if model.isDemoMode {
+                Label("데모에서는 3초 뒤 상대가 찌른 것처럼 알림이 돌아옵니다",
+                      systemImage: "theatermasks")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("콕 찌르기")
+        } footer: {
+            Text("멤버를 왼쪽으로 밀거나, 나침반 화면에서 거리 아래에 뜨는 버튼을 누르면 그 사람 폰에 알림이 뜹니다 — 앱이 꺼져 있어도 갑니다. 신호가 끊긴 사람은 나침반 위쪽 이름표를 탭해 고정한 뒤 찌르거나, 여기 목록에서 밀면 됩니다. 거리와는 상관없습니다. 인터넷을 타는 메시지라서 바로 옆이든 다른 도시든 똑같이 도착합니다. 한 사람당 1분에 한 번만 보낼 수 있고, 받는 쪽도 앱을 한 번은 열어 이 그룹에 들어와 있어야 합니다. 무음이나 집중 모드는 뚫지 못하니 급한 연락에는 쓰지 마세요.")
+        }
+    }
+
     private var precisionSection: some View {
         Section {
             Label(model.ranging.isSupported
@@ -366,9 +416,23 @@ struct GroupScreen: View {
                   : "이 기기에는 UWB 칩이 없어 GPS로만 안내합니다",
                   systemImage: model.ranging.isSupported ? "dot.radiowaves.left.and.right" : "location.circle")
 
+            if model.ranging.isSupported && !model.ranging.supportsDirection {
+                Label("이 기기는 UWB 거리만 재고 방향은 재지 못합니다",
+                      systemImage: "exclamationmark.circle")
+                    .foregroundStyle(.orange)
+            }
+
             if model.ranging.supportsExtendedDistance {
-                Label("확장 거리 측정 지원 — 상대도 같은 세대면 훨씬 멀리서부터 정밀해집니다",
+                Label("확장 거리 측정 지원 — 멀리 있을 때만 켜집니다 (거리만, 방향 없음)",
                       systemImage: "arrow.left.and.right")
+            }
+
+            // The field-test panel. Without this, "왜 화살표가 안 뜨지" has no
+            // answer on a real device: every interesting state is invisible.
+            ForEach(model.members) { member in
+                if let link = model.ranging.diagnostics[member.slot] {
+                    uwbLinkRow(member: member, link: link)
+                }
             }
 
             if let reason = model.beacons.unavailableReason {
@@ -383,7 +447,64 @@ struct GroupScreen: View {
         } header: {
             Text("근거리 정밀 찾기")
         } footer: {
-            Text("멀리 있을 때는 GPS로 방향과 거리를 계산하고, 가까워지면 UWB(초광대역) 신호로 바꿔 cm 단위 거리와 방향을 보여 줍니다. UWB는 iPhone 11 이후 모델끼리 동작하고, iPhone 15 Pro 이후의 확장 거리 측정을 쓰면 훨씬 먼 거리부터 잡힙니다. UWB가 없는 기기끼리는 블루투스로 거리만 대략 잽니다 — 방향은 알 수 없고 '바로 옆 / 가까움 / 멂' 수준이며, 몸이나 벽에 가려지면 값이 크게 흔들립니다. 세 방식 모두 두 기기 모두 앱이 켜져 있어야 합니다.")
+            Text("멀리 있을 때는 GPS로 방향과 거리를 계산하고, 가까워지면 UWB(초광대역) 신호로 바꿔 cm 단위 거리와 방향을 보여 줍니다. UWB는 iPhone 11 이후 모델끼리 동작합니다. 확장 거리 측정(iPhone 15 Pro 이후)은 훨씬 멀리까지 닿지만 거리만 알려 주고 방향은 주지 않기 때문에, 60m 밖에서만 켜고 40m 안으로 들어오면 방향이 나오는 일반 모드로 되돌립니다. 방향은 폰 뒷면이 향하는 쪽 좌우 약 60° 안에서만 잡히니, 화살표가 없으면 폰을 천천히 돌려 보세요. UWB가 없는 기기끼리는 블루투스로 거리만 대략 잽니다 — 방향은 알 수 없고 몸이나 벽에 가려지면 값이 크게 흔들립니다. 세 방식 모두 두 기기 모두 앱이 켜져 있어야 합니다.")
+        }
+    }
+
+    /// One line per peer link: what the radio is doing, and why there is or is
+    /// not an arrow. Written for a field test, where nothing else is visible.
+    private func uwbLinkRow(member: AppModel.Member,
+                            link: NearbyRangingService.LinkDiagnostics) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(member.color)
+                    .frame(width: 8, height: 8)
+                Text(member.name)
+                Spacer()
+                Text(link.mode == .extended ? "확장 거리" : "정밀")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            Text(Self.linkStateText(link))
+                .font(.caption)
+                .foregroundStyle(Self.linkStateColor(link))
+            if let error = link.lastError {
+                Text(error)
+                    .font(.caption2)
+                    .foregroundStyle(.orange)
+            }
+        }
+    }
+
+    private static func linkStateText(_ link: NearbyRangingService.LinkDiagnostics) -> String {
+        switch link.state {
+        case .idle:
+            return "대기 중"
+        case .waitingForToken:
+            return "상대의 UWB 토큰을 기다리는 중 — 최대 1분쯤 걸립니다"
+        case .connecting:
+            return "연결 중"
+        case .ranging(let hasDirection):
+            if hasDirection { return "거리와 방향을 재고 있습니다" }
+            // The distinction that cost a field test to find: extended mode
+            // never reports direction, so this is not a "point it that way" hint.
+            return link.mode == .extended
+                ? "거리만 재는 중 — 확장 거리 모드에는 방향이 없습니다"
+                : "거리만 재는 중 — 폰 뒷면을 상대 쪽으로 돌려 보세요"
+        case .lost(let reason):
+            return reason
+        }
+    }
+
+    private static func linkStateColor(_ link: NearbyRangingService.LinkDiagnostics) -> Color {
+        switch link.state {
+        case .ranging(let hasDirection):
+            return hasDirection ? .green : .orange
+        case .lost:
+            return .orange
+        default:
+            return .secondary
         }
     }
 

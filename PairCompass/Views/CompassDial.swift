@@ -14,12 +14,33 @@ struct CompassDial: View {
         var isFocused: Bool
         var isStale: Bool
         var isPrecise: Bool
-        var label: String?
     }
 
     var dialRotation: Double
     var needles: [Needle]
     var isAligned: Bool
+
+    /// The dial is three concentric rings that must never touch, all as a
+    /// fraction of the dial's diameter:
+    ///
+    ///   .42 ┄ tick marks
+    ///   .36 ┄ 북 동 남 서
+    ///   .30 ┄ arrows start here and point outward
+    ///
+    /// Before this the arrows reached .43 and sat straight on top of the
+    /// letters, which is why the focused one kept swallowing 남.
+    ///
+    /// The arrows carry no numbers. Distance is already on the chips above the
+    /// dial (every member) and in the big readout below it (the focused one);
+    /// a third copy on the needle itself only crossed the arrow it belonged to.
+    private enum Ring {
+        static let ticks: CGFloat = 0.42
+        static let cardinals: CGFloat = 0.36
+        static let needleTip: CGFloat = 0.30
+        static let unfocusedNeedleTip: CGFloat = 0.255
+        /// Tails stop just short of the middle so three of them do not knot up.
+        static let hub: CGFloat = 0.02
+    }
 
     var body: some View {
         GeometryReader { proxy in
@@ -72,16 +93,22 @@ struct CompassDial: View {
                     .fill(Color.white.opacity(isCardinal ? 0.9 : (isMajor ? 0.45 : 0.18)))
                     .frame(width: isCardinal ? 3 : 1.5,
                            height: size * (isCardinal ? 0.055 : (isMajor ? 0.04 : 0.025)))
-                    .offset(y: -size * 0.42)
+                    .offset(y: -size * Ring.ticks)
                     .rotationEffect(.degrees(Double(index) * 5))
             }
 
             ForEach(Array(["북", "동", "남", "서"].enumerated()), id: \.offset) { item in
+                let placement = Double(item.offset) * 90
                 Text(item.element)
-                    .font(.system(size: size * 0.075, weight: .bold, design: .rounded))
+                    .font(.system(size: size * 0.062, weight: .bold, design: .rounded))
                     .foregroundStyle(item.offset == 0 ? Color.red.opacity(0.9) : Color.white.opacity(0.7))
-                    .offset(y: -size * 0.335)
-                    .rotationEffect(.degrees(Double(item.offset) * 90))
+                    // Undo both the letter's own placement and the bezel spin,
+                    // so it stays upright on screen. Rotating Hangul with the
+                    // ring turns 동 into 「애」 and 남 into 「무」 — a Latin
+                    // compass rose gets away with this and a Korean one cannot.
+                    .rotationEffect(.degrees(-placement - dialRotation))
+                    .offset(y: -size * Ring.cardinals)
+                    .rotationEffect(.degrees(placement))
             }
         }
     }
@@ -90,11 +117,14 @@ struct CompassDial: View {
         let color = needle.isStale ? Color.gray : needle.color
         let scale = needle.isFocused ? 1.0 : 0.62
         let glow = needle.isFocused && isAligned ? 18.0 : 7.0
+        let tip = needle.isFocused ? Ring.needleTip : Ring.unfocusedNeedleTip
+        let head = 0.155 * scale
+        let tail = max(tip - head - Ring.hub, 0.04)
 
         return VStack(spacing: 0) {
             ZStack {
                 Image(systemName: "location.north.fill")
-                    .font(.system(size: size * 0.16 * scale, weight: .black))
+                    .font(.system(size: size * head, weight: .black))
                     .foregroundStyle(color)
                     .shadow(color: color.opacity(needle.isFocused ? 0.55 : 0.3), radius: glow)
 
@@ -106,35 +136,28 @@ struct CompassDial: View {
                 }
             }
 
-            if let label = needle.label {
-                Text(label)
-                    .font(.system(size: size * 0.045, weight: .semibold, design: .rounded))
-                    .foregroundStyle(color.opacity(needle.isFocused ? 1 : 0.75))
-                    // The arrow column is narrow; without this the label truncates.
-                    .fixedSize()
-                    .rotationEffect(.degrees(-needle.rotation))
-                    .padding(.top, size * 0.008)
-            }
-
             Capsule()
                 .fill(
                     LinearGradient(colors: [color.opacity(0.85), color.opacity(0.03)],
                                    startPoint: .top,
                                    endPoint: .bottom)
                 )
-                .frame(width: size * 0.018 * scale, height: size * 0.18 * scale)
+                .frame(width: size * 0.018 * scale, height: size * tail)
 
             Spacer(minLength: 0)
         }
-        .frame(height: size * (needle.isFocused ? 0.86 : 0.7))
+        // The frame is centred, so half its height is where the arrow tip sits.
+        .frame(height: size * tip * 2)
         .opacity(needle.isStale ? 0.5 : 1)
     }
 
     private func topMarker(size: CGFloat) -> some View {
         Triangle()
             .fill(Color.white.opacity(0.85))
-            .frame(width: size * 0.045, height: size * 0.035)
-            .offset(y: -size * 0.5 - size * 0.03)
+            .frame(width: size * 0.04, height: size * 0.03)
+            // Just clear of the rim. Any further out and it crowds the member
+            // chips sitting above the dial.
+            .offset(y: -size * 0.5 - size * 0.018)
     }
 }
 
@@ -154,11 +177,12 @@ struct Triangle: Shape {
         dialRotation: -30,
         needles: [
             .init(id: 2, rotation: 65, color: GroupSlot.color(for: 2),
-                  isFocused: true, isStale: false, isPrecise: false, label: "220m"),
-            .init(id: 3, rotation: 190, color: GroupSlot.color(for: 3),
-                  isFocused: false, isStale: false, isPrecise: true, label: "8m"),
-            .init(id: 4, rotation: 300, color: GroupSlot.color(for: 4),
-                  isFocused: false, isStale: true, isPrecise: false, label: "1.2km"),
+                  isFocused: true, isStale: false, isPrecise: false),
+            // Deliberately almost on top of the focused one — the tightest case.
+            .init(id: 3, rotation: 72, color: GroupSlot.color(for: 3),
+                  isFocused: false, isStale: false, isPrecise: true),
+            .init(id: 4, rotation: 180, color: GroupSlot.color(for: 4),
+                  isFocused: false, isStale: true, isPrecise: false),
         ],
         isAligned: false
     )

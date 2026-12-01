@@ -2,6 +2,10 @@ import SwiftUI
 
 @main
 struct PairCompassApp: App {
+    /// Only there so the notification-centre delegate and APNs registration are
+    /// in place before the first scene — a poke that cold-launches the app has
+    /// to land somewhere. See `PushService`.
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var scenePhase
 

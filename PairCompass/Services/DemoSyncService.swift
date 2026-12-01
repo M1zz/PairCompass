@@ -120,6 +120,27 @@ final class DemoSyncService: BeaconSyncService {
         storage[key(groupCode, slot)] = nil
     }
 
+    // MARK: - Pokes
+
+    /// There is nobody on the other end, so the demo pokes *back*: a local
+    /// notification a couple of seconds later, as if an imaginary member had
+    /// answered. Enough to see the banner, the sound and the tap-through
+    /// without CloudKit, a paid account or a second phone.
+    func sendPoke(_ poke: Poke) async throws {
+        let name = Self.names.first ?? "지훈"
+        // Deliberately not `try?`: if the notification cannot be shown, the
+        // caller has to know, or the button reports a send that never happened.
+        try await PushService.scheduleLocalPoke(fromName: name,
+                                                fromSlot: poke.toSlot,
+                                                groupCode: poke.groupCode,
+                                                after: 3)
+    }
+
+    /// Demo mode never reaches the network, so there is nothing to subscribe to.
+    func subscribeToPokes(groupCode: String, slot: Int) async throws {}
+
+    func unsubscribeFromPokes() async throws {}
+
     // MARK: - The imaginary members
 
     private func key(_ code: String, _ slot: Int) -> String {

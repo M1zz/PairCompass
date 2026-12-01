@@ -1,0 +1,6 @@
+/* The poke push. CloudKit fills %@ in from the Poke record's own `fromName`
+   field, which is why the text lives here instead of being composed by a
+   server: there is no server. `en` is the development region and the only one
+   the project declares, so every device falls back to these strings. */
+"POKE_TITLE" = "콕 찔렀어요";
+"POKE_BODY" = "%@님이 지금 어디냐고 물어요. 나침반을 켜 주세요.";
