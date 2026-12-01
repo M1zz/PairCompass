@@ -13,12 +13,15 @@ struct CompassDial: View {
         var color: Color
         var isFocused: Bool
         var isStale: Bool
-        var isPrecise: Bool
     }
 
     var dialRotation: Double
     var needles: [Needle]
+    /// I am turned towards the focused member.
     var isAligned: Bool
+    /// …and they are turned towards me. The whole dial lights up.
+    var isMutual: Bool = false
+    var mutualColor: Color = .orange
 
     /// The dial is three concentric rings that must never touch, all as a
     /// fraction of the dial's diameter:
@@ -47,6 +50,16 @@ struct CompassDial: View {
             let size = min(proxy.size.width, proxy.size.height)
 
             ZStack {
+                if isMutual {
+                    Circle()
+                        .strokeBorder(mutualColor, lineWidth: size * 0.012)
+                        .shadow(color: mutualColor.opacity(0.9), radius: size * 0.06)
+                        .phaseAnimator([0.55, 1.0]) { ring, glow in
+                            ring.opacity(glow)
+                        } animation: { _ in .easeInOut(duration: 1.1) }
+                        .transition(.opacity)
+                }
+
                 bezel(size: size)
                     .rotationEffect(.degrees(dialRotation))
 
@@ -97,7 +110,7 @@ struct CompassDial: View {
                     .rotationEffect(.degrees(Double(index) * 5))
             }
 
-            ForEach(Array(["북", "동", "남", "서"].enumerated()), id: \.offset) { item in
+            ForEach(Array(Self.cardinals.enumerated()), id: \.offset) { item in
                 let placement = Double(item.offset) * 90
                 Text(item.element)
                     .font(.system(size: size * 0.062, weight: .bold, design: .rounded))
@@ -113,6 +126,10 @@ struct CompassDial: View {
         }
     }
 
+    private static var cardinals: [String] {
+        [String(localized: "북"), String(localized: "동"), String(localized: "남"), String(localized: "서")]
+    }
+
     private func needle(_ needle: Needle, size: CGFloat) -> some View {
         let color = needle.isStale ? Color.gray : needle.color
         let scale = needle.isFocused ? 1.0 : 0.62
@@ -122,19 +139,10 @@ struct CompassDial: View {
         let tail = max(tip - head - Ring.hub, 0.04)
 
         return VStack(spacing: 0) {
-            ZStack {
-                Image(systemName: "location.north.fill")
-                    .font(.system(size: size * head, weight: .black))
-                    .foregroundStyle(color)
-                    .shadow(color: color.opacity(needle.isFocused ? 0.55 : 0.3), radius: glow)
-
-                // A ring marks an arrow that UWB is driving rather than GPS.
-                if needle.isPrecise {
-                    Circle()
-                        .strokeBorder(color.opacity(0.9), lineWidth: size * 0.006)
-                        .frame(width: size * 0.19 * scale, height: size * 0.19 * scale)
-                }
-            }
+            Image(systemName: "location.north.fill")
+                .font(.system(size: size * head, weight: .black))
+                .foregroundStyle(color)
+                .shadow(color: color.opacity(needle.isFocused ? 0.55 : 0.3), radius: glow)
 
             Capsule()
                 .fill(
@@ -177,14 +185,13 @@ struct Triangle: Shape {
         dialRotation: -30,
         needles: [
             .init(id: 2, rotation: 65, color: GroupSlot.color(for: 2),
-                  isFocused: true, isStale: false, isPrecise: false),
-            // Deliberately almost on top of the focused one — the tightest case.
-            .init(id: 3, rotation: 72, color: GroupSlot.color(for: 3),
-                  isFocused: false, isStale: false, isPrecise: true),
+                  isFocused: true, isStale: false),
             .init(id: 4, rotation: 180, color: GroupSlot.color(for: 4),
-                  isFocused: false, isStale: true, isPrecise: false),
+                  isFocused: false, isStale: true),
         ],
-        isAligned: false
+        isAligned: true,
+        isMutual: true,
+        mutualColor: GroupSlot.color(for: 2)
     )
     .padding(40)
     .background(Color.black)

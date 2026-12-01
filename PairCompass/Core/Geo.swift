@@ -19,7 +19,16 @@ enum Geo {
         return delta
     }
 
+    /// How far off an on-screen angle is from straight ahead, 0...180.
+    static func offAxis(_ screenAngle: Double) -> Double {
+        let angle = normalized(screenAngle)
+        return min(angle, 360 - angle)
+    }
+
     /// Initial great-circle bearing, in degrees clockwise from true north.
+    ///
+    /// Two people who each follow this bearing are facing each other along the
+    /// shortest line over the Earth — which is the whole idea of the app.
     static func bearing(from origin: CLLocationCoordinate2D,
                         to destination: CLLocationCoordinate2D) -> Double {
         let lat1 = origin.latitude * .pi / 180
@@ -46,7 +55,6 @@ enum Geo {
         let lon2 = lon1 + atan2(sin(theta) * sin(angular) * cos(lat1),
                                 cos(angular) - sin(lat1) * sin(lat2))
 
-        // Keep the longitude in -180...180 after the addition.
         let degrees = lon2 * 180 / .pi
         let wrapped = (degrees + 540).truncatingRemainder(dividingBy: 360) - 180
         return CLLocationCoordinate2D(latitude: lat2 * 180 / .pi, longitude: wrapped)
@@ -59,30 +67,27 @@ enum Geo {
         return a.distance(from: b)
     }
 
+    /// Snaps a coordinate to a grid of about 500 m before it is shared.
+    ///
+    /// Facing someone needs a direction, not an address. Once two people are a
+    /// few kilometres apart, half a kilometre moves the arrow by a few degrees
+    /// at most, and across a city or an ocean it moves it by nothing at all —
+    /// so the exact spot never has to leave the phone.
+    static func blurred(_ coordinate: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
+        let step = 0.005
+        func snap(_ value: Double) -> Double { (value / step).rounded() * step }
+        return CLLocationCoordinate2D(latitude: snap(coordinate.latitude),
+                                      longitude: snap(coordinate.longitude))
+    }
+
+    /// Below this the blurred positions cannot give a trustworthy direction.
+    static let blurRadius: CLLocationDistance = 1_500
+
+    /// "1,150 km" / "800 m", in the reader's own number format and units.
     static func formattedDistance(_ meters: CLLocationDistance) -> String {
-        if meters < 1_000 { return "\(Int(meters.rounded()))" }
-        if meters < 10_000 { return String(format: "%.2f", meters / 1_000) }
-        return String(format: "%.1f", meters / 1_000)
-    }
-
-    static func distanceUnit(_ meters: CLLocationDistance) -> String {
-        meters < 1_000 ? "m" : "km"
-    }
-
-    /// Korean 8-point compass label for an absolute bearing.
-    static func compassPoint(for degrees: Double) -> String {
-        let names = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"]
-        let index = Int((normalized(degrees) + 22.5) / 45) % 8
-        return names[index]
-    }
-
-    /// "방금 전" / "3분 전" style relative label.
-    static func freshnessLabel(for date: Date, now: Date = Date()) -> String {
-        let seconds = Int(now.timeIntervalSince(date))
-        if seconds < 10 { return "방금 전" }
-        if seconds < 60 { return "\(seconds)초 전" }
-        if seconds < 3_600 { return "\(seconds / 60)분 전" }
-        if seconds < 86_400 { return "\(seconds / 3_600)시간 전" }
-        return "\(seconds / 86_400)일 전"
+        let measurement = Measurement(value: meters, unit: UnitLength.meters)
+        return measurement.formatted(.measurement(width: .abbreviated,
+                                                  usage: .road,
+                                                  numberFormatStyle: .number.precision(.fractionLength(0))))
     }
 }

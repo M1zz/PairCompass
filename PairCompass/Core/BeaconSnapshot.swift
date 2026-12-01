@@ -2,7 +2,7 @@ import CloudKit
 import CoreLocation
 import Foundation
 
-/// One member's last known position inside a group.
+/// One member's last known position, and whom they are facing right now.
 /// This is the only payload that ever travels between the phones.
 ///
 /// A group is four fixed seats, so a record name is derivable
@@ -15,16 +15,12 @@ struct BeaconSnapshot: Equatable, Identifiable {
     /// Stable per install, so a member can reclaim their own seat after a restart.
     var memberID: String
     var displayName: String
+    /// Deliberately blurred before it leaves the phone — see `Geo.blurred`.
     var latitude: CLLocationDegrees
     var longitude: CLLocationDegrees
-    var horizontalAccuracy: CLLocationDistance
     var updatedAt: Date
-    /// Barometric pressure in kilopascals — how "same floor or not" is decided.
-    /// Nil on hardware without a barometer, or when Motion access is off.
-    var pressureKPa: Double?
-    /// NearbyInteraction discovery tokens, one per peer seat, keyed by that seat.
-    /// Empty on devices without UWB.
-    var nearbyTokens: [Int: Data]
+    /// The member this person is turned towards at `updatedAt`, if anyone.
+    var facingMemberID: String?
 
     var id: String { "\(groupCode)-\(slot)" }
 
@@ -32,10 +28,9 @@ struct BeaconSnapshot: Equatable, Identifiable {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
     }
 
-    /// A beacon that has not been refreshed in a while is shown as "stale"
-    /// so the needle is never silently trusted.
+    /// Nobody has refreshed this in a while: the arrow is drawn grey.
     var isStale: Bool {
-        Date().timeIntervalSince(updatedAt) > 120
+        Date().timeIntervalSince(updatedAt) > 180
     }
 
     /// After this long the seat is treated as abandoned and can be reused.
@@ -43,25 +38,28 @@ struct BeaconSnapshot: Equatable, Identifiable {
         Date().timeIntervalSince(updatedAt) > 900
     }
 
+    /// True while this person is turned towards `memberID`. A facing phone
+    /// republishes every few seconds, so an old record means they turned away
+    /// or closed the app.
+    func isFacing(_ memberID: String) -> Bool {
+        facingMemberID == memberID && Date().timeIntervalSince(updatedAt) < 12
+    }
+
     init(groupCode: String,
          slot: Int,
          memberID: String,
          displayName: String,
          coordinate: CLLocationCoordinate2D,
-         horizontalAccuracy: CLLocationDistance,
          updatedAt: Date,
-         pressureKPa: Double? = nil,
-         nearbyTokens: [Int: Data] = [:]) {
+         facingMemberID: String? = nil) {
         self.groupCode = groupCode
         self.slot = slot
         self.memberID = memberID
         self.displayName = displayName
         self.latitude = coordinate.latitude
         self.longitude = coordinate.longitude
-        self.horizontalAccuracy = horizontalAccuracy
         self.updatedAt = updatedAt
-        self.pressureKPa = pressureKPa
-        self.nearbyTokens = nearbyTokens
+        self.facingMemberID = facingMemberID
     }
 }
 
@@ -75,8 +73,6 @@ extension BeaconSnapshot {
         "beacon-\(groupCode.uppercased())-\(slot)"
     }
 
-    private static func tokenKey(for slot: Int) -> String { "niToken\(slot)" }
-
     init?(record: CKRecord) {
         guard record.recordType == Self.recordType,
               let latitude = record["latitude"] as? Double,
@@ -84,22 +80,13 @@ extension BeaconSnapshot {
               let updatedAt = record["updatedAt"] as? Date
         else { return nil }
 
-        var tokens: [Int: Data] = [:]
-        for slot in GroupSlot.all {
-            if let data = record[Self.tokenKey(for: slot)] as? Data {
-                tokens[slot] = data
-            }
-        }
-
         self.init(groupCode: record["groupCode"] as? String ?? "",
                   slot: (record["slot"] as? Int) ?? 1,
                   memberID: record["memberID"] as? String ?? "",
-                  displayName: record["displayName"] as? String ?? "친구",
+                  displayName: record["displayName"] as? String ?? "",
                   coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
-                  horizontalAccuracy: record["horizontalAccuracy"] as? Double ?? -1,
                   updatedAt: updatedAt,
-                  pressureKPa: record["pressureKPa"] as? Double,
-                  nearbyTokens: tokens)
+                  facingMemberID: record["facingMemberID"] as? String)
     }
 
     func apply(to record: CKRecord) {
@@ -109,11 +96,7 @@ extension BeaconSnapshot {
         record["displayName"] = displayName as CKRecordValue
         record["latitude"] = latitude as CKRecordValue
         record["longitude"] = longitude as CKRecordValue
-        record["horizontalAccuracy"] = horizontalAccuracy as CKRecordValue
         record["updatedAt"] = updatedAt as CKRecordValue
-        record["pressureKPa"] = pressureKPa as CKRecordValue?
-        for slot in GroupSlot.all {
-            record[Self.tokenKey(for: slot)] = nearbyTokens[slot] as CKRecordValue?
-        }
+        record["facingMemberID"] = facingMemberID as CKRecordValue?
     }
 }

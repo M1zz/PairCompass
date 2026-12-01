@@ -86,9 +86,10 @@
 				};
 			};
 			buildConfigurationList = AA000000000000000000000A /* Build configuration list for PBXProject "PairCompass" */;
-			developmentRegion = en;
+			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				ko,
 				en,
 				Base,
 			);
@@ -220,14 +221,10 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "서로나침반";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "UWB가 없는 기기에서도 그룹 멤버와의 거리를 재기 위해 블루투스 신호를 주고받습니다.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "그룹 멤버의 위치를 나침반으로 가리키고, 내 위치를 그룹에 공유하기 위해 사용합니다.";
-				INFOPLIST_KEY_NSMotionUsageDescription = "기압계로 서로가 같은 층에 있는지 판단하기 위해 사용합니다.";
-				INFOPLIST_KEY_NSNearbyInteractionUsageDescription = "가까이 있는 그룹 멤버를 정확히 찾기 위해 UWB(초광대역) 신호를 사용합니다.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "상대가 어느 쪽에 있는지 계산하기 위해 대략적인 위치를 사용합니다. 정확한 위치는 보내지 않습니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -237,7 +234,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -253,14 +250,10 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "서로나침반";
-				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "UWB가 없는 기기에서도 그룹 멤버와의 거리를 재기 위해 블루투스 신호를 주고받습니다.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "그룹 멤버의 위치를 나침반으로 가리키고, 내 위치를 그룹에 공유하기 위해 사용합니다.";
-				INFOPLIST_KEY_NSMotionUsageDescription = "기압계로 서로가 같은 층에 있는지 판단하기 위해 사용합니다.";
-				INFOPLIST_KEY_NSNearbyInteractionUsageDescription = "가까이 있는 그룹 멤버를 정확히 찾기 위해 UWB(초광대역) 신호를 사용합니다.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "상대가 어느 쪽에 있는지 계산하기 위해 대략적인 위치를 사용합니다. 정확한 위치는 보내지 않습니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleLightContent;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -270,7 +263,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

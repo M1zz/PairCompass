@@ -1,14 +1,11 @@
 import CloudKit
 import Foundation
 
-/// "콕 찌르기" — a nudge that reaches someone whose app is not open.
+/// "마주보자" — an invitation that reaches someone whose app is not open.
 ///
-/// This is the one thing polling cannot do. Everything else in the app happens
-/// while both phones have the app in front of them; the poke exists precisely
-/// for the moment when the other person has not opened it yet, which is the
-/// failure that actually ruins a meetup. Distance is irrelevant to it: the
-/// message goes over the internet, not over a radio, so ten metres and ten
-/// kilometres cost the same.
+/// Facing each other only works while both phones have the app in front of
+/// them, so this is the one thing polling cannot do: it rings the other phone
+/// and says "I'm turned towards you — turn towards me".
 struct Poke: Equatable {
     var groupCode: String
     /// The seat that sent it, 1...4.
@@ -50,7 +47,7 @@ extension Poke {
         self.init(groupCode: record["groupCode"] as? String ?? "",
                   fromSlot: (record["fromSlot"] as? Int) ?? 0,
                   toSlot: (record["toSlot"] as? Int) ?? 0,
-                  fromName: record["fromName"] as? String ?? "친구",
+                  fromName: record["fromName"] as? String ?? String(localized: "친구"),
                   sentAt: sentAt)
     }
 
@@ -61,7 +58,7 @@ extension Poke {
         self.init(groupCode: groupCode,
                   fromSlot: (fields["fromSlot"] as? NSNumber)?.intValue ?? 0,
                   toSlot: toSlot,
-                  fromName: fields["fromName"] as? String ?? "친구",
+                  fromName: fields["fromName"] as? String ?? String(localized: "친구"),
                   sentAt: Date())
     }
 

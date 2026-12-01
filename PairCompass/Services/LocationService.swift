@@ -14,6 +14,10 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     private(set) var headingAccuracy: Double?
     private(set) var authorizationStatus: CLAuthorizationStatus = .notDetermined
 
+    /// Called on every heading change, so facing can be decided without
+    /// waiting for a view to redraw.
+    var onHeadingChange: (() -> Void)?
+
     let isHeadingHardwareAvailable = CLLocationManager.headingAvailable()
 
     var isAuthorized: Bool {
@@ -23,8 +27,10 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     override init() {
         super.init()
         manager.delegate = self
-        manager.desiredAccuracy = kCLLocationAccuracyBest
-        manager.distanceFilter = 3          // metres
+        // Facing someone needs a direction, not an address: a city-block fix is
+        // plenty, and it is all that is ever shared anyway (`Geo.blurred`).
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager.distanceFilter = 100        // metres
         manager.headingFilter = 1           // degrees
         manager.headingOrientation = .portrait
         authorizationStatus = manager.authorizationStatus
@@ -64,6 +70,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         guard newHeading.headingAccuracy >= 0 else { return }
         headingAccuracy = newHeading.headingAccuracy
         heading = newHeading.trueHeading >= 0 ? newHeading.trueHeading : newHeading.magneticHeading
+        onHeadingChange?()
     }
 
     func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool {

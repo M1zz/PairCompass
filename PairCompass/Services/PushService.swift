@@ -56,7 +56,7 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
         UNUserNotificationCenter.current().delegate = self
 
         let turnOn = UNNotificationAction(identifier: Self.turnOnSharingAction,
-                                          title: "나침반 켜기",
+                                          title: String(localized: "마주보러 가기"),
                                           options: [.foreground])
         let category = UNNotificationCategory(identifier: Self.category,
                                               actions: [turnOn],
@@ -123,7 +123,7 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
             return Poke(groupCode: groupCode,
                         fromSlot: (userInfo["fromSlot"] as? NSNumber)?.intValue ?? 0,
                         toSlot: mySlot,
-                        fromName: userInfo["fromName"] as? String ?? "친구",
+                        fromName: userInfo["fromName"] as? String ?? String(localized: "친구"),
                         sentAt: Date())
         }
         return nil
@@ -172,8 +172,8 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
         }
 
         let content = UNMutableNotificationContent()
-        content.title = "콕 찔렀어요"
-        content.body = "\(fromName)님이 지금 어디냐고 물어요. 나침반을 켜 주세요."
+        content.title = String(localized: "마주보자고 해요")
+        content.body = String(localized: "\(fromName)님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요.")
         content.sound = .default
         content.categoryIdentifier = PushService.category
         content.userInfo = ["groupCode": groupCode,

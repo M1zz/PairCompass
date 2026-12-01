@@ -1,0 +1,151 @@
+# 서로나침반 — App Store 페이지
+
+DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 채운다.
+적지 않은 칸은 건드리지 않는다 (빈 줄로 두면 기존 문구가 그대로 남는다).
+
+## 한국어 (ko)
+
+### 이름
+
+서로나침반
+
+### 부제
+
+멀리 있어도 서로 마주보기
+
+### 키워드
+
+장거리연애,롱디,커플,연인,애인,남자친구,여자친구,유학,해외,가족,보고싶어,방향,화살표,위치공유,기념일,선물,곰신,군대,그리움,연애,감성,해외연애,유학생,롱디커플,기러기
+
+### 프로모션 텍스트
+
+그 사람이 있는 쪽을 화살표로 보여 드려요. 둘이 동시에 서로를 향해 돌아서면 두 폰이 함께 울려요. 가입 없이 코드 하나면 시작할 수 있어요.
+
+### 설명
+
+멀리 떨어져 있어도, 지금 그 사람이 있는 쪽을 바라볼 수 있어요.
+서로나침반은 소중한 사람이 있는 방향을 화살표로 보여 주고, 둘이 동시에 서로를 향하면 두 폰이 함께 울리는 앱입니다.
+
+서울과 뉴욕처럼 멀리 있어도 괜찮아요. 지구의 가장 짧은 길을 따라 방향을 계산하기 때문에, 각자 화살표 쪽으로 돌아서면 정말로 지구 반대편에서 서로를 마주보게 됩니다.
+
+이렇게 써요
+한 사람이 그룹을 만들고 코드를 보냅니다.
+다른 사람이 앱에서 그 코드를 입력합니다.
+화살표 쪽으로 돌아서면 상대가 지금 나를 보고 있는지 바로 알 수 있어요.
+둘이 마주보는 동안 폰이 심장처럼 조용히 두근거려요.
+
+마주보자고 부르기
+상대가 앱을 열지 않았다면 알림을 보내 마주보자고 부를 수 있어요. 앱이 닫혀 있어도 알림이 도착합니다.
+
+함께 마주본 날
+서로 마주본 날을 세어 두어요. 이 기록은 내 폰에만 남습니다.
+
+이런 사람에게 좋아요
+장거리 연애 중인 연인
+유학이나 해외 근무로 떨어져 지내는 가족과 친구
+군대에 간 사람을 기다리는 사람
+매일 밤 같은 시간에 서로를 떠올리고 싶은 사람
+
+가입 없이, 흐린 위치만
+계정도 로그인도 없습니다. 코드를 아는 사람만 그룹에 들어올 수 있어요.
+정확한 위치는 보내지 않아요. 약 500m 단위로 흐린 위치만 그룹에 공유합니다.
+방향 나누기를 끄거나 그룹을 나가면 내 위치를 바로 지웁니다.
+광고와 추적이 없습니다.
+
+알아 두세요
+두 사람 모두 앱을 열고 있어야 방향이 실시간으로 바뀝니다.
+1.5km 안쪽처럼 아주 가까우면 방향을 표시하지 않아요.
+iCloud에 로그인되어 있어야 합니다. 최대 4명까지 한 그룹에 들어올 수 있어요.
+혼자 먼저 체험해 보기로 가상의 친구와 마주보기를 미리 해 볼 수 있어요.
+
+### 지원 URL
+
+https://m1zz.github.io/PairCompass/support.html
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/PairCompass/privacy.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/PairCompass/
+
+## 영어 (en)
+
+### 이름
+
+PairCompass
+
+### 부제
+
+Face each other from afar
+
+### 키워드
+
+ldr,long,distance,couple,boyfriend,girlfriend,love,miss,relationship,arrow,abroad,military,family
+
+### 프로모션 텍스트
+
+An arrow shows which way your person is. Turn toward each other at the same moment and both phones respond. No sign-up, just one code.
+
+### 설명
+
+However far apart you are, you can turn toward the one you miss.
+PairCompass points an arrow to where your person is, and when you both turn toward each other at the same time, both phones respond.
+
+Seoul to New York? No problem. Directions follow the shortest path over the globe, so when each of you turns toward your arrow, you are truly facing each other across the world.
+
+How it works
+One of you creates a group and shares the code.
+The other enters that code in the app.
+Turn toward the arrow and see right away whether they are facing you too.
+While you face each other, your phone beats softly like a heart.
+
+Ask them to face you
+If they haven't opened the app, send a notification asking them to face you. It arrives even when their app is closed.
+
+Days you've faced each other
+PairCompass counts the days you've faced each other. This count stays on your phone.
+
+Made for
+Couples in long-distance relationships
+Family and friends apart for study or work abroad
+Anyone waiting for someone in the military
+Anyone who wants to think of each other at the same time every night
+
+No sign-up, blurred location
+No account and no login. Only people with your code can join.
+Your exact location is never sent. The group only gets a position blurred to about 500 m.
+Turning off direction sharing or leaving the group deletes your location right away.
+No ads and no tracking.
+
+Good to know
+Both of you need the app open for the direction to update live.
+No direction is shown when you are very close, within about 1.5 km.
+Requires an iCloud account. Up to 4 people can join one group.
+Try It on Your Own lets you practice with a pretend friend first.
+
+### 지원 URL
+
+https://m1zz.github.io/PairCompass/en/support.html
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/PairCompass/en/privacy.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/PairCompass/en/
+
+## 심사 메모
+
+PairCompass shows an arrow pointing toward another group member and detects when two people are turned toward each other at the same time.
+To review it with a single device: on the first screen tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; within a few seconds the partner "faces back" and the screen shows "You're facing each other".
+Real use needs two devices signed in to iCloud: create a group on one, enter its 8-character code on the other.
+No account or login is required. Location is blurred to about 500 m before it is stored in the app's CloudKit public database.
+
+## 연령 등급
+
+<!-- 내용 문항이 전부 '해당 없음' 인 앱이면 아래 줄의 주석을 풀어라.
+     애플에 하는 내용 신고이므로 사람이 판단해서 적는다. -->
+<!-- 해당 없음 -->

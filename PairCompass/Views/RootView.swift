@@ -12,13 +12,16 @@ struct RootView: View {
         TabView(selection: $selection) {
             CompassScreen(onGoToGroup: { selection = .group })
                 .tag(Tab.compass)
-                .tabItem { Label("나침반", systemImage: "location.north.circle") }
+                .tabItem { Label("마주보기", systemImage: "location.north.circle") }
 
             GroupScreen()
                 .tag(Tab.group)
-                .tabItem { Label("그룹", systemImage: "person.3") }
+                .tabItem { Label("그룹", systemImage: "person.2") }
         }
-        .task { model.start() }
+        .task {
+            if model.screenshotOpensGroupTab { selection = .group }
+            model.start()
+        }
     }
 }
 

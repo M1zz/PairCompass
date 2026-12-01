@@ -11,7 +11,7 @@ protocol BeaconSyncService: AnyObject {
     /// Give up my seat when I stop sharing or leave the group.
     func withdraw(groupCode: String, slot: Int) async throws
 
-    /// Nudge one member so their phone buzzes even with the app closed.
+    /// Ask one member to face me, so their phone buzzes even with the app closed.
     func sendPoke(_ poke: Poke) async throws
 
     /// Stand up a push subscription for pokes addressed to my seat.
@@ -34,15 +34,15 @@ enum SyncError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notSignedIntoiCloud:
-            return "iCloud에 로그인되어 있지 않습니다. 설정 앱에서 로그인해 주세요."
+            return String(localized: "iCloud에 로그인되어 있지 않아요. 설정 앱에서 로그인해 주세요.")
         case .networkUnavailable:
-            return "네트워크에 연결할 수 없습니다."
+            return String(localized: "인터넷에 연결할 수 없어요.")
         case .cloudKitNotConfigured:
-            return "CloudKit이 아직 설정되지 않았습니다. 데모 모드로 먼저 확인해 보세요."
+            return String(localized: "지금은 서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.")
         case .groupFull:
-            return "이 그룹은 이미 4명이 모두 찼습니다."
+            return String(localized: "이 그룹은 이미 4명이 모두 찼어요.")
         case .notificationsDenied:
-            return "알림이 꺼져 있어 콕 찌르기를 받을 수 없습니다. 설정 앱에서 알림을 켜 주세요."
+            return String(localized: "알림이 꺼져 있어요. 설정 앱에서 서로나침반 알림을 켜 주세요.")
         case .underlying(let message):
             return message
         }
