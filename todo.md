@@ -11,8 +11,8 @@
 
 ## 심사 (2026-12-02 리젝 2.1 Information Needed)
 - [x] 답변 문구 작성 (APP_REVIEW_REPLY.md), APPSTORE.md 심사 메모 갱신
-- [ ] 실기기 화면 녹화 (앱 실행부터 시작, 체험 → 마주보기 → 콕 찌르기 → 그룹 만들기/나가기)
+- [x] 화면 녹화: 시뮬레이터 + -AutoDemo (실기기 녹화는 다음에 다시 요구되면)
 - [x] App Store Connect 심사 메모(Notes) 칸 갱신
 - [x] CloudKit 스키마 Production 확인 (Development와 차이 0건, 배포할 것 없음)
-- [ ] Resolution Center 답장 + 녹화 첨부
-- [ ] 심사 재제출 (빌드 2026.49.1 (2) 그대로)
+- [x] Resolution Center 답장 + 녹화 첨부
+- [x] 심사 재제출 (빌드 2026.49.1 (2) 그대로, 2026-12-02)
