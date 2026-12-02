@@ -166,6 +166,49 @@ final class AppModel {
             MainActor.assumeIsolated { self?.updateFacing() }
         }
         applyScreenshotScene()
+        #if DEBUG
+        if defaults.bool(forKey: "AutoDemo") { autoDemoPending = true }
+        #endif
+    }
+
+    // MARK: - App Review recording
+
+    /// The tab the auto demo wants on screen; `RootView` follows it.
+    private(set) var autoDemoTab: Int = 0
+    private var autoDemoPending = false
+    private var isAutoDemo = false
+
+    /// `-AutoDemo YES` (debug builds only) plays the typical flow by itself, so
+    /// the App Review recording is the same every time: welcome → try it on your
+    /// own → turn toward the arrow → facing each other → ask to face → 그룹 탭
+    /// → end the demo. The heading is turned by the app, as a finger dragging
+    /// the dial would.
+    private func runAutoDemo() async {
+        isAutoDemo = true
+        groupCode = ""
+        mySlot = 0
+        isDemoMode = false
+        resetLiveState()
+        if displayName.isEmpty { displayName = String(localized: "나") }
+        try? await Task.sleep(for: .seconds(3))
+        startDemo()
+        simulatedHeading = 20
+        demo.forcedFacing = false               // they are not looking yet
+        try? await Task.sleep(for: .seconds(4))
+        if let partner = focusedMember { await sendPoke(to: partner.slot) }
+        try? await Task.sleep(for: .seconds(3))
+        demo.forcedFacing = true                // they answer and turn to me
+        await refreshNow()
+        try? await Task.sleep(for: .seconds(4))
+        for _ in 0..<49 {                       // I turn too: 20° → 118°, about 5 s
+            rotateSimulatedHeading(by: 2)
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        try? await Task.sleep(for: .seconds(8))
+        autoDemoTab = 1
+        try? await Task.sleep(for: .seconds(4))
+        await leaveGroup()
+        try? await Task.sleep(for: .seconds(5))
     }
 
     // MARK: - Store screenshots
@@ -182,7 +225,7 @@ final class AppModel {
         isScreenshotScene = true
         if displayName.isEmpty { displayName = String(localized: "나") }
         startDemo()
-        demo.isAlwaysFacing = scene == "mutual" || scene == "facingMe" || scene == "group"
+        demo.forcedFacing = scene == "mutual" || scene == "facingMe" || scene == "group" ? true : nil
         // The partner sits on bearing 118°, so facing them means heading 118.
         switch scene {
         case "mutual": simulatedHeading = 118
@@ -265,6 +308,10 @@ final class AppModel {
         // the invitation waits in the buffer until there is somebody to act on it.
         if let poke = push.openedPoke { handleOpenedPoke(poke) }
         Task { await push.refreshAuthorizationStatus() }
+        if autoDemoPending {
+            autoDemoPending = false
+            Task { await runAutoDemo() }
+        }
         guard loop == nil else { return }
         loop = Task { [weak self] in
             while !Task.isCancelled {
@@ -424,7 +471,7 @@ final class AppModel {
         guard isInGroup, pokeCooldownRemaining(slot: slot) == 0 else { return }
         // The demo answers with a notification to this very phone, so it needs
         // my own permission. A real invitation needs the recipient's.
-        if isDemoMode, push.authorizationStatus == .notDetermined {
+        if isDemoMode, !isAutoDemo, push.authorizationStatus == .notDetermined {
             await push.requestAuthorization()
         }
         let poke = Poke(groupCode: groupCode,

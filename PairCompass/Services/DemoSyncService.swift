@@ -24,8 +24,9 @@ final class DemoSyncService: BeaconSyncService {
     /// My own seat, left empty until I publish rather than filled with a stranger.
     var reservedSlot: Int = 1
 
-    /// Store screenshots only: the partner never looks away.
-    var isAlwaysFacing = false
+    /// Store screenshots and the review recording: pins the partner facing me
+    /// (true) or away (false). nil follows the cycle.
+    var forcedFacing: Bool?
 
     private var storage: [String: BeaconSnapshot] = [:]
     private let startedAt = Date()
@@ -74,7 +75,7 @@ final class DemoSyncService: BeaconSyncService {
 
     private func partner(code: String, slot: Int, around anchor: CLLocationCoordinate2D) -> BeaconSnapshot {
         let phase = Date().timeIntervalSince(startedAt).truncatingRemainder(dividingBy: cycle)
-        let isFacingMe = isAlwaysFacing || phase >= lookingAway
+        let isFacingMe = forcedFacing ?? (phase >= lookingAway)
         return BeaconSnapshot(
             groupCode: code.uppercased(),
             slot: slot,

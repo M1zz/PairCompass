@@ -18,6 +18,9 @@ struct RootView: View {
                 .tag(Tab.group)
                 .tabItem { Label("그룹", systemImage: "person.2") }
         }
+        .onChange(of: model.autoDemoTab) { _, tab in
+            withAnimation { selection = tab == 1 ? .group : .compass }
+        }
         .task {
             if model.screenshotOpensGroupTab { selection = .group }
             model.start()
