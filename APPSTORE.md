@@ -139,10 +139,27 @@ https://m1zz.github.io/PairCompass/en/
 
 ## 심사 메모
 
-PairCompass shows an arrow pointing toward another group member and detects when two people are turned toward each other at the same time.
-To review it with a single device: on the first screen tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; within a few seconds the partner "faces back" and the screen shows "You're facing each other".
-Real use needs two devices signed in to iCloud: create a group on one, enter its 8-character code on the other.
-No account or login is required. Location is blurred to about 500 m before it is stored in the app's CloudKit public database.
+1. Screen recording
+A screen recording (attached to our App Review reply) was captured on a physical iPhone 16 running the latest iOS. It starts by launching the app and shows the typical flow: the welcome screen, "Try It on Your Own" (demo mode), turning toward the arrow until both sides face each other, the Group screen (display name, create a group, share the code, Make a New Code, Leave Group), and sending a "Face each other?" notification.
+Account: the app has no account registration or login, so there is no account to delete. Leaving a group immediately deletes the user's location record from CloudKit.
+User-generated content: the only user-entered content is a display name (shown next to the arrow) inside a private group of at most 4 people who joined with an 8-character code the user shared personally. There is no public feed, search, chat, or free-text messaging; the notification text is fixed by the app. A user who no longer wants contact with someone can tap "Leave Group", or tap "Make a New Code", which removes everyone else's access to the old code. Contact for reports: leeo@kakao.com (also on the support page).
+Paid content: none. The app is free with no In-App Purchases, ads, or subscriptions.
+
+2. Purpose and target audience
+PairCompass is for people who are far apart from someone they love: long-distance couples, families and friends separated by study or work abroad, and people waiting for someone in military service. The app shows an arrow pointing to the direction of the other person (great-circle bearing, so it works even between Seoul and New York). When both people turn toward each other at the same time, both phones light up and vibrate softly. It gives distant people a small shared moment of "facing each other" without needing a call or chat.
+
+3. How to review (no login or credentials needed)
+Single device (recommended): launch the app and tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). Allow location access. A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; the partner faces back for about 22 seconds every 30 seconds, and the screen shows "You're facing each other" with a soft heartbeat vibration. The Group tab shows the group screen; tap "End Demo" to finish.
+Two devices: both must be signed in to iCloud. On device A, tap "Start Something New" (or "Create a New Group" on the Group tab) and share the 8-character code. On device B, tap "Enter a Code", type the code, and tap "Join". Each phone now shows an arrow to the other. Tap "Ask [name] to face you" to send a push notification that arrives even when the other app is closed. Note: directions are hidden when the two devices are within about 1.5 km of each other, so two devices in the same room will show "You're close by" instead of an arrow. The demo mode is the best way to see the full flow.
+
+4. External services
+Apple CloudKit (public database of the app's own iCloud container) stores each member's blurred location (about 500 m grid), display name, and who they are facing. Apple Push Notification service (via CloudKit subscriptions) delivers the "Face each other?" notification. Apple Core Location and Core Motion provide location and compass heading on the device. No third-party SDKs, analytics, advertising, authentication, payment, or AI services are used. There is no developer-operated server.
+
+5. Regional differences
+The app works the same in all regions. The only requirement is an iCloud account for group features. The UI is available in Korean and English.
+
+6. Regulated industry or third-party material
+Not applicable. The app does not operate in a regulated industry and contains no protected third-party content.
 
 ## 연령 등급
 
