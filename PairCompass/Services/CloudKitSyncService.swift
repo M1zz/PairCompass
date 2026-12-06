@@ -9,7 +9,8 @@ import Foundation
 @MainActor
 final class CloudKitSyncService: BeaconSyncService {
 
-    private let database: CKDatabase
+    private let injectedContainer: CKContainer?
+    private var cachedDatabase: CKDatabase?
 
     /// Names the container outright instead of asking for `CKContainer.default()`.
     ///
@@ -20,9 +21,25 @@ final class CloudKitSyncService: BeaconSyncService {
     /// to be entitled to it, the requests fail with `.missingEntitlement`,
     /// which `translate` already turns into "CloudKit이 아직 설정되지 않았습니다".
     /// That is the difference between a crash and a sentence the user can act on.
+    ///
+    /// Building the container can hold the main thread long enough for the launch
+    /// watchdog to kill the app, so it is built off the main thread on first use.
     init(container: CKContainer? = nil) {
-        let container = container ?? CKContainer(identifier: Self.defaultContainerIdentifier)
-        self.database = container.publicCloudDatabase
+        injectedContainer = container
+    }
+
+    private func database() async -> CKDatabase {
+        if let cachedDatabase { return cachedDatabase }
+        let container: CKContainer
+        if let injectedContainer {
+            container = injectedContainer
+        } else {
+            let identifier = Self.defaultContainerIdentifier
+            container = await Task.detached { CKContainer(identifier: identifier) }.value
+        }
+        let database = container.publicCloudDatabase
+        cachedDatabase = database
+        return database
     }
 
     /// Matches `iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)` in the entitlements file.
@@ -41,7 +58,7 @@ final class CloudKitSyncService: BeaconSyncService {
         do {
             // .allKeys + a freshly built record means "last writer wins",
             // which is exactly right: only my device ever writes my seat.
-            _ = try await database.modifyRecords(saving: [record],
+            _ = try await database().modifyRecords(saving: [record],
                                                  deleting: [],
                                                  savePolicy: .allKeys,
                                                  atomically: true)
@@ -53,7 +70,7 @@ final class CloudKitSyncService: BeaconSyncService {
     func fetchGroup(code: String) async throws -> [BeaconSnapshot] {
         let ids = GroupSlot.all.map { recordID(groupCode: code, slot: $0) }
         do {
-            let results = try await database.records(for: ids)
+            let results = try await database().records(for: ids)
             return results.values.compactMap { result in
                 // An empty seat comes back as .unknownItem, which is not an error here.
                 guard let record = try? result.get() else { return nil }
@@ -67,7 +84,7 @@ final class CloudKitSyncService: BeaconSyncService {
 
     func withdraw(groupCode: String, slot: Int) async throws {
         do {
-            _ = try await database.deleteRecord(withID: recordID(groupCode: groupCode, slot: slot))
+            _ = try await database().deleteRecord(withID: recordID(groupCode: groupCode, slot: slot))
         } catch let error as CKError where error.code == .unknownItem {
             return
         } catch {
@@ -87,7 +104,7 @@ final class CloudKitSyncService: BeaconSyncService {
         let record = CKRecord(recordType: Poke.recordType, recordID: id)
         poke.apply(to: record)
         do {
-            _ = try await database.modifyRecords(saving: [record],
+            _ = try await database().modifyRecords(saving: [record],
                                                  deleting: [],
                                                  savePolicy: .allKeys,
                                                  atomically: true)
@@ -111,7 +128,7 @@ final class CloudKitSyncService: BeaconSyncService {
         // Drop a subscription for a group we have left before making the new
         // one, or the old group would keep buzzing this phone forever.
         if let previous = Self.storedSubscriptionID, previous != id {
-            _ = try? await database.deleteSubscription(withID: previous)
+            _ = try? await database().deleteSubscription(withID: previous)
             Self.storedSubscriptionID = nil
         }
 
@@ -137,7 +154,7 @@ final class CloudKitSyncService: BeaconSyncService {
         subscription.notificationInfo = info
 
         do {
-            _ = try await database.modifySubscriptions(saving: [subscription], deleting: [])
+            _ = try await database().modifySubscriptions(saving: [subscription], deleting: [])
             Self.storedSubscriptionID = id
         } catch {
             throw Self.translate(error)
@@ -148,7 +165,7 @@ final class CloudKitSyncService: BeaconSyncService {
         guard let id = Self.storedSubscriptionID else { return }
         Self.storedSubscriptionID = nil
         do {
-            _ = try await database.deleteSubscription(withID: id)
+            _ = try await database().deleteSubscription(withID: id)
         } catch let error as CKError where error.code == .unknownItem {
             return
         } catch {
