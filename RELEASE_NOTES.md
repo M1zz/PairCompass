@@ -1,3 +1,19 @@
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+마주보자고 하기를 언제든 누를 수 있어요
+상대가 꺼 두었을 때도 부를 수 있어요
+알림 켜는 곳을 나침반 화면에서 바로 보여 줘요
+마주보는 순간 두 폰이 심장처럼 함께 뛰어요
+
+### App Store (English)
+
+Ask to face each other at any time
+Call them even when they have switched off
+Turn on notifications right from the compass
+Both phones beat like one heart when you face
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
