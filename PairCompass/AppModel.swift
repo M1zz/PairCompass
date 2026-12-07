@@ -80,6 +80,25 @@ final class AppModel {
     /// Days on which a mutual moment happened, on this phone.
     private(set) var facedDayCount = 0
 
+    /// Everyone met in this group so far. A member who switches sharing off
+    /// deletes their record, and without this there would be nobody left on
+    /// screen to invite — at exactly the moment an invitation is for.
+    private(set) var knownMembers: [KnownMember] {
+        didSet { defaults.set(try? JSONEncoder().encode(knownMembers), forKey: Key.knownMembers) }
+    }
+
+    struct KnownMember: Codable, Equatable, Identifiable {
+        var memberID: String
+        var slot: Int
+        var name: String
+        var id: Int { slot }
+    }
+
+    /// Members I have met who are not on the air right now.
+    var absentMembers: [KnownMember] {
+        knownMembers.filter { known in !others.contains { $0.slot == known.slot } }
+    }
+
     /// When each seat was last invited, so the button can go quiet for a while.
     private(set) var lastPokeSentAt: [Int: Date] = [:]
     private(set) var pokeError: String?
@@ -144,6 +163,7 @@ final class AppModel {
         static let mySlot = "mySlot"
         static let isSharing = "isSharing"
         static let demoMode = "demoMode"
+        static let knownMembers = "knownMembers"
     }
 
     init() {
@@ -154,6 +174,8 @@ final class AppModel {
         mySlot = defaults.integer(forKey: Key.mySlot)
         isSharing = defaults.object(forKey: Key.isSharing) as? Bool ?? true
         isDemoMode = defaults.bool(forKey: Key.demoMode)
+        knownMembers = defaults.data(forKey: Key.knownMembers)
+            .flatMap { try? JSONDecoder().decode([KnownMember].self, from: $0) } ?? []
         facedDayCount = history.dayCount
 
         defaults.set(memberID, forKey: Key.memberID)
@@ -343,6 +365,7 @@ final class AppModel {
         mySlot = 1
         resetLiveState()
         await refreshNow()
+        await offerPokes()
     }
 
     func joinGroup(code: String) async {
@@ -370,6 +393,7 @@ final class AppModel {
             }
             syncStatus = .ok
             await refreshNow()
+            await offerPokes()
         } catch {
             groupCode = ""
             syncStatus = .failed(error.localizedDescription)
@@ -507,6 +531,14 @@ final class AppModel {
         await refreshPokeSubscription()
     }
 
+    /// Asks about notifications once, right after getting into a group — the
+    /// first moment the question makes sense. Left to a button in 그룹 탭, most
+    /// people never found it, and every invitation sent to them went nowhere.
+    private func offerPokes() async {
+        guard isInGroup, push.authorizationStatus == .notDetermined else { return }
+        await enablePokes()
+    }
+
     private func refreshPokeSubscription() async {
         guard isInGroup, !isDemoMode, push.isAuthorized else { return }
         let key = "\(groupCode)-\(mySlot)"
@@ -582,6 +614,7 @@ final class AppModel {
             others = all
                 .filter { $0.memberID != memberID }
                 .sorted { $0.slot < $1.slot }
+            remember(others)
             await resolveSlotCollisionIfNeeded(against: all)
             updateFacing()
             if syncStatus != .ok { syncStatus = .ok }
@@ -611,6 +644,18 @@ final class AppModel {
         await publishIfNeeded(force: true)
     }
 
+    private func remember(_ present: [BeaconSnapshot]) {
+        var known = knownMembers
+        for snapshot in present {
+            known.removeAll { $0.memberID == snapshot.memberID || $0.slot == snapshot.slot }
+            known.append(KnownMember(memberID: snapshot.memberID,
+                                     slot: snapshot.slot,
+                                     name: snapshot.displayName))
+        }
+        known.sort { $0.slot < $1.slot }
+        if known != knownMembers { knownMembers = known }
+    }
+
     private func withdraw() async {
         guard isInGroup else { return }
         do {
@@ -624,6 +669,7 @@ final class AppModel {
 
     private func resetLiveState() {
         others = []
+        knownMembers = []
         focusedSlot = nil
         facingMemberID = nil
         isMutual = false

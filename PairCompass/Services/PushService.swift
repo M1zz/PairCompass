@@ -21,6 +21,9 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
     static let shared = PushService()
 
     private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
+    /// False until the system has been asked, so nothing nags about a
+    /// permission that turns out to have been granted all along.
+    private(set) var hasLoadedAuthorization = false
     private(set) var isRegisteredWithAPNs = false
     private(set) var registrationError: String?
 
@@ -69,6 +72,7 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
     func refreshAuthorizationStatus() async {
         let settings = await UNUserNotificationCenter.current().notificationSettings()
         authorizationStatus = settings.authorizationStatus
+        hasLoadedAuthorization = true
         if isAuthorized { registerWithAPNs() }
     }
 

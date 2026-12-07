@@ -102,6 +102,7 @@
       }
     },
     "POKE_BODY": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -115,10 +116,10 @@
             "value": "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "POKE_TITLE": {
+      "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
@@ -132,8 +133,7 @@
             "value": "마주보자고 해요"
           }
         }
-      },
-      "extractionState": "manual"
+      }
     },
     "iCloud에 로그인되어 있지 않아요. 설정 앱에서 로그인해 주세요.": {
       "localizations": {
@@ -365,6 +365,16 @@
         }
       }
     },
+    "마주보자고 부르면 상대 폰에 알림이 가요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask them to face you and their phone gets a notification."
+          }
+        }
+      }
+    },
     "마주보자고 해요": {
       "localizations": {
         "en": {
@@ -535,6 +545,16 @@
         }
       }
     },
+    "상대가 지금은 꺼 두었어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They've switched off for now"
+          }
+        }
+      }
+    },
     "상대를 기다리고 있어요": {
       "localizations": {
         "en": {
@@ -641,6 +661,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications"
+          }
+        }
+      }
+    },
+    "알림을 켜야 상대가 부를 때 알 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on notifications to know when they call you"
           }
         }
       }

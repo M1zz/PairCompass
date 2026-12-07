@@ -30,6 +30,7 @@ struct CompassScreen: View {
                 VStack(spacing: 16) {
                     if model.isInGroup {
                         sharingBar
+                        notificationHint
                     }
 
                     Group {
@@ -39,6 +40,8 @@ struct CompassScreen: View {
                             permissionState
                         } else if !model.isSharing {
                             pausedState
+                        } else if model.others.isEmpty, !model.absentMembers.isEmpty {
+                            awayState
                         } else if model.others.isEmpty {
                             waitingState
                         } else {
@@ -186,12 +189,17 @@ struct CompassScreen: View {
                         .font(.footnote.weight(.medium))
                         .monospacedDigit()
                         .foregroundStyle(member.color)
-                } else if member.snapshot.isStale {
-                    Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                } else if !member.isFacingMe {
-                    pokeButton(for: member)
+                } else {
+                    if member.snapshot.isStale {
+                        Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    // Always there unless they are already looking: someone
+                    // who left the app is exactly who needs calling back.
+                    if member.snapshot.isStale || !member.isFacingMe {
+                        pokeButton(slot: member.slot, name: member.name, color: member.color)
+                    }
                 }
 
                 if model.facedDayCount > 0 {
@@ -237,13 +245,28 @@ struct CompassScreen: View {
 
     // MARK: - 마주보자
 
-    private func pokeButton(for member: AppModel.Member) -> some View {
+    private func pokeButton(slot: Int, name: String, color: Color) -> some View {
         let _ = now
-        let remaining = model.pokeCooldownRemaining(slot: member.slot)
+        let remaining = model.pokeCooldownRemaining(slot: slot)
 
-        return Button {
+        return VStack(spacing: 6) {
+            pokeCapsule(slot: slot, name: name, color: color, remaining: remaining)
+            // A failed send used to be reported only in 그룹 탭, so the button
+            // looked as if it had worked.
+            if remaining == 0, let error = model.pokeError {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    private func pokeCapsule(slot: Int, name: String, color: Color,
+                             remaining: TimeInterval) -> some View {
+        Button {
             UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
-            Task { await model.sendPoke(to: member.slot) }
+            Task { await model.sendPoke(to: slot) }
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: remaining > 0 ? "checkmark" : "bell.fill")
@@ -252,19 +275,51 @@ struct CompassScreen: View {
                         .monospacedDigit()
                         .contentTransition(.numericText())
                 } else {
-                    Text("\(member.name)님에게 마주보자고 하기")
+                    Text("\(name)님에게 마주보자고 하기")
                 }
             }
             .font(.subheadline.weight(.medium))
             .lineLimit(1)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
-            .background(Capsule().fill(member.color.opacity(remaining > 0 ? 0.10 : 0.18)))
-            .foregroundStyle(remaining > 0 ? AnyShapeStyle(.secondary) : AnyShapeStyle(member.color))
+            .background(Capsule().fill(color.opacity(remaining > 0 ? 0.10 : 0.18)))
+            .foregroundStyle(remaining > 0 ? AnyShapeStyle(.secondary) : AnyShapeStyle(color))
         }
         .buttonStyle(.plain)
         .disabled(remaining > 0)
         .accessibilityHint("상대 폰에 알림을 보내 앱을 열어 달라고 합니다")
+    }
+
+    /// Shown until this phone can be invited. Without it the only way to find
+    /// out was a button in 그룹 탭.
+    @ViewBuilder
+    private var notificationHint: some View {
+        let status = model.push.authorizationStatus
+        if !model.isDemoMode, model.push.hasLoadedAuthorization,
+           status == .notDetermined || status == .denied {
+            Button {
+                if status == .denied, let url = URL(string: UIApplication.openSettingsURLString) {
+                    UIApplication.shared.open(url)
+                } else {
+                    Task { await model.enablePokes() }
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "bell.slash.fill")
+                    Text("알림을 켜야 상대가 부를 때 알 수 있어요")
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: 0)
+                    Text("켜기").fontWeight(.semibold)
+                }
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.12)))
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     // MARK: - The master switch
@@ -335,6 +390,30 @@ struct CompassScreen: View {
                     .padding(.horizontal, 24)
                     .padding(.vertical, 12)
                     .background(Capsule().fill(Color.orange.opacity(0.2)))
+            }
+            Spacer()
+            Spacer()
+        }
+    }
+
+    /// Someone I have met has switched sharing off. There is no arrow to
+    /// show, but they can still be asked to come back.
+    private var awayState: some View {
+        VStack(spacing: 14) {
+            Spacer()
+            Image(systemName: "bell.and.waves.left.and.right")
+                .font(.system(size: 44))
+                .foregroundStyle(.secondary)
+            Text("상대가 지금은 꺼 두었어요")
+                .font(.title3.weight(.bold))
+            Text("마주보자고 부르면 상대 폰에 알림이 가요.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            ForEach(model.absentMembers) { known in
+                pokeButton(slot: known.slot,
+                           name: known.name.isEmpty ? String(localized: "친구") : known.name,
+                           color: GroupSlot.color(for: known.slot))
             }
             Spacer()
             Spacer()
