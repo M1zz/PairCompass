@@ -7,7 +7,8 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 ### 이름
 
-서로나침반
+<!-- 2026-12-07 이름에 사람들이 치는 말(장거리 연애, 커플)을 넣었다. 이름 · 부제의 낱말은 키워드에 다시 적지 않는다. -->
+서로나침반: 장거리 연애 커플
 
 ### 부제
 
@@ -15,7 +16,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 ### 키워드
 
-장거리연애,롱디,커플,연인,애인,남자친구,여자친구,유학,해외,가족,보고싶어,방향,화살표,위치공유,기념일,선물,곰신,군대,그리움,연애,감성,해외연애,유학생,롱디커플,기러기
+롱디,연인,애인,남자친구,여자친구,유학,해외,가족,보고싶어,방향,화살표,위치공유,기념일,선물,곰신,군대,그리움,감성,해외연애,유학생,롱디커플,기러기
 
 ### 프로모션 텍스트
 
@@ -74,7 +75,7 @@ https://m1zz.github.io/PairCompass/
 
 ### 이름
 
-PairCompass
+PairCompass: Long Distance
 
 ### 부제
 
@@ -82,7 +83,7 @@ Face each other from afar
 
 ### 키워드
 
-ldr,long,distance,couple,boyfriend,girlfriend,love,miss,relationship,arrow,abroad,military,family
+ldr,couple,boyfriend,girlfriend,love,miss,relationship,arrow,abroad,military,family
 
 ### 프로모션 텍스트
 
