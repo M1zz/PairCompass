@@ -22,6 +22,16 @@ struct CompassDial: View {
     /// …and they are turned towards me. The whole dial lights up.
     var isMutual: Bool = false
     var mutualColor: Color = .orange
+    /// Counts heartbeats while facing each other. Every change makes the dial
+    /// throb once and send a ring outward.
+    var beat: Int = 0
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private struct Ripple {
+        var scale = 1.0
+        var opacity = 0.0
+    }
 
     /// The dial is three concentric rings that must never touch, all as a
     /// fraction of the dial's diameter:
@@ -50,6 +60,45 @@ struct CompassDial: View {
             let size = min(proxy.size.width, proxy.size.height)
 
             ZStack {
+                if !reduceMotion {
+                    // The moment itself: one burst of light from the middle.
+                    Circle()
+                        .fill(RadialGradient(colors: [.white, mutualColor, mutualColor.opacity(0)],
+                                             center: .center, startRadius: 0, endRadius: size / 2))
+                        .keyframeAnimator(initialValue: Ripple(scale: 0.1), trigger: isMutual) { flash, value in
+                            flash.scaleEffect(value.scale).opacity(isMutual ? value.opacity : 0)
+                        } keyframes: { _ in
+                            KeyframeTrack(\.scale) {
+                                CubicKeyframe(0.1, duration: 0.01)
+                                CubicKeyframe(1.9, duration: 0.9)
+                            }
+                            KeyframeTrack(\.opacity) {
+                                CubicKeyframe(0.85, duration: 0.08)
+                                CubicKeyframe(0, duration: 0.82)
+                            }
+                        }
+                        .allowsHitTesting(false)
+                }
+
+                if isMutual, !reduceMotion {
+                    // Each heartbeat leaves the dial as a ring.
+                    Circle()
+                        .strokeBorder(mutualColor, lineWidth: size * 0.01)
+                        .keyframeAnimator(initialValue: Ripple(), trigger: beat) { ring, value in
+                            ring.scaleEffect(value.scale).opacity(value.opacity)
+                        } keyframes: { _ in
+                            KeyframeTrack(\.scale) {
+                                CubicKeyframe(1.0, duration: 0.01)
+                                CubicKeyframe(1.4, duration: 0.85)
+                            }
+                            KeyframeTrack(\.opacity) {
+                                CubicKeyframe(0.7, duration: 0.05)
+                                CubicKeyframe(0, duration: 0.8)
+                            }
+                        }
+                        .allowsHitTesting(false)
+                }
+
                 if isMutual {
                     Circle()
                         .strokeBorder(mutualColor, lineWidth: size * 0.012)
@@ -78,6 +127,17 @@ struct CompassDial: View {
                 topMarker(size: size)
             }
             .frame(width: size, height: size)
+            // Lub-dub: two swells a beat, in step with the haptics.
+            .keyframeAnimator(initialValue: 1.0, trigger: reduceMotion ? 0 : beat) { dial, scale in
+                dial.scaleEffect(scale)
+            } keyframes: { _ in
+                KeyframeTrack {
+                    CubicKeyframe(1.05, duration: 0.09)
+                    CubicKeyframe(1.0, duration: 0.11)
+                    CubicKeyframe(1.03, duration: 0.09)
+                    CubicKeyframe(1.0, duration: 0.3)
+                }
+            }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .aspectRatio(1, contentMode: .fit)

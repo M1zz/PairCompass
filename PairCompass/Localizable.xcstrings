@@ -595,16 +595,6 @@
         }
       }
     },
-    "서로나침반": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PairCompass"
-          }
-        }
-      }
-    },
     "서로나침반에서 우리 서로 마주봐요.\n앱에서 이 코드를 입력해 주세요: %@": {
       "localizations": {
         "en": {

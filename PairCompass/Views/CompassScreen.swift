@@ -14,6 +14,8 @@ struct CompassScreen: View {
     @State private var needleRotations: [Int: Double] = [:]
     @State private var now = Date()
     @State private var dragReference: CGFloat = 0
+    /// Heartbeats since the two of us turned to each other.
+    @State private var beat = 0
 
     private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -56,8 +58,7 @@ struct CompassScreen: View {
                 .padding(.top, 8)
                 .frame(maxWidth: 520)
             }
-            .navigationTitle("서로나침반")
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
         }
         .onReceive(clock) { value in
             now = value
@@ -71,14 +72,47 @@ struct CompassScreen: View {
         }
         .onChange(of: model.isMutual) { _, isMutual in
             if isMutual { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+            // The moment should not end because the screen went to sleep.
+            UIApplication.shared.isIdleTimerDisabled = isMutual
         }
-        .sensoryFeedback(.impact(weight: .light), trigger: heartbeat)
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+        .task(id: model.isMutual) { await runHeartbeat() }
+        .sensoryFeedback(trigger: approachStep) { old, new in
+            // Only on the way in: each click is a little harder than the last.
+            guard new > 0, old == 0 || new < old else { return nil }
+            return .impact(weight: .light, intensity: 1.0 - Double(new) / 12)
+        }
     }
 
-    /// While facing each other the phone beats softly, once a second.
-    private var heartbeat: Int {
-        guard model.isMutual, let since = model.mutualSince else { return 0 }
-        return Int(now.timeIntervalSince(since))
+    /// While facing each other both phones beat like a heart — lub-dub, once a
+    /// second, on the whole second of the clock. The two phones never talk to
+    /// each other about it; they share the time, so they beat together.
+    private func runHeartbeat() async {
+        guard model.isMutual else { return }
+        let lub = UIImpactFeedbackGenerator(style: .heavy)
+        let dub = UIImpactFeedbackGenerator(style: .medium)
+        while !Task.isCancelled {
+            let time = Date().timeIntervalSince1970
+            try? await Task.sleep(for: .seconds(time.rounded(.up) - time + 0.001))
+            guard !Task.isCancelled else { return }
+            lub.impactOccurred(intensity: 1)
+            beat += 1
+            try? await Task.sleep(for: .milliseconds(200))
+            guard !Task.isCancelled else { return }
+            dub.impactOccurred(intensity: 0.6)
+        }
+    }
+
+    /// They are already looking my way and I am turning in: the last 60° are
+    /// cut into steps so the turn clicks under the hand, like a dial finding
+    /// its notch. Zero when there is nothing to build up to.
+    private var approachStep: Int {
+        guard !model.isMutual, let member = model.focusedMember, member.isFacingMe,
+              !member.snapshot.isStale, !member.isTooCloseForDirection,
+              let angle = member.needleAngle
+        else { return 0 }
+        let off = Geo.offAxis(angle)
+        return off < 60 ? Int(off / 6) + 1 : 0
     }
 
     // MARK: - The compass
@@ -96,7 +130,8 @@ struct CompassScreen: View {
                         needles: needles,
                         isAligned: model.facingMemberID != nil,
                         isMutual: model.isMutual,
-                        mutualColor: model.focusedMember?.color ?? .orange)
+                        mutualColor: model.focusedMember?.color ?? .orange,
+                        beat: beat)
                 .padding(.horizontal, 8)
                 .contentShape(Circle())
                 .gesture(simulatedHeadingDrag)
@@ -463,8 +498,17 @@ struct CompassScreen: View {
         ZStack {
             Color(red: 0.04, green: 0.05, blue: 0.09)
             if model.isMutual, let color = model.focusedMember?.color {
-                RadialGradient(colors: [color.opacity(0.28), .clear],
+                RadialGradient(colors: [color.opacity(0.4), .clear],
                                center: .center, startRadius: 20, endRadius: 420)
+                    // The whole room breathes with the beat.
+                    .keyframeAnimator(initialValue: 0.6, trigger: beat) { glow, opacity in
+                        glow.opacity(opacity)
+                    } keyframes: { _ in
+                        KeyframeTrack {
+                            CubicKeyframe(1.0, duration: 0.1)
+                            CubicKeyframe(0.6, duration: 0.75)
+                        }
+                    }
                     .transition(.opacity)
             }
         }
