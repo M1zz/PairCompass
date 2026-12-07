@@ -6,6 +6,10 @@ import SwiftUI
 @Observable
 final class AppModel {
 
+    /// The one model. Siri · Shortcuts run in this same process and read the
+    /// same group, so there is never a second copy of the state.
+    static let shared = AppModel()
+
     // MARK: - Dependencies
 
     let location = LocationService()
@@ -568,6 +572,29 @@ final class AppModel {
 
     var canReceivePokes: Bool {
         isDemoMode ? push.isAuthorized : (push.canReceivePokes && pokeSubscriptionKey != nil)
+    }
+
+    // MARK: - Siri · Shortcuts
+
+    /// Bumped when Siri asks to open the compass, so `RootView` switches tab.
+    private(set) var compassRequest = 0
+
+    /// Opens the compass on one member (Siri "show me where they are").
+    func showCompass(slot: Int) {
+        focusedSlot = slot
+        compassRequest += 1
+    }
+
+    /// One fetch for Siri, which may run while the app is in the background and
+    /// the polling loop is stopped. Follows the same switch as the app: with
+    /// sharing off nothing is sent or fetched, so this returns false.
+    func refreshForSiri() async -> Bool {
+        guard isInGroup, !isDemoMode, isSharing else { return false }
+        if location.location == nil || (location.location?.timestamp.timeIntervalSinceNow ?? -.infinity) < -120 {
+            _ = await location.requestOnce()
+        }
+        await refreshNow()
+        return true
     }
 
     // MARK: - Sync

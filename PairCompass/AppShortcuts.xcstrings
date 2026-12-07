@@ -1,0 +1,116 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "${applicationName}에서 ${member} 어느 쪽이야" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which way is ${member} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${member} 몇 km야" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How far is ${member} in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} ${member} 어디쯤 있어" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where is ${member} on ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 그 사람 어느 쪽이야" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which way are they in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${member}한테 마주보자 보내줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask ${member} to face me in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}으로 ${member} 마주보자 해줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send ${member} a face-me request with ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 마주보자 보내줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask to face each other in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} 우리 며칠 마주봤어" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many days have we faced each other in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 마주본 날 알려줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show days faced in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 ${target} 쪽 보여줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Point ${applicationName} at ${target}"
+          }
+        }
+      }
+    },
+    "${applicationName}으로 ${target} 찾아줘" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find ${target} with ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

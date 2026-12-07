@@ -49,6 +49,25 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         }
     }
 
+    /// Waiting for a single fix (Siri, with the app in the background).
+    private var oneShotWaiters: [CheckedContinuation<CLLocation?, Never>] = []
+
+    /// One fix without starting continuous updates. Nil without permission or
+    /// when CoreLocation cannot find one.
+    func requestOnce() async -> CLLocation? {
+        guard isAuthorized else { return nil }
+        return await withCheckedContinuation { continuation in
+            oneShotWaiters.append(continuation)
+            if oneShotWaiters.count == 1 { manager.requestLocation() }
+        }
+    }
+
+    private func finishOneShot(_ location: CLLocation?) {
+        let waiters = oneShotWaiters
+        oneShotWaiters = []
+        waiters.forEach { $0.resume(returning: location) }
+    }
+
     func stop() {
         manager.stopUpdatingLocation()
         manager.stopUpdatingHeading()
@@ -64,6 +83,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let latest = locations.last, latest.horizontalAccuracy >= 0 else { return }
         location = latest
+        finishOneShot(latest)
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -80,5 +100,6 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         // Transient CoreLocation errors are expected indoors; the UI already
         // shows staleness, so there is nothing useful to surface here.
+        finishOneShot(nil)
     }
 }

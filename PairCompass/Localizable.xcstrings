@@ -1034,6 +1034,370 @@
           }
         }
       }
+    },
+    "그룹 사람": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group Member"
+          }
+        }
+      }
+    },
+    "그룹 사람에게 '마주보자' 알림을 보냅니다. 한 사람에게는 1분에 한 번 보낼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks a group member to face you with a notification. You can ask each person once a minute."
+          }
+        }
+      }
+    },
+    "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 약 500 m 로 흐려진 값이에요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells which way a group member is and how far away. Positions are blurred to about 500 m."
+          }
+        }
+      }
+    },
+    "나침반 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Compass"
+          }
+        }
+      }
+    },
+    "나침반을 그 사람에게 맞춰 엽니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the compass pointed at that person."
+          }
+        }
+      }
+    },
+    "마주보자 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask to Face You"
+          }
+        }
+      }
+    },
+    "마주본 날": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days Faced"
+          }
+        }
+      }
+    },
+    "사람": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Person"
+          }
+        }
+      }
+    },
+    "서로 마주본 날이 며칠인지 알려 줍니다. 이 폰에만 세어 둔 수예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells how many days you've faced each other. Counted on this phone only."
+          }
+        }
+      }
+    },
+    "어느 쪽에 있나": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which Way Are They"
+          }
+        }
+      }
+    },
+    "${member} 어느 쪽에 있나": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which way is ${member}"
+          }
+        }
+      }
+    },
+    "${member}에게 마주보자 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask ${member} to face you"
+          }
+        }
+      }
+    },
+    "누구요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who?"
+          }
+        }
+      }
+    },
+    "누구에게 보낼까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should I ask?"
+          }
+        }
+      }
+    },
+    "%@님까지 %@, 아주 가까이 있어요. 이만큼 가까우면 방향은 알려 드리지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is %2$@ away, very close. At this distance I don't give a direction."
+          }
+        }
+      }
+    },
+    "%@님까지 %@으로 %@예요. %@에 알린 위치예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ was %3$@ to the %2$@ %4$@."
+          }
+        }
+      }
+    },
+    "%@님까지 %@으로 %@예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is %3$@ to the %2$@."
+          }
+        }
+      }
+    },
+    "북쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "north"
+          }
+        }
+      }
+    },
+    "북동쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "northeast"
+          }
+        }
+      }
+    },
+    "동쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "east"
+          }
+        }
+      }
+    },
+    "남동쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "southeast"
+          }
+        }
+      }
+    },
+    "남쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "south"
+          }
+        }
+      }
+    },
+    "남서쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "southwest"
+          }
+        }
+      }
+    },
+    "서쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "west"
+          }
+        }
+      }
+    },
+    "북서쪽": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "northwest"
+          }
+        }
+      }
+    },
+    "방금 보냈어요. %lld초 뒤에 다시 보낼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You just asked. You can ask again in %lld second."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You just asked. You can ask again in %lld seconds."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@님에게 마주보자를 보냈어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked %@ to face you."
+          }
+        }
+      }
+    },
+    "아직 서로 마주본 날이 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't faced each other yet."
+          }
+        }
+      }
+    },
+    "서로 마주본 날이 %lld일이에요.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You've faced each other on %lld day."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "You've faced each other on %lld days."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "아직 그룹이 없어요. 서로나침반에서 그룹을 만들거나 코드를 넣어 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're not in a group yet. Create one or enter a code in PairCompass."
+          }
+        }
+      }
+    },
+    "위치 나누기가 꺼져 있어요. 앱에서 켜면 알려 드릴게요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location sharing is off. Turn it on in the app and I can tell you."
+          }
+        }
+      }
+    },
+    "지금은 %@님 위치를 받을 수 없어요. 위치 나누기를 꺼 둔 것 같아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@'s location isn't available right now. They may have turned sharing off."
+          }
+        }
+      }
+    },
+    "내 위치를 아직 몰라요. 위치 권한을 확인해 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't know your location yet. Check location access."
+          }
+        }
+      }
+    },
+    "마주보자를 보내지 못했어요. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't send the request. %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

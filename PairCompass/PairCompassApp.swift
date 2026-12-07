@@ -6,7 +6,7 @@ struct PairCompassApp: App {
     /// in place before the first scene — a poke that cold-launches the app has
     /// to land somewhere. See `PushService`.
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @State private var model = AppModel()
+    @State private var model = AppModel.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {

@@ -21,6 +21,9 @@ struct RootView: View {
         .onChange(of: model.autoDemoTab) { _, tab in
             withAnimation { selection = tab == 1 ? .group : .compass }
         }
+        .onChange(of: model.compassRequest) { _, _ in
+            selection = .compass
+        }
         .task {
             if model.screenshotOpensGroupTab { selection = .group }
             model.start()
