@@ -25,6 +25,9 @@ struct CompassDial: View {
     /// Counts heartbeats while facing each other. Every change makes the dial
     /// throb once and send a ring outward.
     var beat: Int = 0
+    /// My back is turned on the focused member. Purely for fun: the dial
+    /// tosses its head and sulks.
+    var isSulking: Bool = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -124,7 +127,30 @@ struct CompassDial: View {
                     }
                 }
 
+                if isSulking {
+                    Text(verbatim: "💢")
+                        .font(.system(size: size * 0.17))
+                        .phaseAnimator([1.0, 1.2]) { mark, scale in
+                            mark.scaleEffect(reduceMotion ? 1 : scale)
+                        } animation: { _ in .easeInOut(duration: 0.45) }
+                        .transition(.scale(scale: 0.2).combined(with: .opacity))
+                        .accessibilityHidden(true)
+                }
+
                 topMarker(size: size)
+            }
+            .animation(.spring(duration: 0.35, bounce: 0.6), value: isSulking)
+            // 흥! One sharp toss of the head as the back turns.
+            .keyframeAnimator(initialValue: 0.0, trigger: isSulking) { dial, angle in
+                dial.rotationEffect(.degrees(isSulking && !reduceMotion ? angle : 0))
+            } keyframes: { _ in
+                KeyframeTrack {
+                    CubicKeyframe(-9, duration: 0.07)
+                    CubicKeyframe(8, duration: 0.09)
+                    CubicKeyframe(-6, duration: 0.09)
+                    CubicKeyframe(4, duration: 0.09)
+                    SpringKeyframe(0, duration: 0.3)
+                }
             }
             .frame(width: size, height: size)
             // Lub-dub: two swells a beat, in step with the haptics.

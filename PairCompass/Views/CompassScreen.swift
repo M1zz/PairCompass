@@ -16,6 +16,8 @@ struct CompassScreen: View {
     @State private var dragReference: CGFloat = 0
     /// Heartbeats since the two of us turned to each other.
     @State private var beat = 0
+    /// My back is turned on the person the compass is about.
+    @State private var isSulking = false
 
     private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -77,6 +79,9 @@ struct CompassScreen: View {
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .task(id: model.isMutual) { await runHeartbeat() }
+        .sensoryFeedback(trigger: isSulking) { _, sulking in
+            sulking ? .impact(weight: .heavy) : nil
+        }
         .sensoryFeedback(trigger: approachStep) { old, new in
             // Only on the way in: each click is a little harder than the last.
             guard new > 0, old == 0 || new < old else { return nil }
@@ -131,7 +136,8 @@ struct CompassScreen: View {
                         isAligned: model.facingMemberID != nil,
                         isMutual: model.isMutual,
                         mutualColor: model.focusedMember?.color ?? .orange,
-                        beat: beat)
+                        beat: beat,
+                        isSulking: isSulking)
                 .padding(.horizontal, 8)
                 .contentShape(Circle())
                 .gesture(simulatedHeadingDrag)
@@ -173,6 +179,14 @@ struct CompassScreen: View {
                     Text("가까이 있어요")
                         .font(.title2.weight(.bold))
                     Text("이렇게 가까우면 방향이 정확하지 않아요")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else if isSulking {
+                    Text("흥, 등 돌리고 있어요")
+                        .font(.title3.weight(.bold))
+                    Text(member.isFacingMe
+                         ? String(localized: "\(member.name)님이 보고 있는데요")
+                         : String(localized: "삐진 게 아니라면 돌아서 주세요"))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else if member.isFacingMe {
@@ -528,7 +542,20 @@ struct CompassScreen: View {
 
     // MARK: - Angles
 
+    /// Facing almost exactly the wrong way counts as sulking. A wider band
+    /// to stop again, so a hand hovering at the edge does not stutter.
+    private func updateSulking() {
+        var off: Double?
+        if model.isSharing, let member = model.focusedMember, !member.snapshot.isStale,
+           !member.isTooCloseForDirection, let angle = member.needleAngle {
+            off = Geo.offAxis(angle)
+        }
+        let sulking = (off ?? 0) > (isSulking ? 150 : 165)
+        if sulking != isSulking { isSulking = sulking }
+    }
+
     private func syncAngles() {
+        updateSulking()
         if let heading = model.effectiveHeading {
             dialRotation += Geo.shortestDelta(from: dialRotation, to: -heading)
         }

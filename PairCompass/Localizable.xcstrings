@@ -994,6 +994,36 @@
           }
         }
       }
+    },
+    "흥, 등 돌리고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hmph. Your back is turned"
+          }
+        }
+      }
+    },
+    "%@님이 보고 있는데요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is looking your way, though"
+          }
+        }
+      }
+    },
+    "삐진 게 아니라면 돌아서 주세요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn around, unless you're sulking"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

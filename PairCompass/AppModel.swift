@@ -252,6 +252,7 @@ final class AppModel {
         switch scene {
         case "mutual": simulatedHeading = 118
         case "facingMe": simulatedHeading = 52
+        case "sulking": simulatedHeading = 298   // back turned on them
         default: simulatedHeading = 20
         }
         screenshotOpensGroupTab = scene == "group"
