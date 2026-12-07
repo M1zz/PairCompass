@@ -75,21 +75,21 @@ struct GroupScreen: View {
             }
 
             Section {
-                TextField("코드 8자리", text: $joinCode)
-                    .font(.system(.body, design: .monospaced))
-                    .textInputAutocapitalization(.characters)
-                    .autocorrectionDisabled()
-                    .focused($isCodeFocused)
-                    .onChange(of: joinCode) { _, value in
-                        let clean = PairingCode.sanitize(value)
-                        let shown = PairingCode.formatted(clean)
-                        if shown != value { joinCode = shown }
+                HStack(spacing: 10) {
+                    CodeField(code: $joinCode, isFocused: $isCodeFocused)
+                    // The code usually arrives in a message, so one tap takes
+                    // it from the clipboard — dashes, spaces and all.
+                    PasteButton(payloadType: String.self) { strings in
+                        joinCode = PairingCode.sanitize(strings.first ?? "")
                     }
+                    .labelStyle(.iconOnly)
+                    .buttonBorderShape(.capsule)
+                }
                 Button("들어가기") {
                     isCodeFocused = false
                     run { await model.joinGroup(code: joinCode) }
                 }
-                .disabled(!PairingCode.isComplete(PairingCode.sanitize(joinCode)))
+                .disabled(!PairingCode.isComplete(joinCode))
             } header: {
                 Text("받은 코드로 들어가기")
             }
@@ -207,5 +207,69 @@ struct GroupScreen: View {
             await work()
             isWorking = false
         }
+    }
+}
+
+/// Eight boxes, four and four — the shape of the code itself, so it is plain
+/// how much is left to type. One invisible text field underneath does the
+/// typing; the boxes only show what it holds.
+private struct CodeField: View {
+
+    /// Always sanitized: uppercase, valid characters only, at most eight.
+    @Binding var code: String
+    var isFocused: FocusState<Bool>.Binding
+
+    var body: some View {
+        ZStack {
+            TextField("", text: $code)
+                .keyboardType(.asciiCapable)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .focused(isFocused)
+                .tint(.clear)
+                .foregroundStyle(.clear)
+                .accessibilityLabel("코드 8자리")
+                .onChange(of: code) { _, value in
+                    let clean = PairingCode.sanitize(value)
+                    if clean != value { code = clean }
+                }
+
+            HStack(spacing: 5) {
+                ForEach(0..<PairingCode.length, id: \.self) { index in
+                    if index == PairingCode.length / 2 {
+                        Capsule()
+                            .fill(.tertiary)
+                            .frame(width: 8, height: 2)
+                    }
+                    box(at: index)
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { isFocused.wrappedValue = true }
+            .accessibilityHidden(true)
+        }
+    }
+
+    private func box(at index: Int) -> some View {
+        let characters = Array(code)
+        // The box being typed into; the last one once the code is full.
+        let isActive = isFocused.wrappedValue
+            && index == min(characters.count, PairingCode.length - 1)
+
+        return RoundedRectangle(cornerRadius: 9)
+            .fill(Color.primary.opacity(0.07))
+            .overlay(
+                RoundedRectangle(cornerRadius: 9)
+                    .strokeBorder(isActive ? Color.orange : Color.primary.opacity(0.12),
+                                  lineWidth: isActive ? 2 : 1)
+            )
+            .overlay(
+                Text(index < characters.count ? String(characters[index]) : "")
+                    .font(.system(.title3, design: .monospaced).weight(.bold))
+                    .minimumScaleFactor(0.6)
+            )
+            .frame(maxWidth: 38)
+            .frame(height: 46)
+            .animation(.easeOut(duration: 0.12), value: isActive)
     }
 }
