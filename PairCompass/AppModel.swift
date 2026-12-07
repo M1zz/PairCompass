@@ -164,6 +164,19 @@ final class AppModel {
         static let isSharing = "isSharing"
         static let demoMode = "demoMode"
         static let knownMembers = "knownMembers"
+        static let lastFacingMemberID = "lastFacingMemberID"
+        static let lastFacingAt = "lastFacingAt"
+    }
+
+    /// Whom I last turned towards and when. Published with every beacon so the
+    /// other side still sees it after I turn away or close the app.
+    private var lastFacingMemberID: String? {
+        get { defaults.string(forKey: Key.lastFacingMemberID) }
+        set { defaults.set(newValue, forKey: Key.lastFacingMemberID) }
+    }
+    private var lastFacingAt: Date? {
+        get { defaults.object(forKey: Key.lastFacingAt) as? Date }
+        set { defaults.set(newValue, forKey: Key.lastFacingAt) }
     }
 
     init() {
@@ -586,13 +599,19 @@ final class AppModel {
             guard moved || turned || aged else { return }
         }
 
+        if let facingMemberID {
+            lastFacingMemberID = facingMemberID
+            lastFacingAt = Date()
+        }
         let snapshot = BeaconSnapshot(groupCode: groupCode,
                                       slot: mySlot,
                                       memberID: memberID,
                                       displayName: displayName,
                                       coordinate: coordinate,
                                       updatedAt: Date(),
-                                      facingMemberID: facingMemberID)
+                                      facingMemberID: facingMemberID,
+                                      lastFacingMemberID: lastFacingMemberID,
+                                      lastFacingAt: lastFacingAt)
         isPublishing = true
         defer { isPublishing = false }
         do {

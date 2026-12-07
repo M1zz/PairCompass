@@ -21,6 +21,10 @@ struct BeaconSnapshot: Equatable, Identifiable {
     var updatedAt: Date
     /// The member this person is turned towards at `updatedAt`, if anyone.
     var facingMemberID: String?
+    /// Whom this person last turned towards, and when — kept after they turn
+    /// away, so the other side can see "they looked my way 5 minutes ago".
+    var lastFacingMemberID: String?
+    var lastFacingAt: Date?
 
     var id: String { "\(groupCode)-\(slot)" }
 
@@ -51,7 +55,9 @@ struct BeaconSnapshot: Equatable, Identifiable {
          displayName: String,
          coordinate: CLLocationCoordinate2D,
          updatedAt: Date,
-         facingMemberID: String? = nil) {
+         facingMemberID: String? = nil,
+         lastFacingMemberID: String? = nil,
+         lastFacingAt: Date? = nil) {
         self.groupCode = groupCode
         self.slot = slot
         self.memberID = memberID
@@ -60,6 +66,13 @@ struct BeaconSnapshot: Equatable, Identifiable {
         self.longitude = coordinate.longitude
         self.updatedAt = updatedAt
         self.facingMemberID = facingMemberID
+        self.lastFacingMemberID = lastFacingMemberID
+        self.lastFacingAt = lastFacingAt
+    }
+
+    /// When this person last turned towards `memberID`, if they ever did.
+    func lastFaced(_ memberID: String) -> Date? {
+        lastFacingMemberID == memberID ? lastFacingAt : nil
     }
 }
 
@@ -86,7 +99,9 @@ extension BeaconSnapshot {
                   displayName: record["displayName"] as? String ?? "",
                   coordinate: CLLocationCoordinate2D(latitude: latitude, longitude: longitude),
                   updatedAt: updatedAt,
-                  facingMemberID: record["facingMemberID"] as? String)
+                  facingMemberID: record["facingMemberID"] as? String,
+                  lastFacingMemberID: record["lastFacingMemberID"] as? String,
+                  lastFacingAt: record["lastFacingAt"] as? Date)
     }
 
     func apply(to record: CKRecord) {
@@ -98,5 +113,11 @@ extension BeaconSnapshot {
         record["longitude"] = longitude as CKRecordValue
         record["updatedAt"] = updatedAt as CKRecordValue
         record["facingMemberID"] = facingMemberID as CKRecordValue?
+        record["lastFacingMemberID"] = lastFacingMemberID as CKRecordValue?
+        record["lastFacingAt"] = lastFacingAt as CKRecordValue?
     }
+
+    /// The fields older builds never wrote. If the production schema does not
+    /// have them yet, a save is retried without them rather than failing.
+    static let facingTrailKeys = ["lastFacingMemberID", "lastFacingAt"]
 }

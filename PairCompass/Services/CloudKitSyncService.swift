@@ -55,15 +55,45 @@ final class CloudKitSyncService: BeaconSyncService {
         let record = CKRecord(recordType: BeaconSnapshot.recordType,
                               recordID: recordID(groupCode: snapshot.groupCode, slot: snapshot.slot))
         snapshot.apply(to: record)
+        if schemaLacksFacingTrail {
+            BeaconSnapshot.facingTrailKeys.forEach { record[$0] = nil }
+        }
         do {
-            // .allKeys + a freshly built record means "last writer wins",
-            // which is exactly right: only my device ever writes my seat.
-            _ = try await database().modifyRecords(saving: [record],
-                                                 deleting: [],
-                                                 savePolicy: .allKeys,
-                                                 atomically: true)
+            try await save(record)
+        } catch let error as CKError where !schemaLacksFacingTrail && Self.isSchemaRejection(error) {
+            // The "last looked your way" fields are newer than the production
+            // schema until it is deployed. Losing that one line is fine;
+            // losing the whole beacon is not.
+            schemaLacksFacingTrail = true
+            BeaconSnapshot.facingTrailKeys.forEach { record[$0] = nil }
+            do { try await save(record) } catch { throw Self.translate(error) }
         } catch {
             throw Self.translate(error)
+        }
+    }
+
+    private var schemaLacksFacingTrail = false
+
+    private func save(_ record: CKRecord) async throws {
+        // .allKeys + a freshly built record means "last writer wins",
+        // which is exactly right: only my device ever writes my seat.
+        let results = try await database().modifyRecords(saving: [record],
+                                                       deleting: [],
+                                                       savePolicy: .allKeys,
+                                                       atomically: true)
+        if case .failure(let error) = results.saveResults[record.recordID] { throw error }
+    }
+
+    private static func isSchemaRejection(_ error: CKError) -> Bool {
+        switch error.code {
+        case .invalidArguments, .serverRejectedRequest, .unknownItem:
+            return true
+        case .partialFailure:
+            return error.partialErrorsByItemID?.values.contains {
+                ($0 as? CKError).map(isSchemaRejection) ?? false
+            } ?? false
+        default:
+            return false
         }
     }
 

@@ -244,6 +244,12 @@ struct CompassScreen: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+                    if !member.isFacingMe, let lastFaced = member.snapshot.lastFaced(model.memberID) {
+                        Text("\(member.name)님이 \(lastFaced, format: .relative(presentation: .named)) 당신 쪽을 봤어요")
+                            .font(.footnote)
+                            .foregroundStyle(member.color)
+                            .multilineTextAlignment(.center)
+                    }
                     // Always there unless they are already looking: someone
                     // who left the app is exactly who needs calling back.
                     if member.snapshot.isStale || !member.isFacingMe {
