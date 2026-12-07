@@ -119,7 +119,8 @@ enum CompassPoint: Int, CaseIterable {
 struct SendPokeIntent: AppIntent {
     static let title: LocalizedStringResource = "마주보자 보내기"
     static let description = IntentDescription("그룹 사람에게 '마주보자' 알림을 보냅니다. 한 사람에게는 1분에 한 번 보낼 수 있어요.")
-    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+    /// 위치를 말하지 않고 부르기만 하니 잠긴 폰에서도 보낸다
+    static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     @Parameter(title: "사람", requestValueDialog: IntentDialog("누구에게 보낼까요?"))
     var member: CompassMemberEntity
