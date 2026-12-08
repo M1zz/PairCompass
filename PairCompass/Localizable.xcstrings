@@ -1398,6 +1398,56 @@
           }
         }
       }
+    },
+    "“서로나침반에서 그 사람 어느 쪽이야”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Which way are they in PairCompass”"
+          }
+        }
+      }
+    },
+    "“서로나침반에서 마주보자 보내줘”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Ask to face each other in PairCompass”"
+          }
+        }
+      }
+    },
+    "“서로나침반 우리 며칠 마주봤어”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“How many days have we faced each other in PairCompass”"
+          }
+        }
+      }
+    },
+    "Siri와 단축어": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri & Shortcuts"
+          }
+        }
+      }
+    },
+    "앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say these to Siri without opening the app, or use them right from the Shortcuts app."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
