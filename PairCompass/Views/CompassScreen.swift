@@ -21,6 +21,15 @@ struct CompassScreen: View {
     @State private var isSulking = false
     /// Siri 에게 '그 사람 어느 쪽이야' 를 물을 수 있다고 한 번 알린다. 닫으면 다시 뜨지 않는다.
     @AppStorage("siriTip.whereIsMember") private var showsSiriTip = true
+    /// How the mutual moment colours the screen. Empty until chosen once.
+    @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
+    @State private var showsStyleChooser = false
+    /// Where the middle of the dial sits on screen: the colour starts there.
+    @State private var dialCenterY: CGFloat?
+
+    private var mutualStyle: MutualStyle { MutualStyle(rawValue: mutualStyleRaw) ?? .none }
+    /// The screen is filled with seat colours right now, so what sits on it turns white.
+    private var isColored: Bool { model.isMutual && mutualStyle != .none }
 
     private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -84,6 +93,15 @@ struct CompassScreen: View {
             if isMutual { UINotificationFeedbackGenerator().notificationOccurred(.success) }
             // The moment should not end because the screen went to sleep.
             UIApplication.shared.isIdleTimerDisabled = isMutual
+            // Asked once, after the first moment is over rather than on top of it.
+            if !isMutual, mutualStyleRaw.isEmpty, !model.isScripted { showsStyleChooser = true }
+        }
+        .sheet(isPresented: $showsStyleChooser, onDismiss: {
+            // Swiped away without choosing: leave the screen as it was.
+            if mutualStyleRaw.isEmpty { mutualStyleRaw = MutualStyle.none.rawValue }
+        }) {
+            MutualStyleChooser(theirColor: model.focusedMember?.color ?? .orange,
+                               myColor: model.myColor) { mutualStyleRaw = $0.rawValue }
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .task(id: model.isMutual) { await runHeartbeat() }
@@ -143,9 +161,10 @@ struct CompassScreen: View {
                         needles: needles,
                         isAligned: model.facingMemberID != nil,
                         isMutual: model.isMutual,
-                        mutualColor: model.focusedMember?.color ?? .orange,
+                        mutualColor: isColored ? .white : model.focusedMember?.color ?? .orange,
                         beat: beat,
                         isSulking: isSulking)
+                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midY } action: { dialCenterY = $0 }
                 .padding(.horizontal, 8)
                 .contentShape(Circle())
                 .gesture(simulatedHeadingDrag)
@@ -165,7 +184,8 @@ struct CompassScreen: View {
             guard member.needleAngle != nil, !member.isTooCloseForDirection else { return nil }
             return CompassDial.Needle(id: member.slot,
                                       rotation: needleRotations[member.slot] ?? member.needleAngle ?? 0,
-                                      color: member.color,
+                                      // On a screen full of their colour the arrow would vanish.
+                                      color: isColored && member.slot == focusedSlot ? .white : member.color,
                                       isFocused: member.slot == focusedSlot,
                                       isStale: member.snapshot.isStale)
         }
@@ -179,10 +199,10 @@ struct CompassScreen: View {
                 if model.isMutual {
                     Text("지금 서로 마주보고 있어요")
                         .font(.title2.weight(.bold))
-                        .foregroundStyle(member.color)
+                        .foregroundStyle(isColored ? .white : member.color)
                     Text("\(member.name)님도 당신 쪽을 보고 있어요")
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                 } else if member.isTooCloseForDirection {
                     Text("가까이 있어요")
                         .font(.title2.weight(.bold))
@@ -245,7 +265,7 @@ struct CompassScreen: View {
                     Text("\(Int(now.timeIntervalSince(since)))초째 마주보는 중")
                         .font(.footnote.weight(.medium))
                         .monospacedDigit()
-                        .foregroundStyle(member.color)
+                        .foregroundStyle(isColored ? .white : member.color)
                 } else {
                     if member.snapshot.isStale {
                         Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
@@ -268,7 +288,7 @@ struct CompassScreen: View {
                 if model.facedDayCount > 0 {
                     Label("함께 마주본 날 \(model.facedDayCount)일", systemImage: "heart.fill")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                 }
 
                 if case .failed(let message) = model.syncStatus {
@@ -424,7 +444,8 @@ struct CompassScreen: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 16).fill(Color.white.opacity(0.06)))
+            .background(RoundedRectangle(cornerRadius: 16)
+                .fill(isColored ? Color.black.opacity(0.35) : Color.white.opacity(0.06)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isOn ? String(localized: "방향 나누기 켜짐") : String(localized: "방향 나누기 꺼짐"))
@@ -525,23 +546,93 @@ struct CompassScreen: View {
     private var background: some View {
         ZStack {
             Color(red: 0.04, green: 0.05, blue: 0.09)
-            if model.isMutual, let color = model.focusedMember?.color {
-                RadialGradient(colors: [color.opacity(0.4), .clear],
-                               center: .center, startRadius: 20, endRadius: 420)
-                    // The whole room breathes with the beat.
-                    .keyframeAnimator(initialValue: 0.6, trigger: beat) { glow, opacity in
-                        glow.opacity(opacity)
-                    } keyframes: { _ in
-                        KeyframeTrack {
-                            CubicKeyframe(1.0, duration: 0.1)
-                            CubicKeyframe(0.6, duration: 0.75)
-                        }
+            if let color = model.focusedMember?.color {
+                if mutualStyle == .none {
+                    if model.isMutual {
+                        RadialGradient(colors: [color.opacity(0.4), .clear],
+                                       center: .center, startRadius: 20, endRadius: 420)
+                            // The whole room breathes with the beat.
+                            .keyframeAnimator(initialValue: 0.6, trigger: beat) { glow, opacity in
+                                glow.opacity(opacity)
+                            } keyframes: { _ in
+                                KeyframeTrack {
+                                    CubicKeyframe(1.0, duration: 0.1)
+                                    CubicKeyframe(0.6, duration: 0.75)
+                                }
+                            }
+                            .transition(.opacity)
                     }
-                    .transition(.opacity)
+                } else {
+                    GeometryReader { proxy in
+                        let centerY = dialCenterY.map { $0 - proxy.frame(in: .global).minY }
+                            ?? proxy.size.height / 2
+                        ZStack {
+                            if model.isMutual {
+                                seatColors(their: color, size: proxy.size, centerY: centerY)
+                            }
+                        }
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                    }
+                }
             }
         }
         .ignoresSafeArea()
         .animation(.easeInOut(duration: 0.6), value: model.isMutual)
+    }
+
+    /// The screen taken over by seat colours, starting from the middle of the
+    /// dial: theirs alone, or theirs from above meeting mine from below.
+    @ViewBuilder
+    private func seatColors(their: Color, size: CGSize, centerY: CGFloat) -> some View {
+        let center = CGPoint(x: size.width / 2, y: centerY)
+
+        if mutualStyle == .flood {
+            let reach = 2 * hypot(size.width / 2, max(centerY, size.height - centerY))
+            Circle()
+                .fill(their)
+                .overlay(Circle().fill(MutualStyle.shade))
+                .frame(width: reach, height: reach)
+                .position(center)
+                .transition(.asymmetric(
+                    insertion: .scale(scale: 0.01, anchor: UnitPoint(x: 0.5, y: centerY / size.height)),
+                    removal: .opacity))
+        } else {
+            Rectangle()
+                .fill(their)
+                .overlay(MutualStyle.shade)
+                .frame(height: centerY)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .transition(.move(edge: .top))
+            Rectangle()
+                .fill(model.myColor)
+                .overlay(MutualStyle.shade)
+                .frame(height: size.height - centerY)
+                .frame(maxHeight: .infinity, alignment: .bottom)
+                .transition(.move(edge: .bottom))
+            // Where the two colours touch.
+            Rectangle()
+                .fill(.white)
+                .frame(height: 2)
+                .blur(radius: 3)
+                .position(center)
+                .transition(.opacity)
+        }
+
+        // The colour breathes with the beat, from the dial outward.
+        Circle()
+            .fill(RadialGradient(colors: [.white.opacity(0.4), .clear],
+                                 center: .center, startRadius: 0, endRadius: 280))
+            .frame(width: 560, height: 560)
+            .position(center)
+            .keyframeAnimator(initialValue: 0.0, trigger: beat) { glow, opacity in
+                glow.opacity(opacity)
+            } keyframes: { _ in
+                KeyframeTrack {
+                    CubicKeyframe(1.0, duration: 0.1)
+                    CubicKeyframe(0.0, duration: 0.75)
+                }
+            }
+            .transition(.opacity)
     }
 
     private var accessibilityDial: String {

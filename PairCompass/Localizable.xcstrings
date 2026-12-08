@@ -1448,6 +1448,86 @@
           }
         }
       }
+    },
+    "상대 색으로 물들기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill with their color"
+          }
+        }
+      }
+    },
+    "두 색이 만나기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two colors meet"
+          }
+        }
+      }
+    },
+    "적용하지 않음": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No color change"
+          }
+        }
+      }
+    },
+    "마주본 순간, 화면 색을 바꿀까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the screen color when you face each other?"
+          }
+        }
+      }
+    },
+    "그룹 탭에서 언제든 바꿀 수 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change this any time in the Group tab"
+          }
+        }
+      }
+    },
+    "마주본 순간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you face each other"
+          }
+        }
+      }
+    },
+    "화면 색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen color"
+          }
+        }
+      }
+    },
+    "둘이 마주보는 순간 화면 전체의 색을 바꿔요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the color of the whole screen the moment you face each other."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

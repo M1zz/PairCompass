@@ -256,6 +256,10 @@ final class AppModel {
     private(set) var screenshotOpensGroupTab = false
     private var isScreenshotScene = false
 
+    /// The app is driving itself for a recording or a store screenshot, so it
+    /// must not stop to ask the person anything.
+    var isScripted: Bool { isAutoDemo || isScreenshotScene }
+
     /// `-ScreenshotScene mutual|facingMe|aiming|group` sets up the demo in a
     /// fixed state, so store screenshots come out the same in every language.
     /// Only ever touches the demo — it never reaches the network.

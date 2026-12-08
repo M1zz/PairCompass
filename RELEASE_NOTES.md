@@ -1,3 +1,17 @@
+## 2026.50.2
+
+### 앱스토어 (한국어)
+
+마주보는 순간 화면이 그 사람 색으로 물들어요
+내 색과 그 사람 색이 만나게 할 수도 있어요
+그룹 탭에서 원하는 방식을 고를 수 있어요
+
+### App Store (English)
+
+Facing each other now colors the screen
+Or let both your colors meet halfway
+Pick the style you like in the Group tab
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)

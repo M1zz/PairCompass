@@ -9,6 +9,7 @@ struct GroupScreen: View {
     @State private var isWorking = false
     @State private var confirmLeave = false
     @FocusState private var isCodeFocused: Bool
+    @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
 
     var body: some View {
         @Bindable var model = model
@@ -31,6 +32,21 @@ struct GroupScreen: View {
                     invitationSection
                 } else {
                     startSection
+                }
+
+                Section {
+                    Picker("화면 색", selection: Binding(
+                        get: { MutualStyle(rawValue: mutualStyleRaw) ?? .none },
+                        set: { mutualStyleRaw = $0.rawValue }
+                    )) {
+                        ForEach(MutualStyle.allCases) { style in
+                            Text(verbatim: style.title).tag(style)
+                        }
+                    }
+                } header: {
+                    Text("마주본 순간")
+                } footer: {
+                    Text("둘이 마주보는 순간 화면 전체의 색을 바꿔요.")
                 }
 
                 // Siri와 단축어 — 앱을 열지 않고 할 수 있는 말
