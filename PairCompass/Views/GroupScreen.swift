@@ -1,4 +1,4 @@
-import AppIntents
+import LeeoKit
 import SwiftUI
 import UIKit
 
@@ -49,18 +49,13 @@ struct GroupScreen: View {
                     Text("둘이 마주보는 순간 화면 전체의 색을 바꿔요.")
                 }
 
-                // Siri와 단축어 — 앱을 열지 않고 할 수 있는 말
+                // 의견 보내기 · 리뷰 · Siri와 단축어 · 정책 링크 · 버전 — every app of mine
+                // keeps these in the same place, so LeeoKit draws them.
                 Section {
-                    Label("“서로나침반에서 그 사람 어느 쪽이야”", systemImage: "location.north.line")
-                    Label("“서로나침반에서 마주보자 보내줘”", systemImage: "hand.wave")
-                    Label("“서로나침반 우리 며칠 마주봤어”", systemImage: "calendar")
-                    ShortcutsLink()
-                        .frame(maxWidth: .infinity)
-                        .listRowBackground(Color.clear)
+                    LeeoSupportSection<PairCompassSpec>()
+                    NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 } header: {
-                    Text("Siri와 단축어")
-                } footer: {
-                    Text("앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.")
+                    Text("지원")
                 }
 
                 Section {

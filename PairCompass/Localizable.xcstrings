@@ -1528,6 +1528,116 @@
           }
         }
       }
+    },
+    "지원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "프로필 사진": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile photos"
+          }
+        }
+      }
+    },
+    "화살표가 가리키는 쪽에 그 사람 사진이 보여요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See their photo right where the arrow points."
+          }
+        }
+      }
+    },
+    "약속 시간 알림": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A daily time to face each other"
+          }
+        }
+      }
+    },
+    "매일 정한 시간에 마주보자고 알려 줘요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A reminder at the time you both picked, every day."
+          }
+        }
+      }
+    },
+    "홈 화면 위젯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home Screen widget"
+          }
+        }
+      }
+    },
+    "앱을 열지 않고 그 사람이 있는 쪽을 볼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See which way they are without opening the app."
+          }
+        }
+      }
+    },
+    "애플워치에서 마주보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facing each other on Apple Watch"
+          }
+        }
+      }
+    },
+    "손목에서도 방향을 보고 함께 두근거려요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the direction and feel the heartbeat on your wrist."
+          }
+        }
+      }
+    },
+    "마주본 순간 화면 색": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen color when you face each other"
+          }
+        }
+      }
+    },
+    "마주보는 순간 화면이 그 사람 색으로 물들어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen fills with their color the moment you face each other."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

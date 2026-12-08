@@ -1,4 +1,3 @@
-import AppIntents
 import Combine
 import CoreLocation
 import SwiftUI
@@ -19,8 +18,6 @@ struct CompassScreen: View {
     @State private var beat = 0
     /// My back is turned on the person the compass is about.
     @State private var isSulking = false
-    /// Siri 에게 '그 사람 어느 쪽이야' 를 물을 수 있다고 한 번 알린다. 닫으면 다시 뜨지 않는다.
-    @AppStorage("siriTip.whereIsMember") private var showsSiriTip = true
     /// How the mutual moment colours the screen. Empty until chosen once.
     @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
     @State private var showsStyleChooser = false
@@ -47,11 +44,6 @@ struct CompassScreen: View {
                     if model.isInGroup {
                         sharingBar
                         notificationHint
-                    }
-
-                    // 그룹에 상대가 보일 때만 — 처음 안내(그룹 만들기 · 들어가기)와 겹치지 않는다.
-                    if showsSiriTip, model.isInGroup, !model.others.isEmpty, !model.isDemoMode {
-                        SiriTipView(intent: WhereIsMemberIntent(), isVisible: $showsSiriTip)
                     }
 
                     Group {

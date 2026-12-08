@@ -260,6 +260,11 @@ final class AppModel {
     /// must not stop to ask the person anything.
     var isScripted: Bool { isAutoDemo || isScreenshotScene }
 
+    /// Known from the launch arguments, before the first screen is built: a
+    /// store screenshot or the review recording must not have cards slide over it.
+    static let isScriptedLaunch = UserDefaults.standard.string(forKey: "ScreenshotScene") != nil
+        || UserDefaults.standard.bool(forKey: "AutoDemo")
+
     /// `-ScreenshotScene mutual|facingMe|aiming|group` sets up the demo in a
     /// fixed state, so store screenshots come out the same in every language.
     /// Only ever touches the demo — it never reaches the network.
