@@ -16,7 +16,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 ### 키워드
 
-롱디,연인,애인,남자친구,여자친구,유학,해외,가족,보고싶어,방향,화살표,위치공유,기념일,선물,곰신,군대,그리움,감성,해외연애,유학생,롱디커플,기러기
+롱디,연인,애인,남자친구,여자친구,유학,해외,가족,보고싶어,방향,화살표,위치공유,기념일,선물,곰신,군대,그리움,감성,해외연애,유학생,롱디커플,기러기,나침반,원거리
 
 ### 프로모션 텍스트
 
@@ -83,7 +83,7 @@ Face each other from afar
 
 ### 키워드
 
-ldr,couple,boyfriend,girlfriend,love,miss,relationship,arrow,abroad,military,family
+ldr,couple,boyfriend,girlfriend,love,miss,relationship,arrow,abroad,military,family,compass,partner
 
 ### 프로모션 텍스트
 

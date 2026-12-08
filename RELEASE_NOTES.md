@@ -1,3 +1,17 @@
+## 2026.50.3
+
+### 앱스토어 (한국어, ko)
+
+앱 안에서 바로 의견을 보낼 수 있어요
+앞으로 만들 기능을 미리 볼 수 있어요
+새 버전이 나오면 앱에서 알려 줘요
+
+### App Store (English, en)
+
+Send feedback right from the app
+See what features are coming next
+Get a heads-up when a new version is out
+
 ## 2026.50.2
 
 ### 앱스토어 (한국어)
