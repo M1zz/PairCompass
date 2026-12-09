@@ -10,8 +10,11 @@ struct FacingHistory {
     private let key = "facedDays"
 
     /// "2026-12-01" strings, one per day with at least one mutual moment.
-    private var days: Set<String> {
-        Set(defaults.stringArray(forKey: key) ?? [])
+    /// Settable so the person can put back days the app missed — before it
+    /// counted, or while they could not find each other — or take one away.
+    var days: Set<String> {
+        get { Set(defaults.stringArray(forKey: key) ?? []) }
+        nonmutating set { defaults.set(Array(newValue).sorted(), forKey: key) }
     }
 
     var dayCount: Int { days.count }
@@ -26,7 +29,7 @@ struct FacingHistory {
         defaults.set(Array(updated), forKey: key)
     }
 
-    private static func dayKey(for date: Date) -> String {
+    static func dayKey(for date: Date) -> String {
         let parts = Calendar.current.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }

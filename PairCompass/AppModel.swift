@@ -533,6 +533,15 @@ final class AppModel {
         }
     }
 
+    /// The faced days as "2026-12-01" keys, editable by hand on the calendar.
+    var facedDays: Set<String> {
+        get { history.days }
+        set {
+            history.days = newValue
+            facedDayCount = history.dayCount
+        }
+    }
+
     // MARK: - 마주보자 (invitation)
 
     /// How long a seat stays un-invitable after an invitation. The group code

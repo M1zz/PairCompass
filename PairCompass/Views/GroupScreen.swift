@@ -43,6 +43,15 @@ struct GroupScreen: View {
                             Text(verbatim: style.title).tag(style)
                         }
                     }
+                    NavigationLink {
+                        FacedDaysScreen()
+                    } label: {
+                        LabeledContent {
+                            Text("\(model.facedDayCount)일")
+                        } label: {
+                            Label("함께 마주본 날", systemImage: "heart.fill")
+                        }
+                    }
                 } header: {
                     Text("마주본 순간")
                 } footer: {

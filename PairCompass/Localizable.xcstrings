@@ -1638,6 +1638,98 @@
           }
         }
       }
+    },
+    "이전 달 보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show earlier month"
+          }
+        }
+      }
+    },
+    "빠진 날을 누르면 하트가 채워져요.\n이 기록은 이 폰에만 남아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a missed day to fill in its heart.\nThis record stays on this phone only."
+          }
+        }
+      }
+    },
+    "함께 마주본 날": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days We Faced"
+          }
+        }
+      }
+    },
+    "우리가 마주본 날": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days we faced each other"
+          }
+        }
+      }
+    },
+    "%@에 처음 마주보고 %lld일째": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %2$lld since you first faced each other on %1$@"
+          }
+        }
+      }
+    },
+    "서로 마주보면 여기에 하트가 하나씩 생겨요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each time you face each other, a heart appears here"
+          }
+        }
+      }
+    },
+    "%lld일": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld day"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "두 번 탭하면 마주본 날에 더하거나 빼요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to add or remove this day"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

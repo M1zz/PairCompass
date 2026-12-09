@@ -3,18 +3,18 @@
 ### 앱스토어 (한국어, ko)
 
 가까이 있어도 서로의 방향을 찾을 수 있어요
+마주본 날을 하트 달력으로 보고 빠진 날도 채워요
 앱 안에서 바로 의견을 보낼 수 있어요
 앞으로 만들 기능을 미리 볼 수 있어요
 새 버전이 나오면 앱에서 알려 줘요
-이상한 오류 문구가 뜨지 않아요
 
 ### App Store (English, en)
 
-Find each other's direction even when close
+Find each other even when you're close
+Mark your days on a new heart calendar
 Send feedback right from the app
 See what features are coming next
 Get a heads-up when a new version is out
-No more confusing error messages
 
 ## 2026.50.2
 

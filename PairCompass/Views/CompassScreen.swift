@@ -21,6 +21,8 @@ struct CompassScreen: View {
     /// How the mutual moment colours the screen. Empty until chosen once.
     @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
     @State private var showsStyleChooser = false
+    /// `-OpenFacedDays YES` opens the calendar at launch, for a screenshot.
+    @State private var showsFacedDays = UserDefaults.standard.bool(forKey: "OpenFacedDays")
     /// Where the middle of the dial sits on screen: the colour starts there.
     @State private var dialCenterY: CGFloat?
 
@@ -94,6 +96,9 @@ struct CompassScreen: View {
         }) {
             MutualStyleChooser(theirColor: model.focusedMember?.color ?? .orange,
                                myColor: model.myColor) { mutualStyleRaw = $0.rawValue }
+        }
+        .sheet(isPresented: $showsFacedDays) {
+            NavigationStack { FacedDaysScreen() }
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .task(id: model.isMutual) { await runHeartbeat() }
@@ -278,9 +283,15 @@ struct CompassScreen: View {
                 }
 
                 if model.facedDayCount > 0 {
-                    Label("함께 마주본 날 \(model.facedDayCount)일", systemImage: "heart.fill")
+                    Button { showsFacedDays = true } label: {
+                        HStack(spacing: 4) {
+                            Label("함께 마주본 날 \(model.facedDayCount)일", systemImage: "heart.fill")
+                            Image(systemName: "chevron.right").imageScale(.small)
+                        }
                         .font(.caption)
                         .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+                    }
+                    .buttonStyle(.plain)
                 }
 
                 if case .failed(let message) = model.syncStatus {
