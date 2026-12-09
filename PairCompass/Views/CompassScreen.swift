@@ -25,6 +25,8 @@ struct CompassScreen: View {
     @EnvironmentObject private var pro: LeeoStore
     @State private var paywall: ProFeature?
     @State private var showsLooks = false
+    /// `-OpenInvite YES` opens the invitation at launch, for a screenshot.
+    @State private var showsInvite = UserDefaults.standard.bool(forKey: "OpenInvite")
     /// `-OpenFacedDays YES` opens the calendar at launch, for a screenshot.
     @State private var showsFacedDays = UserDefaults.standard.bool(forKey: "OpenFacedDays")
     /// Where the middle of the dial sits on screen: the colour starts there.
@@ -104,6 +106,7 @@ struct CompassScreen: View {
         .sheet(isPresented: $showsFacedDays) {
             NavigationStack { FacedDaysScreen() }
         }
+        .sheet(isPresented: $showsInvite) { InviteShareSheet() }
         .sheet(isPresented: $showsLooks) {
             NavigationStack { LooksScreen() }
         }
@@ -577,7 +580,7 @@ struct CompassScreen: View {
             Text(model.formattedGroupCode)
                 .font(.system(.largeTitle, design: .monospaced).weight(.bold))
                 .textSelection(.enabled)
-            ShareLink(item: model.shareMessage) {
+            Button { showsInvite = true } label: {
                 Label("코드 보내기", systemImage: "square.and.arrow.up")
                     .font(.headline)
                     .padding(.horizontal, 24)

@@ -428,11 +428,13 @@ final class AppModel {
         return live.first(where: \.isFacingMe) ?? live.first ?? all.first
     }
 
+    static let appStoreLink = "https://apps.apple.com/app/id6808478977"
+
     var shareMessage: String {
         String(localized: """
         서로나침반에서 우리 서로 마주봐요.
         앱에서 이 코드를 입력해 주세요: \(formattedGroupCode)
-        """)
+        """) + "\n" + Self.appStoreLink
     }
 
     // MARK: - Lifecycle

@@ -13,6 +13,7 @@ struct GroupScreen: View {
     @EnvironmentObject private var pro: LeeoStore
     @State private var paywall: ProFeature?
     @State private var showsAddGroup = false
+    @State private var showsInvite = false
     @State private var showsGiftSupport = false
     @State private var showsManageSubscription = false
     @State private var restoreMessage: String?
@@ -114,6 +115,7 @@ struct GroupScreen: View {
             .navigationTitle("그룹")
             .disabled(isWorking)
             .proPaywall($paywall, store: pro)
+            .sheet(isPresented: $showsInvite) { InviteShareSheet() }
             .sheet(isPresented: $showsAddGroup) { addGroupSheet }
             .sheet(isPresented: $showsGiftSupport) {
                 NavigationStack {
@@ -317,9 +319,10 @@ struct GroupScreen: View {
                         .font(.system(.title2, design: .monospaced).weight(.bold))
                         .textSelection(.enabled)
                     Spacer()
-                    ShareLink(item: model.shareMessage) {
+                    Button { showsInvite = true } label: {
                         Image(systemName: "square.and.arrow.up")
                     }
+                    .buttonStyle(.borderless)
                     .accessibilityLabel("코드 보내기")
                 }
                 Button("코드 새로 만들기") {
