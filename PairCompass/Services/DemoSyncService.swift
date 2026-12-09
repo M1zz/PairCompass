@@ -83,7 +83,19 @@ final class DemoSyncService: BeaconSyncService {
             displayName: Self.partnerName,
             coordinate: Geo.coordinate(from: anchor, bearing: 118, distance: 1_150_000),
             updatedAt: Date(),
-            facingMemberID: isFacingMe ? myMemberIDProvider?() : nil
+            facingMemberID: isFacingMe ? myMemberIDProvider?() : nil,
+            signalTo: echoAt.flatMap { $0 <= Date() ? myMemberIDProvider?() : nil },
+            signalAt: echoAt.flatMap { $0 <= Date() ? $0 : nil }
         )
     }
+
+    /// The pretend partner taps back a moment after I tap, so the demo shows a
+    /// signal arriving too.
+    private var echoAt: Date?
+
+    func echoSignal(from slot: Int) {
+        echoAt = Date().addingTimeInterval(1.5)
+    }
+
+    func accountName() async -> String? { nil }
 }

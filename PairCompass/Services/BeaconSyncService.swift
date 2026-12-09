@@ -18,6 +18,10 @@ protocol BeaconSyncService: AnyObject {
     /// am in — creating the missing and deleting the rest, so a group I left
     /// cannot keep buzzing this phone. An empty list removes them all.
     func syncPokeSubscriptions(_ seats: [Seat]) async throws
+
+    /// This phone's iCloud account as CloudKit names it, so a kick can follow
+    /// the person across reinstalls. Nil when unknown.
+    func accountName() async -> String?
 }
 
 /// One group I am in, and my seat there.

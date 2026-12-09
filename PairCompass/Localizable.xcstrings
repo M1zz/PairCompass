@@ -2434,6 +2434,126 @@
           }
         }
       }
+    },
+    "%@ 그룹을 만든 사람이 나를 내보냈어요. 내 위치는 그 그룹에서 지워졌어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The creator of %@ removed you. Your location was deleted from that group."
+          }
+        }
+      }
+    },
+    "%@님에게 신호 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a signal to %@"
+          }
+        }
+      }
+    },
+    "%@님을 내보낼까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@ from the group?"
+          }
+        }
+      }
+    },
+    "그룹에서 내보내졌어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were removed from a group"
+          }
+        }
+      }
+    },
+    "그룹을 만든 사람은 멤버를 왼쪽으로 밀어 내보낼 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As the group's creator, swipe a member left to remove them."
+          }
+        }
+      }
+    },
+    "내보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "눌러서 신호 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to send a signal"
+          }
+        }
+      }
+    },
+    "방장": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
+          }
+        }
+      }
+    },
+    "상대 폰이 진동하고 화면에 빛이 날아가요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their phone buzzes and a light flies across their screen"
+          }
+        }
+      }
+    },
+    "이 그룹에서 세 번 내보내져서 다시 들어갈 수 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You were removed from this group three times, so you can't join it again."
+          }
+        }
+      }
+    },
+    "이번이 세 번째예요. 이 그룹에 다시 들어올 수 없게 돼요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the third time. They won't be able to join this group again."
+          }
+        }
+      }
+    },
+    "코드로 다시 들어올 수 있어요. 세 번 내보내면 다시 들어올 수 없어요. 이번이 %lld번째예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They can come back with the code. After three removals they can't. This is removal %lld."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

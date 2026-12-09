@@ -11,6 +11,7 @@ final class CloudKitSyncService: BeaconSyncService {
 
     private let injectedContainer: CKContainer?
     private var cachedDatabase: CKDatabase?
+    private var cachedContainer: CKContainer?
 
     /// Names the container outright instead of asking for `CKContainer.default()`.
     ///
@@ -38,6 +39,7 @@ final class CloudKitSyncService: BeaconSyncService {
             container = await Task.detached { CKContainer(identifier: identifier) }.value
         }
         let database = container.publicCloudDatabase
+        cachedContainer = container
         cachedDatabase = database
         return database
     }
@@ -53,24 +55,31 @@ final class CloudKitSyncService: BeaconSyncService {
         let record = CKRecord(recordType: BeaconSnapshot.recordType,
                               recordID: recordID(groupCode: snapshot.groupCode, slot: snapshot.slot))
         snapshot.apply(to: record)
-        if schemaLacksFacingTrail {
-            BeaconSnapshot.facingTrailKeys.forEach { record[$0] = nil }
-        }
-        do {
-            try await save(record)
-        } catch let error as CKError where !schemaLacksFacingTrail && Self.isSchemaRejection(error) {
-            // The "last looked your way" fields are newer than the production
-            // schema until it is deployed. Losing that one line is fine;
-            // losing the whole beacon is not.
-            schemaLacksFacingTrail = true
-            BeaconSnapshot.facingTrailKeys.forEach { record[$0] = nil }
-            do { try await save(record) } catch { throw Self.translate(error) }
-        } catch {
-            throw Self.translate(error)
+        strippedKeys.forEach { record[$0] = nil }
+        while true {
+            do {
+                try await save(record)
+                return
+            } catch let error as CKError where Self.isSchemaRejection(error) {
+                // Production has not been given the newer fields yet: drop the
+                // newest group and try again, down to the plain beacon.
+                guard let next = BeaconSnapshot.optionalKeyGroups.first(where: { !Set($0).isSubset(of: strippedKeys) })
+                else { throw Self.translate(error) }
+                strippedKeys.formUnion(next)
+                next.forEach { record[$0] = nil }
+            } catch {
+                throw Self.translate(error)
+            }
         }
     }
 
-    private var schemaLacksFacingTrail = false
+    /// Optional fields this container turned out not to know, for this run.
+    private var strippedKeys: Set<String> = []
+
+    func accountName() async -> String? {
+        _ = await database()
+        return try? await cachedContainer?.userRecordID().recordName
+    }
 
     private func save(_ record: CKRecord) async throws {
         // .allKeys + a freshly built record means "last writer wins",

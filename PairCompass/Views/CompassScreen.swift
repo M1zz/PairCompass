@@ -16,7 +16,10 @@ struct CompassScreen: View {
     @State private var now = Date()
     @State private var dragReference: CGFloat = 0
     /// Heartbeats since the two of us turned to each other.
+    /// Bumped by every signal sent or received; the dial and the screen pulse once.
     @State private var beat = 0
+    @State private var flights: [SignalFlight] = []
+    @State private var lastSignalTap = Date.distantPast
     /// My back is turned on the person the compass is about.
     @State private var isSulking = false
     /// How the mutual moment colours the screen. Empty until chosen once.
@@ -120,7 +123,15 @@ struct CompassScreen: View {
             }
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
-        .task(id: model.isMutual) { await runHeartbeat() }
+        .onChange(of: model.incomingSignal) { _, signal in
+            guard let signal, let member = model.members.first(where: { $0.slot == signal.slot }) else { return }
+            launch(SignalFlight(color: signalColor(member), angle: member.needleAngle ?? 0, inbound: true))
+            Task {
+                try? await Task.sleep(for: .seconds(SignalFlight.travel))
+                Self.feelArrival()
+                beat += 1
+            }
+        }
         .sensoryFeedback(trigger: isSulking) { _, sulking in
             sulking ? .impact(weight: .heavy) : nil
         }
@@ -131,23 +142,57 @@ struct CompassScreen: View {
         }
     }
 
-    /// While facing each other both phones beat like a heart — lub-dub, once a
-    /// second, on the whole second of the clock. The two phones never talk to
-    /// each other about it; they share the time, so they beat together.
-    private func runHeartbeat() async {
-        guard model.isMutual else { return }
-        let lub = UIImpactFeedbackGenerator(style: .heavy)
-        let dub = UIImpactFeedbackGenerator(style: .medium)
-        while !Task.isCancelled {
-            let time = Date().timeIntervalSince1970
-            try? await Task.sleep(for: .seconds(time.rounded(.up) - time + 0.001))
-            guard !Task.isCancelled else { return }
-            lub.impactOccurred(intensity: 1)
-            beat += 1
-            try? await Task.sleep(for: .milliseconds(200))
-            guard !Task.isCancelled else { return }
-            dub.impactOccurred(intensity: 0.6)
+    /// Their signal landing: three knocks, hard to soft.
+    private static func feelArrival() {
+        let heavy = UIImpactFeedbackGenerator(style: .heavy)
+        heavy.impactOccurred(intensity: 1)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { heavy.impactOccurred(intensity: 0.8) }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.26) {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.5)
         }
+    }
+
+    private func launch(_ flight: SignalFlight) {
+        flights.append(flight)
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            flights.removeAll { $0.id == flight.id }
+        }
+    }
+
+    /// On a screen full of their colour, their light would vanish.
+    private func signalColor(_ member: AppModel.Member) -> Color {
+        isColored ? .white : member.color
+    }
+
+    private func sendSignal(to member: AppModel.Member) {
+        guard Date().timeIntervalSince(lastSignalTap) > 0.6 else { return }
+        lastSignalTap = Date()
+        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        beat += 1
+        launch(SignalFlight(color: signalColor(member), angle: member.needleAngle ?? 0, inbound: false))
+        Task { await model.sendSignal(to: member) }
+    }
+
+    /// While facing each other, the readout is one thing: send them a signal.
+    private func signalButton(_ member: AppModel.Member) -> some View {
+        let tint = signalColor(member)
+        return Button { sendSignal(to: member) } label: {
+            VStack(spacing: 8) {
+                ZStack {
+                    Circle().fill(tint.opacity(0.22))
+                    Circle().stroke(tint.opacity(0.6), lineWidth: 2)
+                    Image(systemName: "hand.tap.fill").font(.system(size: 30))
+                }
+                .frame(width: 78, height: 78)
+                Text("눌러서 신호 보내기")
+                    .font(.footnote.weight(.semibold))
+            }
+            .foregroundStyle(tint)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(member.name)님에게 신호 보내기")
+        .accessibilityHint("상대 폰이 진동하고 화면에 빛이 날아가요")
     }
 
     /// They are already looking my way and I am turning in: the last 60° are
@@ -190,6 +235,7 @@ struct CompassScreen: View {
                 .animation(.easeInOut(duration: 0.4), value: model.isMutual)
                 .accessibilityElement()
                 .accessibilityLabel(accessibilityDial)
+                .overlay { SignalFlightsLayer(flights: flights) }
 
             readout
 
@@ -285,6 +331,7 @@ struct CompassScreen: View {
                         .font(.footnote.weight(.medium))
                         .monospacedDigit()
                         .foregroundStyle(isColored ? .white : member.color)
+                    signalButton(member)
                 } else {
                     if member.snapshot.isStale {
                         Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")

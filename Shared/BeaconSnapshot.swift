@@ -25,6 +25,16 @@ struct BeaconSnapshot: Equatable, Identifiable {
     /// away, so the other side can see "they looked my way 5 minutes ago".
     var lastFacingMemberID: String?
     var lastFacingAt: Date?
+    /// A tap sent while facing someone: whom it is for, and when.
+    var signalTo: String?
+    var signalAt: Date?
+    /// Only the group owner's beacon carries this: who was asked to leave
+    /// (`GroupKick.Entry`, one string each). Owners are the only writers of
+    /// their own record, so nobody else can add to it.
+    var kicks: [String] = []
+    /// The iCloud account that wrote this record. Read only; survives a reinstall,
+    /// so a kick sticks to the person rather than to one install.
+    var account: String?
 
     var id: String { "\(groupCode)-\(slot)" }
 
@@ -57,7 +67,10 @@ struct BeaconSnapshot: Equatable, Identifiable {
          updatedAt: Date,
          facingMemberID: String? = nil,
          lastFacingMemberID: String? = nil,
-         lastFacingAt: Date? = nil) {
+         lastFacingAt: Date? = nil,
+         signalTo: String? = nil,
+         signalAt: Date? = nil,
+         kicks: [String] = []) {
         self.groupCode = groupCode
         self.slot = slot
         self.memberID = memberID
@@ -68,6 +81,9 @@ struct BeaconSnapshot: Equatable, Identifiable {
         self.facingMemberID = facingMemberID
         self.lastFacingMemberID = lastFacingMemberID
         self.lastFacingAt = lastFacingAt
+        self.signalTo = signalTo
+        self.signalAt = signalAt
+        self.kicks = kicks
     }
 
     /// When this person last turned towards `memberID`, if they ever did.
@@ -101,7 +117,11 @@ extension BeaconSnapshot {
                   updatedAt: updatedAt,
                   facingMemberID: record["facingMemberID"] as? String,
                   lastFacingMemberID: record["lastFacingMemberID"] as? String,
-                  lastFacingAt: record["lastFacingAt"] as? Date)
+                  lastFacingAt: record["lastFacingAt"] as? Date,
+                  signalTo: record["signalTo"] as? String,
+                  signalAt: record["signalAt"] as? Date,
+                  kicks: record["kicks"] as? [String] ?? [])
+        account = record.creatorUserRecordID?.recordName
     }
 
     func apply(to record: CKRecord) {
@@ -115,6 +135,10 @@ extension BeaconSnapshot {
         record["facingMemberID"] = facingMemberID as CKRecordValue?
         record["lastFacingMemberID"] = lastFacingMemberID as CKRecordValue?
         record["lastFacingAt"] = lastFacingAt as CKRecordValue?
+        record["signalTo"] = signalTo as CKRecordValue?
+        record["signalAt"] = signalAt as CKRecordValue?
+        // An empty list is left out, so a record without kicks stays as it was.
+        record["kicks"] = kicks.isEmpty ? nil : kicks as CKRecordValue
     }
 
     /// A whole group is four fetches by record name — no query, no index.
@@ -131,7 +155,11 @@ extension BeaconSnapshot {
             .sorted { $0.slot < $1.slot }
     }
 
-    /// The fields older builds never wrote. If the production schema does not
-    /// have them yet, a save is retried without them rather than failing.
-    static let facingTrailKeys = ["lastFacingMemberID", "lastFacingAt"]
+    /// Fields newer than the first schema, newest first. If production does not
+    /// have a group yet, a save is retried without it rather than failing:
+    /// losing a signal or the look trail is fine, losing the beacon is not.
+    static let optionalKeyGroups: [[String]] = [
+        ["signalTo", "signalAt", "kicks"],
+        ["lastFacingMemberID", "lastFacingAt"],
+    ]
 }

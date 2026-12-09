@@ -42,6 +42,11 @@ final class AppModel {
         var slot: Int
         /// The others' names as last seen, to tell groups apart in the switcher.
         var names: [String] = []
+        /// When I came in. A kick from before this was for an earlier visit.
+        var joinedAt: Date?
+        /// Mine to keep only while I own the group: who I asked to leave
+        /// (`GroupKick.Entry` strings). Published on my beacon in this group.
+        var kicks: [String]?
         var id: String { code }
 
         var seat: Seat { Seat(groupCode: code, slot: slot) }
@@ -474,6 +479,89 @@ final class AppModel {
         return 6
     }
 
+    // MARK: - Asking someone to leave
+
+    /// Every record in the group on screen at the last fetch, mine included.
+    private(set) var groupBeacons: [BeaconSnapshot] = []
+    /// Set when the owner asked me to leave; the app says so once.
+    var kickedNotice: String?
+    private var cachedAccount: String??
+
+    private func myAccount() async -> String? {
+        if let cachedAccount { return cachedAccount }
+        let account = await service.accountName()
+        if !isDemoMode { cachedAccount = .some(account) }
+        return account
+    }
+
+    /// The front seat on the air (`GroupKick`).
+    var ownerSlot: Int { GroupKick.ownerSlot(groupBeacons, mySlot: mySlot) }
+
+    var isOwner: Bool { isInGroup && !isDemoMode && ownerSlot == mySlot }
+
+    func isOwner(_ member: Member) -> Bool { member.slot == ownerSlot }
+
+    /// How many times this person has already been asked to leave this group.
+    func kickCount(for member: Member) -> Int {
+        let entries = (currentMembership?.kicks ?? []).compactMap(GroupKick.Entry.init)
+        return GroupKick.count(memberID: member.memberID, account: member.snapshot.account, in: entries)
+    }
+
+    /// The owner sends someone out. Their phone notices on its next look at the
+    /// group, takes its position away, and says so.
+    func kick(_ member: Member) async {
+        guard isOwner, let index = memberships.firstIndex(where: { $0.code == groupCode }) else { return }
+        let entry = GroupKick.Entry(memberID: member.memberID, account: member.snapshot.account, at: Date())
+        memberships[index].kicks = GroupKick.adding(entry, to: memberships[index].kicks ?? [])
+        others.removeAll { $0.memberID == member.memberID }
+        knownMembers.removeAll { $0.memberID == member.memberID }
+        if focusedSlot == member.slot { focusedSlot = nil }
+        updateFacing()
+        await publishIfNeeded(force: true)
+    }
+
+    private func leaveAfterKick() async {
+        let name = currentMembership?.title ?? formattedGroupCode
+        await leaveGroup()
+        kickedNotice = name
+    }
+
+    // MARK: - Signals
+
+    /// A tap sent while facing someone, kept on my beacon until the next one.
+    private var outgoingSignal: (to: String, at: Date)?
+    private var signalPending = false
+    private var lastSignalSeen: [String: Date] = [:]
+
+    /// One signal that just arrived; the compass flies it in and clears it.
+    struct IncomingSignal: Equatable {
+        let id = UUID()
+        var slot: Int
+    }
+    var incomingSignal: IncomingSignal?
+
+    /// Sends a tap to the person I am facing. It lands on their phone within a
+    /// poll or two — while facing, both sides look every two seconds.
+    func sendSignal(to member: Member) async {
+        guard !isDemoMode else {
+            demo.echoSignal(from: member.slot)
+            return
+        }
+        outgoingSignal = (member.memberID, Date())
+        signalPending = true
+        await publishIfNeeded(force: true)
+    }
+
+    private func receiveSignals(from beacons: [BeaconSnapshot]) {
+        for beacon in beacons {
+            guard beacon.signalTo == memberID, let at = beacon.signalAt,
+                  at > (lastSignalSeen[beacon.memberID] ?? .distantPast) else { continue }
+            lastSignalSeen[beacon.memberID] = at
+            // Old taps are not replayed when the app opens.
+            if Date().timeIntervalSince(at) < 15 { incomingSignal = IncomingSignal(slot: beacon.slot) }
+        }
+    }
+
     // MARK: - Group membership
 
     /// Real groups, never the demo.
@@ -489,7 +577,7 @@ final class AppModel {
     func createGroup() async {
         leaveDemoIfNeeded()
         let code = PairingCode.generate()
-        activate(Membership(code: code, slot: 1))
+        activate(Membership(code: code, slot: 1, joinedAt: Date()))
         await refreshNow()
         await offerPokes()
     }
@@ -506,18 +594,27 @@ final class AppModel {
         syncStatus = .working
         do {
             let existing = try await service.fetchGroup(code: sanitized)
+            let account = await myAccount()
+            let owner = existing.map(\.slot).min() ?? 0
+            if GroupKick.isBanned(memberID: memberID, account: account,
+                                  in: GroupKick.entries(in: existing, ownerSlot: owner)) {
+                syncStatus = .failed(String(localized: "이 그룹에서 세 번 내보내져서 다시 들어갈 수 없어요."))
+                return
+            }
             let slot: Int
             if let mine = existing.first(where: { $0.memberID == memberID }) {
                 slot = mine.slot
             } else {
                 let taken = Set(existing.filter { !$0.isExpired }.map(\.slot))
-                guard let free = GroupSlot.all.first(where: { !taken.contains($0) }) else {
+                // The front seat is the owner's; a newcomer takes it only last.
+                let order = existing.isEmpty ? GroupSlot.all : Array(GroupSlot.all.dropFirst()) + [GroupSlot.all[0]]
+                guard let free = order.first(where: { !taken.contains($0) }) else {
                     syncStatus = .failed(SyncError.groupFull.localizedDescription)
                     return
                 }
                 slot = free
             }
-            activate(Membership(code: sanitized, slot: slot))
+            activate(Membership(code: sanitized, slot: slot, joinedAt: Date()))
             syncStatus = .ok
             await refreshNow()
             await offerPokes()
@@ -842,7 +939,8 @@ final class AppModel {
                                           coordinate: coordinate,
                                           updatedAt: Date(),
                                           lastFacingMemberID: lastFacingMemberID,
-                                          lastFacingAt: lastFacingAt)
+                                          lastFacingAt: lastFacingAt,
+                                          kicks: membership.kicks ?? [])
             do {
                 try await service.publish(snapshot)
                 backgroundPublishAt[membership.code] = Date()
@@ -860,7 +958,7 @@ final class AppModel {
 
         if !force, let lastCoordinate = lastPublishedCoordinate, let lastPublishAt {
             let moved = Geo.distance(from: lastCoordinate, to: coordinate) > 1
-            let turned = lastPublishedFacing != facingMemberID
+            let turned = lastPublishedFacing != facingMemberID || signalPending
             // A facing phone keeps its record fresh so the other side can trust it.
             let maxAge: TimeInterval = facingMemberID != nil ? 4 : 60
             let aged = Date().timeIntervalSince(lastPublishAt) > maxAge
@@ -879,7 +977,10 @@ final class AppModel {
                                       updatedAt: Date(),
                                       facingMemberID: facingMemberID,
                                       lastFacingMemberID: lastFacingMemberID,
-                                      lastFacingAt: lastFacingAt)
+                                      lastFacingAt: lastFacingAt,
+                                      signalTo: outgoingSignal?.to,
+                                      signalAt: outgoingSignal?.at,
+                                      kicks: currentMembership?.kicks ?? [])
         isPublishing = true
         defer { isPublishing = false }
         do {
@@ -887,6 +988,7 @@ final class AppModel {
             lastPublishedCoordinate = coordinate
             lastPublishedFacing = snapshot.facingMemberID
             lastPublishAt = Date()
+            if snapshot.signalAt == outgoingSignal?.at { signalPending = false }
             if syncStatus != .ok { syncStatus = .ok }
         } catch {
             report(error)
@@ -897,11 +999,20 @@ final class AppModel {
         guard isInGroup else { return }
         do {
             let all = try await service.fetchGroup(code: groupCode)
+            groupBeacons = all
+            let kicks = GroupKick.entries(in: all, ownerSlot: ownerSlot)
+            if !isOwner, !isDemoMode,
+               GroupKick.wasKicked(memberID: memberID, account: await myAccount(),
+                                   joinedAt: currentMembership?.joinedAt, by: kicks) {
+                await leaveAfterKick()
+                return
+            }
             // Identity is the member ID, never the seat: two phones can land on
             // the same seat, and filtering by seat would hide the other person.
             others = all
-                .filter { $0.memberID != memberID }
+                .filter { $0.memberID != memberID && !GroupKick.isKicked($0, by: kicks) }
                 .sorted { $0.slot < $1.slot }
+            receiveSignals(from: others)
             remember(others)
             noteLooks(all)
             await resolveSlotCollisionIfNeeded(against: all)
@@ -1004,6 +1115,10 @@ final class AppModel {
         mutualSince = nil
         lastPokeSentAt = [:]
         lastGlanceSentAt = [:]
+        groupBeacons = []
+        outgoingSignal = nil
+        signalPending = false
+        lastSignalSeen = [:]
         lastPublishAt = nil
         lastPublishedCoordinate = nil
         lastPublishedFacing = nil

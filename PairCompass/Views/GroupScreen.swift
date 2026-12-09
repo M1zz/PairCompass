@@ -8,6 +8,8 @@ struct GroupScreen: View {
     @State private var joinCode = ""
     @State private var isWorking = false
     @State private var confirmLeave = false
+    /// The member the owner is about to send out.
+    @State private var kickTarget: AppModel.Member?
     @FocusState private var isCodeFocused: Bool
     @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
     @EnvironmentObject private var pro: LeeoStore
@@ -137,7 +139,26 @@ struct GroupScreen: View {
                     Text("내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.")
                 }
             }
+            .confirmationDialog(kickTarget.map { String(localized: "\($0.name)님을 내보낼까요?") } ?? "",
+                                isPresented: Binding(get: { kickTarget != nil },
+                                                     set: { if !$0 { kickTarget = nil } }),
+                                titleVisibility: .visible,
+                                presenting: kickTarget) { member in
+                Button("내보내기", role: .destructive) {
+                    run { await model.kick(member) }
+                }
+            } message: { member in
+                Text(kickMessage(for: member))
+            }
         }
+    }
+
+    private func kickMessage(for member: AppModel.Member) -> String {
+        let next = model.kickCount(for: member) + 1
+        if next >= GroupKick.banAfter {
+            return String(localized: "이번이 세 번째예요. 이 그룹에 다시 들어올 수 없게 돼요.")
+        }
+        return String(localized: "코드로 다시 들어올 수 있어요. 세 번 내보내면 다시 들어올 수 없어요. 이번이 \(next)번째예요.")
     }
 
     // MARK: - Not in a group
@@ -340,11 +361,14 @@ struct GroupScreen: View {
     }
 
     private var membersSection: some View {
-        Section("멤버") {
+        Section {
             HStack {
                 Circle().fill(model.myColor).frame(width: 10, height: 10)
                 Text(model.myName)
                 Text("나").font(.caption).foregroundStyle(.secondary)
+                if model.isOwner {
+                    Text("방장").font(.caption.weight(.semibold)).foregroundStyle(model.myColor)
+                }
                 Spacer()
             }
             ForEach(model.members) { member in
@@ -370,10 +394,28 @@ struct GroupScreen: View {
                         }
                     }
                 }
+                .swipeActions {
+                    if model.isOwner {
+                        Button("내보내기", role: .destructive) { kickTarget = member }
+                    }
+                }
+                .contextMenu {
+                    if model.isOwner {
+                        Button("내보내기", systemImage: "person.fill.xmark", role: .destructive) {
+                            kickTarget = member
+                        }
+                    }
+                }
             }
             if model.members.isEmpty {
                 Text("아직 아무도 들어오지 않았어요")
                     .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("멤버")
+        } footer: {
+            if model.isOwner, !model.members.isEmpty {
+                Text("그룹을 만든 사람은 멤버를 왼쪽으로 밀어 내보낼 수 있어요.")
             }
         }
     }

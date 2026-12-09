@@ -30,6 +30,13 @@ struct RootView: View {
             selection = .compass
             model.widgetLink = WidgetLink(url: url)
         }
+        .alert("그룹에서 내보내졌어요",
+               isPresented: Binding(get: { model.kickedNotice != nil },
+                                    set: { if !$0 { model.kickedNotice = nil } })) {
+            Button("확인", role: .cancel) {}
+        } message: {
+            Text("\(model.kickedNotice ?? "") 그룹을 만든 사람이 나를 내보냈어요. 내 위치는 그 그룹에서 지워졌어요.")
+        }
         .task {
             if model.screenshotOpensGroupTab { selection = .group }
             model.start()

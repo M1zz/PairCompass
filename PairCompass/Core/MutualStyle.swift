@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// What the whole screen does at the moment two people face each other.
-/// The heartbeat and the haptics are the same in every style; only the colour
+/// The signals and the haptics are the same in every style; only the colour
 /// changes.
 enum MutualStyle: String, CaseIterable, Identifiable {
     /// The screen becomes the other person's seat colour, spreading from the dial.
