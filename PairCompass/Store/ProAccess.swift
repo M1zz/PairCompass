@@ -55,25 +55,25 @@ enum ProAccess {
             #if DEBUG
             return true
             #else
-            // A phone that has never seen the products is not blocked: if a build
-            // goes out before the products are live, nobody hits a paywall they
-            // cannot pay through. Once seen, offline does not reopen it.
-            return storeReady ? nil : true
+            // Pro stays shut even before the products are live. Opening it for
+            // free until then would take it away again on the day they go live,
+            // from people already using it. Until then the gate says "soon"
+            // instead of showing a paywall nobody can pay through (`isSelling`).
+            return nil
             #endif
         }
     }
 
-    private static let storeReadyKey = "pro.storeReady"
-    static var storeReady: Bool { UserDefaults.standard.bool(forKey: storeReadyKey) }
+    /// True once the App Store has handed over something to buy. Before that,
+    /// the plan rows stay hidden and a Pro gate says it is on its way.
+    @MainActor
+    static func isSelling(_ store: LeeoStore) -> Bool {
+        store.products.contains { saleProductIDs.contains($0.id) }
+    }
 
-    /// Loads the products and, the first time a Pro product arrives, switches the gate on.
     @MainActor
     static func loadProducts(_ store: LeeoStore) async {
         await store.loadProducts()
-        if !storeReady, store.products.contains(where: { saleProductIDs.contains($0.id) }) {
-            UserDefaults.standard.set(true, forKey: storeReadyKey)
-            store.objectWillChange.send()
-        }
         await sync(store)
     }
 

@@ -2584,6 +2584,26 @@
           }
         }
       }
+    },
+    "서로나침반 Pro를 준비하고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PairCompass Pro is on its way"
+          }
+        }
+      }
+    },
+    "곧 열려요. 지금 쓰는 기능은 그대로 무료예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It opens soon. Everything you use now stays free."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -10,9 +10,40 @@ extension View {
     /// each drawn as it really looks. A purchase is read back into the app's store.
     func proPaywall(_ lead: Binding<ProFeature?>, store: LeeoStore) -> some View {
         sheet(item: lead) { feature in
+            ProGate(feature: feature, store: store)
+        }
+    }
+}
+
+/// The paywall once there is something to buy; until then, a plain "soon".
+private struct ProGate: View {
+    let feature: ProFeature
+    @ObservedObject var store: LeeoStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        if ProAccess.isSelling(store) {
             LeeoPaywallView<PairCompassSpec>(leadFeature: feature,
                                              showcases: ProShowcase.all(leading: feature),
                                              onPurchased: { Task { await ProAccess.sync(store) } })
+        } else {
+            VStack(spacing: 16) {
+                Image(systemName: "crown.fill")
+                    .font(.system(size: 44))
+                    .foregroundStyle(.orange)
+                Text("서로나침반 Pro를 준비하고 있어요")
+                    .font(.title3.weight(.bold))
+                Text("곧 열려요. 지금 쓰는 기능은 그대로 무료예요.")
+                    .foregroundStyle(.secondary)
+                Button("확인") { dismiss() }
+                    .buttonStyle(.borderedProminent)
+                    .padding(.top, 8)
+            }
+            .multilineTextAlignment(.center)
+            .padding(32)
+            .presentationDetents([.medium])
+            // Maybe the store was only slow: try once more while this is open.
+            .task { await ProAccess.loadProducts(store) }
         }
     }
 }

@@ -87,7 +87,7 @@ struct GroupScreen: View {
                     Text("둘이 마주보는 순간 화면 전체의 색을 바꿔요.")
                 }
 
-                planSection
+                if showsPlans { planSection }
 
                 // 의견 보내기 · 리뷰 · Siri와 단축어 · 정책 링크 · 버전 — every app of mine
                 // keeps these in the same place, so LeeoKit draws them.
@@ -268,6 +268,16 @@ struct GroupScreen: View {
     }
 
     // MARK: - 요금제와 응원
+
+    /// Nothing to show before the App Store has products to sell, unless I
+    /// already own something to manage.
+    private var showsPlans: Bool {
+        #if DEBUG
+        return true
+        #else
+        return ProAccess.isSelling(pro) || pro.hasPro
+        #endif
+    }
 
     private var planSection: some View {
         Section {
