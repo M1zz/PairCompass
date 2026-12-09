@@ -49,13 +49,13 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 
 가입 없이, 흐린 위치만
 계정도 로그인도 없습니다. 코드를 아는 사람만 그룹에 들어올 수 있어요.
-정확한 위치는 보내지 않아요. 약 500m 단위로 흐린 위치만 그룹에 공유합니다.
+정확한 위치는 보내지 않아요. 평소엔 약 500m 단위로 흐린 위치만, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 공유합니다.
 방향 나누기를 끄거나 그룹을 나가면 내 위치를 바로 지웁니다.
 광고와 추적이 없습니다.
 
 알아 두세요
 두 사람 모두 앱을 열고 있어야 방향이 실시간으로 바뀝니다.
-1.5km 안쪽처럼 아주 가까우면 방향을 표시하지 않아요.
+수십 미터 안처럼 아주 가까우면 방향을 표시하지 않아요.
 iCloud에 로그인되어 있어야 합니다. 최대 4명까지 한 그룹에 들어올 수 있어요.
 혼자 먼저 체험해 보기로 가상의 친구와 마주보기를 미리 해 볼 수 있어요.
 
@@ -116,13 +116,13 @@ Anyone who wants to think of each other at the same time every night
 
 No sign-up, blurred location
 No account and no login. Only people with your code can join.
-Your exact location is never sent. The group only gets a position blurred to about 500 m.
+Your exact location is never sent. The group gets a position blurred to about 500 m, or to about 25 m only while someone in the group is within 2 km.
 Turning off direction sharing or leaving the group deletes your location right away.
 No ads and no tracking.
 
 Good to know
 Both of you need the app open for the direction to update live.
-No direction is shown when you are very close, within about 1.5 km.
+No direction is shown when you are very close, within a few dozen meters.
 Requires an iCloud account. Up to 4 people can join one group.
 Try It on Your Own lets you practice with a pretend friend first.
 
@@ -151,10 +151,10 @@ PairCompass is for people who are far apart from someone they love: long-distanc
 
 3. How to review (no login or credentials needed)
 Single device (recommended): launch the app and tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). Allow location access. A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; the partner faces back for about 22 seconds every 30 seconds, and the screen shows "You're facing each other" with a soft heartbeat vibration. The Group tab shows the group screen; tap "End Demo" to finish.
-Two devices: both must be signed in to iCloud. On device A, tap "Start Something New" (or "Create a New Group" on the Group tab) and share the 8-character code. On device B, tap "Enter a Code", type the code, and tap "Join". Each phone now shows an arrow to the other. Tap "Ask [name] to face you" to send a push notification that arrives even when the other app is closed. Directions are hidden within about 1.5 km, so the demo is the best way to see the full flow.
+Two devices: both must be signed in to iCloud. On device A, tap "Start Something New" (or "Create a New Group" on the Group tab) and share the 8-character code. On device B, tap "Enter a Code", type the code, and tap "Join". Each phone now shows an arrow to the other. Tap "Ask [name] to face you" to send a push notification that arrives even when the other app is closed. Directions are hidden within a few dozen meters, so the demo is the best way to see the full flow.
 
 4. External services
-Apple CloudKit (public database of the app's own iCloud container) stores each member's blurred location (about 500 m grid), display name, and who they are facing. Apple Push Notification service (via CloudKit subscriptions) delivers the "Face each other?" notification. Apple Core Location and Core Motion provide location and compass heading on the device. No third-party SDKs, analytics, advertising, authentication, payment, or AI services are used. There is no developer-operated server.
+Apple CloudKit (public database of the app's own iCloud container) stores each member's blurred location (about 500 m grid, or about 25 m while another member is within 2 km), display name, and who they are facing. Apple Push Notification service (via CloudKit subscriptions) delivers the "Face each other?" notification. Apple Core Location and Core Motion provide location and compass heading on the device. No third-party SDKs, analytics, advertising, authentication, payment, or AI services are used. There is no developer-operated server.
 
 5. Regional differences
 The app works the same in all regions. The only requirement is an iCloud account for group features. The UI is available in Korean and English.

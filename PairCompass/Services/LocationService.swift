@@ -20,6 +20,19 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     let isHeadingHardwareAvailable = CLLocationManager.headingAvailable()
 
+    /// False under "approximate location", where there is no fine fix to share.
+    var hasFullAccuracy: Bool { manager.accuracyAuthorization == .fullAccuracy }
+
+    /// A city-block fix normally; a GPS-grade one while somebody is nearby,
+    /// because then a few dozen metres decide which way the arrow points.
+    var isPrecise = false {
+        didSet {
+            guard isPrecise != oldValue else { return }
+            manager.desiredAccuracy = isPrecise ? kCLLocationAccuracyNearestTenMeters : kCLLocationAccuracyHundredMeters
+            manager.distanceFilter = isPrecise ? 10 : 100
+        }
+    }
+
     var isAuthorized: Bool {
         authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways
     }
@@ -28,7 +41,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         super.init()
         manager.delegate = self
         // Facing someone needs a direction, not an address: a city-block fix is
-        // plenty, and it is all that is ever shared anyway (`Geo.blurred`).
+        // plenty while nobody is near (see `isPrecise`).
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
         manager.distanceFilter = 100        // metres
         manager.headingFilter = 1           // degrees

@@ -127,6 +127,8 @@ final class AppModel {
         var needleAngle: Double?
         /// True while they are turned towards me.
         var isFacingMe: Bool
+        /// Closer than this, the two positions are too rough to point anywhere.
+        var directionFloor: CLLocationDistance
 
         var id: Int { snapshot.slot }
         var slot: Int { snapshot.slot }
@@ -136,7 +138,15 @@ final class AppModel {
         }
         /// Too close for blurred positions to give an honest direction.
         var isTooCloseForDirection: Bool {
-            (distance ?? .greatestFiniteMagnitude) < Geo.blurRadius
+            (distance ?? .greatestFiniteMagnitude) < directionFloor
+        }
+        /// How many degrees the arrow itself may be off, from how rough the
+        /// positions are at this distance. Facing allows for it, capped so a
+        /// wild guess never counts.
+        var directionSlack: Double {
+            guard let distance, distance > 0 else { return 0 }
+            let error = directionFloor / 2
+            return min(atan(error / distance) * 180 / .pi, 15)
         }
     }
 
@@ -325,7 +335,23 @@ final class AppModel {
                           color: GroupSlot.color(for: snapshot.slot),
                           distance: distance,
                           needleAngle: angle,
-                          isFacingMe: snapshot.isFacing(memberID))
+                          isFacingMe: snapshot.isFacing(memberID),
+                          directionFloor: directionFloor(for: snapshot))
+        }
+    }
+
+    /// Their grid plus my own GPS error: inside that, any arrow would be a guess.
+    private func directionFloor(for snapshot: BeaconSnapshot) -> CLLocationDistance {
+        if Geo.isCoarse(snapshot.coordinate) { return Geo.coarseDirectionFloor }
+        return Geo.fineDirectionFloor + (location.location?.horizontalAccuracy ?? 0)
+    }
+
+    /// Somebody in the group is close enough that the 500 m grid would hide
+    /// the direction, so both sides send the finer one. Approximate-location
+    /// permission has no fine position to give.
+    private func wantsPrecise(near raw: CLLocationCoordinate2D) -> Bool {
+        location.hasFullAccuracy && others.contains {
+            !$0.isExpired && Geo.distance(from: raw, to: $0.coordinate) < Geo.nearbyRange
         }
     }
 
@@ -477,7 +503,8 @@ final class AppModel {
         if isSharing, isInGroup, let member = focusedMember, !member.snapshot.isStale,
            !member.isTooCloseForDirection, let angle = member.needleAngle {
             let wasFacing = facingMemberID == member.memberID
-            if Geo.offAxis(angle) < (wasFacing ? facingLeave : facingEnter) {
+            let band = (wasFacing ? facingLeave : facingEnter) + member.directionSlack
+            if Geo.offAxis(angle) < band {
                 target = member.memberID
             }
         }
@@ -536,7 +563,7 @@ final class AppModel {
             pokeError = nil
         } catch {
             lastPokeSentAt[slot] = nil
-            pokeError = error.localizedDescription
+            if !(error is CancellationError) { pokeError = error.localizedDescription }
         }
     }
 
@@ -574,9 +601,9 @@ final class AppModel {
             try await service.subscribeToPokes(groupCode: groupCode, slot: mySlot)
             pokeSubscriptionKey = key
             pokeError = nil
-        } catch {
+        } catch where !(error is CancellationError) {
             pokeError = error.localizedDescription
-        }
+        } catch {}
     }
 
     var canReceivePokes: Bool {
@@ -624,7 +651,9 @@ final class AppModel {
 
     private func publishIfNeeded(force: Bool) async {
         guard isInGroup, isSharing, let raw = myCoordinate, !isPublishing else { return }
-        let coordinate = Geo.blurred(raw)
+        let precise = wantsPrecise(near: raw)
+        location.isPrecise = precise
+        let coordinate = Geo.blurred(raw, precise: precise)
 
         if !force, let lastCoordinate = lastPublishedCoordinate, let lastPublishAt {
             let moved = Geo.distance(from: lastCoordinate, to: coordinate) > 1
@@ -657,7 +686,7 @@ final class AppModel {
             lastPublishAt = Date()
             if syncStatus != .ok { syncStatus = .ok }
         } catch {
-            syncStatus = .failed(error.localizedDescription)
+            report(error)
         }
     }
 
@@ -675,7 +704,7 @@ final class AppModel {
             updateFacing()
             if syncStatus != .ok { syncStatus = .ok }
         } catch {
-            syncStatus = .failed(error.localizedDescription)
+            report(error)
         }
     }
 
@@ -700,6 +729,13 @@ final class AppModel {
         await publishIfNeeded(force: true)
     }
 
+    /// A request cut short — the app went to the background mid-fetch — is not
+    /// a failure; the next tick simply asks again.
+    private func report(_ error: Error) {
+        guard !(error is CancellationError) else { return }
+        syncStatus = .failed(error.localizedDescription)
+    }
+
     private func remember(_ present: [BeaconSnapshot]) {
         var known = knownMembers
         for snapshot in present {
@@ -719,7 +755,7 @@ final class AppModel {
             lastPublishAt = nil
             lastPublishedCoordinate = nil
         } catch {
-            syncStatus = .failed(error.localizedDescription)
+            report(error)
         }
     }
 

@@ -67,21 +67,42 @@ enum Geo {
         return a.distance(from: b)
     }
 
-    /// Snaps a coordinate to a grid of about 500 m before it is shared.
+    /// About 500 m: what everyone gets by default.
+    static let coarseStep = 0.005
+    /// About 25 m: only while someone in the group is already nearby.
+    /// A whole multiple of it is `coarseStep`, so every coarse point is also a fine one.
+    static let fineStep = 0.00025
+
+    /// Snaps a coordinate to a grid before it is shared.
     ///
     /// Facing someone needs a direction, not an address. Once two people are a
     /// few kilometres apart, half a kilometre moves the arrow by a few degrees
-    /// at most, and across a city or an ocean it moves it by nothing at all —
-    /// so the exact spot never has to leave the phone.
-    static func blurred(_ coordinate: CLLocationCoordinate2D) -> CLLocationCoordinate2D {
-        let step = 0.005
+    /// at most, so far apart the exact spot never has to leave the phone. Only
+    /// when somebody is already within `nearbyRange` — they know roughly where
+    /// I am anyway — does the finer grid go out, so we can still find each other.
+    static func blurred(_ coordinate: CLLocationCoordinate2D, precise: Bool = false) -> CLLocationCoordinate2D {
+        let step = precise ? fineStep : coarseStep
         func snap(_ value: Double) -> Double { (value / step).rounded() * step }
         return CLLocationCoordinate2D(latitude: snap(coordinate.latitude),
                                       longitude: snap(coordinate.longitude))
     }
 
-    /// Below this the blurred positions cannot give a trustworthy direction.
-    static let blurRadius: CLLocationDistance = 1_500
+    /// True when a shared position sits on the 500 m grid, i.e. was not sent finely.
+    static func isCoarse(_ coordinate: CLLocationCoordinate2D) -> Bool {
+        func onGrid(_ value: Double) -> Bool {
+            let steps = value / coarseStep
+            return abs(steps - steps.rounded()) < 1e-6
+        }
+        return onGrid(coordinate.latitude) && onGrid(coordinate.longitude)
+    }
+
+    /// Within this, both phones switch to the fine grid.
+    static let nearbyRange: CLLocationDistance = 2_000
+
+    /// Below this a 500 m position cannot give a trustworthy direction.
+    static let coarseDirectionFloor: CLLocationDistance = 1_500
+    /// Below this even a 25 m position cannot (before my own GPS error is added).
+    static let fineDirectionFloor: CLLocationDistance = 40
 
     /// "1,150 km" / "800 m", in the reader's own number format and units.
     static func formattedDistance(_ meters: CLLocationDistance) -> String {

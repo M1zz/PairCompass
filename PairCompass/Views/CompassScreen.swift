@@ -418,7 +418,7 @@ struct CompassScreen: View {
                     Text(isOn ? "방향 나누는 중" : "꺼짐")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(accent)
-                    Text(isOn ? "위치는 약 500m 단위로만 흐려서 보내요" : "아무것도 보내지 않아요")
+                    Text(isOn ? "멀리선 약 500m, 가까우면 약 25m 단위로 보내요" : "아무것도 보내지 않아요")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)

@@ -59,7 +59,7 @@ struct GroupScreen: View {
                 }
 
                 Section {
-                    Label("정확한 위치는 보내지 않아요. 약 500m 단위로 흐린 위치만 그룹에 보내요.", systemImage: "lock.fill")
+                    Label("정확한 위치는 보내지 않아요. 평소엔 약 500m 단위로 흐린 위치만 보내고, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 보내요.", systemImage: "lock.fill")
                     Label("끄거나 그룹을 나가면 내 위치를 바로 지워요.", systemImage: "trash")
                     Label("가입도 계정도 없어요. 코드를 아는 사람만 그룹에 들어와요.", systemImage: "key.fill")
                 } header: {

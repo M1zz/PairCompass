@@ -3,7 +3,7 @@ import CoreLocation
 import Foundation
 
 // Siri · 단축어 — 앱을 열지 않고 답한다.
-// "서로나침반에서 지수 어느 쪽이야" → 방향 · 거리(km, Double). 위치는 앱과 똑같이 약 500 m 로 흐려진 값이다.
+// "서로나침반에서 지수 어느 쪽이야" → 방향 · 거리(km, Double). 위치는 앱과 똑같이 흐려진 값이다 (멀리선 약 500 m, 가까우면 약 25 m).
 // "서로나침반에서 지수한테 마주보자 보내줘" → 앱의 마주보자 버튼과 같은 일(1분 쉬는 시간도 같다).
 // "서로나침반 우리 며칠 마주봤어" → 마주본 날 수(Int).
 // "서로나침반에서 지수 쪽 보여줘" → 나침반을 그 사람에게 맞춰 연다.
@@ -56,7 +56,7 @@ struct CompassMemberQuery: EntityStringQuery {
 
 struct WhereIsMemberIntent: AppIntent {
     static let title: LocalizedStringResource = "어느 쪽에 있나"
-    static let description = IntentDescription("그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 약 500 m 로 흐려진 값이에요.")
+    static let description = IntentDescription("그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 멀리선 약 500 m, 가까우면 약 25 m 로 흐려진 값이에요.")
     /// 사람의 위치라 잠긴 폰에서는 답하지 않는다
     static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 

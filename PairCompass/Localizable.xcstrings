@@ -705,16 +705,6 @@
         }
       }
     },
-    "위치는 약 500m 단위로만 흐려서 보내요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location is blurred to about 500 m"
-          }
-        }
-      }
-    },
     "이 그룹은 이미 4명이 모두 찼어요.": {
       "localizations": {
         "en": {
@@ -761,16 +751,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't connect to the internet."
-          }
-        }
-      }
-    },
-    "정확한 위치는 보내지 않아요. 약 500m 단위로 흐린 위치만 그룹에 보내요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your exact location is never sent. The group only gets a position blurred to about 500 m."
           }
         }
       }
@@ -1051,16 +1031,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asks a group member to face you with a notification. You can ask each person once a minute."
-          }
-        }
-      }
-    },
-    "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 약 500 m 로 흐려진 값이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tells which way a group member is and how far away. Positions are blurred to about 500 m."
           }
         }
       }
@@ -1635,6 +1605,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "The screen fills with their color the moment you face each other."
+          }
+        }
+      }
+    },
+    "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 멀리선 약 500 m, 가까우면 약 25 m 로 흐려진 값이에요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells which way a group member is and how far away. Positions are blurred to about 500 m, or about 25 m when you're close."
+          }
+        }
+      }
+    },
+    "멀리선 약 500m, 가까우면 약 25m 단위로 보내요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blurred to 500 m, or 25 m when close"
+          }
+        }
+      }
+    },
+    "정확한 위치는 보내지 않아요. 평소엔 약 500m 단위로 흐린 위치만 보내고, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 보내요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your exact location is never sent. The group gets a position blurred to about 500 m, or to about 25 m only while someone in the group is within 2 km."
           }
         }
       }

@@ -217,10 +217,13 @@ final class CloudKitSyncService: BeaconSyncService {
     }
 
     nonisolated private static func translate(_ error: Error) -> Error {
+        if error is CancellationError { return error }
         guard let ckError = error as? CKError else {
             return SyncError.underlying(error.localizedDescription)
         }
         switch ckError.code {
+        case .operationCancelled:
+            return CancellationError()
         case .notAuthenticated:
             return SyncError.notSignedIntoiCloud
         case .networkUnavailable, .networkFailure, .serviceUnavailable:

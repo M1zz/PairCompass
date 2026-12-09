@@ -34,7 +34,9 @@ an imaginary partner about 1,150 km away looks away for 8 s, then faces you for
 ## Privacy by construction
 
 * Positions are snapped to a ~500 m grid (`Geo.blurred`) before they leave the phone,
-  and location is requested at 100 m accuracy. Within 1.5 km no direction is drawn.
+  and location is requested at 100 m accuracy. Only while another live member is within
+  2 km do both sides switch to a ~25 m grid and a 10 m fix, so nearby people can still
+  find each other. A receiver tells the grids apart by whether the point sits on the 500 m grid.
 * Turning sharing off or leaving deletes the record.
 
 ## CloudKit
