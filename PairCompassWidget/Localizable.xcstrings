@@ -1,0 +1,136 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "나를 바라본 순간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looked My Way"
+          }
+        }
+      }
+    },
+    "전에 나를 봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ago, they looked at you"
+          }
+        }
+      }
+    },
+    "아직 바라본 순간이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No looks yet"
+          }
+        }
+      }
+    },
+    "그룹에 들어가면 여기에 보여요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join a group to see it here"
+          }
+        }
+      }
+    },
+    "오늘 %lld번": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld today"
+          }
+        }
+      }
+    },
+    "그 사람이 나를 바라보면 여기에 보여요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When they look your way, it shows here"
+          }
+        }
+      }
+    },
+    "그 사람이 언제 내 쪽을 바라봤는지 보여 줘요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows when they last looked your way."
+          }
+        }
+      }
+    },
+    "아직 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None yet"
+          }
+        }
+      }
+    },
+    "Pro로 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock with Pro"
+          }
+        }
+      }
+    },
+    "서로나침반 Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PairCompass Pro"
+          }
+        }
+      }
+    },
+    "지수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jisu"
+          }
+        }
+      }
+    },
+    "친구": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friend"
+          }
+        }
+      }
+    },
+    "함께 마주본 날 %lld일": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days we've faced each other: %lld"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

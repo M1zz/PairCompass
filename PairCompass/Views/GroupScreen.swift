@@ -10,6 +10,12 @@ struct GroupScreen: View {
     @State private var confirmLeave = false
     @FocusState private var isCodeFocused: Bool
     @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
+    @EnvironmentObject private var pro: LeeoStore
+    @State private var paywall: ProFeature?
+    @State private var showsAddGroup = false
+    @State private var showsGiftSupport = false
+    @State private var showsManageSubscription = false
+    @State private var restoreMessage: String?
 
     var body: some View {
         @Bindable var model = model
@@ -24,6 +30,10 @@ struct GroupScreen: View {
                     Text("내 이름")
                 } footer: {
                     Text("상대 화면의 화살표 옆에 이 이름이 보여요.")
+                }
+
+                if model.hasGroups, !model.isDemoGroup {
+                    groupsSection
                 }
 
                 if model.isInGroup {
@@ -52,11 +62,29 @@ struct GroupScreen: View {
                             Label("함께 마주본 날", systemImage: "heart.fill")
                         }
                     }
+                    if pro.hasPro {
+                        NavigationLink {
+                            LooksScreen()
+                        } label: {
+                            Label("나를 바라본 기록", systemImage: "eye.fill")
+                        }
+                    } else {
+                        Button { paywall = .lookHistory } label: {
+                            LabeledContent {
+                                ProBadge()
+                            } label: {
+                                Label("나를 바라본 기록", systemImage: "eye.fill")
+                            }
+                        }
+                        .tint(.primary)
+                    }
                 } header: {
                     Text("마주본 순간")
                 } footer: {
                     Text("둘이 마주보는 순간 화면 전체의 색을 바꿔요.")
                 }
+
+                planSection
 
                 // 의견 보내기 · 리뷰 · Siri와 단축어 · 정책 링크 · 버전 — every app of mine
                 // keeps these in the same place, so LeeoKit draws them.
@@ -85,12 +113,27 @@ struct GroupScreen: View {
             }
             .navigationTitle("그룹")
             .disabled(isWorking)
-            .confirmationDialog("그룹에서 나갈까요?", isPresented: $confirmLeave, titleVisibility: .visible) {
+            .proPaywall($paywall, store: pro)
+            .sheet(isPresented: $showsAddGroup) { addGroupSheet }
+            .sheet(isPresented: $showsGiftSupport) {
+                NavigationStack {
+                    LeeoFeedbackView<PairCompassSpec>(initialType: .bug, extraInfo: pro.gift?.supportLines ?? [])
+                }
+            }
+            .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
+            .alert(restoreMessage ?? "", isPresented: Binding(get: { restoreMessage != nil },
+                                                              set: { if !$0 { restoreMessage = nil } })) {
+                Button("확인", role: .cancel) {}
+            }
+            .confirmationDialog(model.isDemoGroup ? "체험을 끝낼까요?" : "이 그룹에서 나갈까요?",
+                                isPresented: $confirmLeave, titleVisibility: .visible) {
                 Button("나가기", role: .destructive) {
                     run { await model.leaveGroup() }
                 }
             } message: {
-                Text("내 위치가 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요.")
+                if !model.isDemoGroup {
+                    Text("내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.")
+                }
             }
         }
     }
@@ -99,6 +142,18 @@ struct GroupScreen: View {
 
     private var startSection: some View {
         Group {
+            createAndJoinSections
+
+            Section {
+                Button("혼자 먼저 체험해 보기") { model.startDemo() }
+            } footer: {
+                Text("천 킬로미터 떨어진 가상의 친구와 마주보기를 해 볼 수 있어요. 인터넷을 쓰지 않아요.")
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var createAndJoinSections: some View {
             Section {
                 Button {
                     run { await model.createGroup() }
@@ -128,12 +183,122 @@ struct GroupScreen: View {
             } header: {
                 Text("받은 코드로 들어가기")
             }
+    }
 
-            Section {
-                Button("혼자 먼저 체험해 보기") { model.startDemo() }
-            } footer: {
-                Text("천 킬로미터 떨어진 가상의 친구와 마주보기를 해 볼 수 있어요. 인터넷을 쓰지 않아요.")
+    // MARK: - Several groups
+
+    /// Every group I am in; tapping one puts it on the compass.
+    private var groupsSection: some View {
+        Section {
+            ForEach(model.memberships) { membership in
+                Button {
+                    run { await model.switchGroup(to: membership.code) }
+                } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: membership.code == model.groupCode ? "checkmark.circle.fill" : "circle")
+                            .foregroundStyle(membership.code == model.groupCode ? Color.orange : Color.secondary)
+                        Text(membership.title)
+                            .foregroundStyle(Color.primary)
+                            .lineLimit(1)
+                        Spacer()
+                        Text(PairingCode.formatted(membership.code))
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
+            Button {
+                if model.needsProForAnotherGroup, !pro.hasPro {
+                    paywall = .moreGroups
+                } else {
+                    joinCode = ""
+                    showsAddGroup = true
+                }
+            } label: {
+                LabeledContent {
+                    if model.needsProForAnotherGroup, !pro.hasPro { ProBadge() }
+                } label: {
+                    Label("그룹 더하기", systemImage: "plus.circle.fill")
+                }
+            }
+            .tint(.primary)
+        } header: {
+            Text("내 그룹")
+        } footer: {
+            Text("나침반에는 고른 그룹이 보여요. 다른 그룹에도 내 방향은 계속 나눠요.")
+        }
+    }
+
+    private var addGroupSheet: some View {
+        NavigationStack {
+            Form { createAndJoinSections }
+                .navigationTitle("그룹 더하기")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("닫기") { showsAddGroup = false }
+                    }
+                }
+                .disabled(isWorking)
+                .onChange(of: model.groupCode) { _, _ in showsAddGroup = false }
+        }
+    }
+
+    // MARK: - 요금제와 응원
+
+    private var planSection: some View {
+        Section {
+            Button { paywall = .lookHistory } label: {
+                LabeledContent {
+                    if pro.hasPro {
+                        Label("사용 중", systemImage: "checkmark.seal.fill")
+                            .labelStyle(.titleAndIcon)
+                            .foregroundStyle(.green)
+                    } else {
+                        Image(systemName: "chevron.forward")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.tertiary)
+                    }
+                } label: {
+                    Label("서로나침반 Pro", systemImage: "crown.fill")
+                }
+            }
+            .tint(.primary)
+            .disabled(pro.hasPro && !pro.purchasedProductIDs.contains(ProAccess.yearlyID))
+
+            if pro.purchasedProductIDs.contains(ProAccess.yearlyID) {
+                Button { showsManageSubscription = true } label: {
+                    Label("구독 관리", systemImage: "calendar.badge.clock")
+                }
+            }
+            if let gift = pro.gift {
+                GiftRows(gift: gift, hasPro: pro.hasPro) { showsGiftSupport = true }
+            }
+            if let tipJar = pro.tipJar {
+                LeeoTipJarLink<PairCompassSpec>(tipJar: tipJar)
+            }
+            if !pro.hasPro {
+                Button {
+                    Task {
+                        await pro.restore()
+                        await ProAccess.sync(pro)
+                        restoreMessage = pro.hasPro
+                            ? String(localized: "구매를 복원했어요.")
+                            : String(localized: "복원할 구매가 없어요.")
+                    }
+                } label: {
+                    HStack {
+                        Label("구매 복원", systemImage: "arrow.clockwise")
+                        Spacer()
+                        if pro.isRestoring { ProgressView() }
+                    }
+                }
+                .disabled(pro.isRestoring)
+            }
+        } header: {
+            Text("요금제와 응원")
+        } footer: {
+            Text("나침반과 마주보기, 마주본 날은 언제나 무료예요. 응원은 아무것도 잠그거나 열지 않아요.")
         }
     }
 
@@ -241,6 +406,43 @@ struct GroupScreen: View {
         Task {
             await work()
             isWorking = false
+        }
+    }
+}
+
+/// A small "Pro" tag on rows that open the paywall.
+struct ProBadge: View {
+    var body: some View {
+        Text(verbatim: "Pro")
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 7)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(Color.orange.opacity(0.2)))
+            .foregroundStyle(.orange)
+    }
+}
+
+/// Send Pro as a gift, or redeem one. Only shown once the gift product has
+/// come from the App Store.
+private struct GiftRows: View {
+    @ObservedObject var gift: LeeoGiftStore
+    let hasPro: Bool
+    let onContactSupport: () -> Void
+
+    var body: some View {
+        if gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty || gift.redeemed != nil {
+            NavigationLink {
+                LeeoGiftView<PairCompassSpec>(gift: gift, showsRedeemLink: false, onContactSupport: onContactSupport)
+            } label: {
+                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+            }
+            if !hasPro || gift.redeemed != nil {
+                NavigationLink {
+                    LeeoGiftRedeemView<PairCompassSpec>(gift: gift, onContactSupport: onContactSupport)
+                } label: {
+                    Label(LeeoGiftText.redeemEntry, systemImage: "giftcard")
+                }
+            }
         }
     }
 }

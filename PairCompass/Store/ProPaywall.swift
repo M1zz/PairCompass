@@ -1,0 +1,112 @@
+import LeeoKit
+import SwiftUI
+
+extension ProFeature: Identifiable {
+    var id: String { rawValue }
+}
+
+extension View {
+    /// The one paywall: whichever Pro thing was tapped leads, the others follow,
+    /// each drawn as it really looks. A purchase is read back into the app's store.
+    func proPaywall(_ lead: Binding<ProFeature?>, store: LeeoStore) -> some View {
+        sheet(item: lead) { feature in
+            LeeoPaywallView<PairCompassSpec>(leadFeature: feature,
+                                             showcases: ProShowcase.all(leading: feature),
+                                             onPurchased: { Task { await ProAccess.sync(store) } })
+        }
+    }
+}
+
+enum ProShowcase {
+    static func all(leading lead: ProFeature) -> [LeeoShowcase] {
+        let order = [lead] + ProFeature.allCases.filter { $0 != lead }
+        return order.map(showcase)
+    }
+
+    private static func showcase(_ feature: ProFeature) -> LeeoShowcase {
+        LeeoShowcase(id: feature.rawValue, title: feature.leeoTitle, detail: feature.leeoDetail) {
+            art(feature)
+        }
+    }
+
+    @ViewBuilder
+    private static func art(_ feature: ProFeature) -> some View {
+        switch feature {
+        case .widget:
+            HStack(spacing: 14) {
+                LooksSmallCard(summary: .sample())
+                    .padding(14)
+                    .frame(width: 150, height: 150)
+                    .background(RoundedRectangle(cornerRadius: 26).fill(LooksPalette.background))
+                VStack(spacing: 10) {
+                    lockScreenLine
+                    lockScreenLine.opacity(0.5)
+                }
+                .frame(width: 140)
+            }
+            .environment(\.colorScheme, .dark)
+        case .lookHistory:
+            VStack(spacing: 8) {
+                ForEach(LooksSummary.sample().recent) { look in
+                    HStack {
+                        Circle().fill(GroupSlot.color(for: look.slot)).frame(width: 10, height: 10)
+                        Text("\(look.name)님이 나를 바라봤어요").font(.subheadline.weight(.medium))
+                        Spacer()
+                        Text(look.start, format: .dateTime.hour().minute())
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .padding(12)
+                    .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.08)))
+                }
+            }
+            .frame(maxWidth: 300)
+            .environment(\.colorScheme, .dark)
+        case .glance:
+            VStack(spacing: 8) {
+                HStack(spacing: 10) {
+                    Image(systemName: "app.fill").font(.title2).foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("지금 당신을 보고 있어요").font(.subheadline.weight(.semibold))
+                        Text("지수님이 지금 당신 쪽을 바라보고 있어요.").font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                }
+                .padding(14)
+                .frame(width: 300)
+                .background(RoundedRectangle(cornerRadius: 20).fill(.white.opacity(0.12)))
+            }
+            .environment(\.colorScheme, .dark)
+        case .moreGroups:
+            VStack(spacing: 10) {
+                groupChip(String(localized: "지수"), slot: 4, selected: true)
+                groupChip(String(localized: "엄마 · 아빠"), slot: 2, selected: false)
+                groupChip(String(localized: "민준 · 서연 · 하린"), slot: 3, selected: false)
+            }
+            .environment(\.colorScheme, .dark)
+        }
+    }
+
+    private static var lockScreenLine: some View {
+        HStack(spacing: 6) {
+            Image(systemName: "eye.fill")
+            Text("지수 · 3분 전").lineLimit(1)
+        }
+        .font(.footnote.weight(.semibold))
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background(Capsule().fill(.white.opacity(0.15)))
+    }
+
+    private static func groupChip(_ title: String, slot: Int, selected: Bool) -> some View {
+        HStack(spacing: 8) {
+            Circle().fill(GroupSlot.color(for: slot)).frame(width: 10, height: 10)
+            Text(title).font(.subheadline.weight(selected ? .semibold : .regular))
+            Spacer()
+            if selected { Image(systemName: "checkmark").font(.caption.weight(.bold)) }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 11)
+        .frame(width: 260)
+        .background(Capsule().fill(.white.opacity(selected ? 0.16 : 0.07)))
+    }
+}

@@ -20,6 +20,8 @@ struct PairCompassApp: App {
     /// to land somewhere. See `PushService`.
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel.shared
+    /// Pro, gifts and tips. One for the whole app, so every screen sees the same answer.
+    @StateObject private var pro = ProAccess.makeStore()
     @Environment(\.scenePhase) private var scenePhase
 
     /// Crash reports stay off: the privacy policy promises no analytics, and
@@ -31,6 +33,8 @@ struct PairCompassApp: App {
             RootView()
                 .modifier(LeeoCards())
                 .environment(model)
+                .environmentObject(pro)
+                .task { await ProAccess.loadProducts(pro) }
                 .preferredColorScheme(.dark)
                 .tint(.orange)
         }
@@ -38,6 +42,8 @@ struct PairCompassApp: App {
             switch phase {
             case .active:
                 model.start()
+                // A code redeemed in the App Store, a refund, a renewal: read again.
+                Task { await ProAccess.sync(pro) }
             case .background, .inactive:
                 model.pause()
             @unknown default:

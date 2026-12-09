@@ -24,6 +24,12 @@ struct RootView: View {
         .onChange(of: model.compassRequest) { _, _ in
             selection = .compass
         }
+        // A tap on the widget: its history, or the paywall when it is locked.
+        .onOpenURL { url in
+            guard url.scheme == WidgetLink.scheme else { return }
+            selection = .compass
+            model.widgetLink = WidgetLink(url: url)
+        }
         .task {
             if model.screenshotOpensGroupTab { selection = .group }
             model.start()

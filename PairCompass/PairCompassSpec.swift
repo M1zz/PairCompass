@@ -29,8 +29,22 @@ enum PairCompassSpec: LeeoAppSpec {
         return URL(string: base + folder + page)!
     }
 
-    /// Everything is free. No paywall can be declared while this says so.
-    static let monetization = LeeoMonetization.free
+    /// Free, with one paid tier (서로나침반 Pro: yearly or lifetime), a gift of
+    /// Pro sent as an App Store offer code, and 응원 tips. What Pro opens is
+    /// `ProFeature`; everything that was free before Pro stays free.
+    static let monetization = LeeoMonetization.freemiumSubscription(
+        LeeoSubscriptionConfig(
+            productIDs: ProAccess.saleProductIDs,
+            termsURL: ProAccess.termsURL,
+            gate: ProFeature.gatePolicy,
+            // Gift records and the offer-code pool live in the hub's public database,
+            // which this app is already entitled to for feedback.
+            // ⚠️ The gift product is never in productIDs: the buyer would become Pro.
+            gift: LeeoGiftConfig(productID: ProAccess.giftProductID,
+                                 grantsProductID: ProAccess.lifetimeID,
+                                 containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                                 sellsGifts: true),
+            tipJar: LeeoTipJarConfig(productIDs: ProAccess.tipProductIDs)))
 
     /// 그룹 탭 ▸ 앞으로 만들 기능. An `id` is never changed once given.
     static var roadmap: [LeeoRoadmapItem] {[
@@ -40,7 +54,7 @@ enum PairCompassSpec: LeeoAppSpec {
         .init(id: "reminder.daily", status: .planned,
               title: String(localized: "약속 시간 알림"),
               detail: String(localized: "매일 정한 시간에 마주보자고 알려 줘요.")),
-        .init(id: "widget.home", status: .planned,
+        .init(id: "widget.home", status: .building,
               title: String(localized: "홈 화면 위젯"),
               detail: String(localized: "앱을 열지 않고 그 사람이 있는 쪽을 볼 수 있어요.")),
         .init(id: "watch", status: .planned,

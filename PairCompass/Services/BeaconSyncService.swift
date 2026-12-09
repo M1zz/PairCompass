@@ -14,13 +14,16 @@ protocol BeaconSyncService: AnyObject {
     /// Ask one member to face me, so their phone buzzes even with the app closed.
     func sendPoke(_ poke: Poke) async throws
 
-    /// Stand up a push subscription for pokes addressed to my seat.
-    /// Idempotent: calling it again with the same group and seat changes nothing.
-    func subscribeToPokes(groupCode: String, slot: Int) async throws
+    /// Makes the push subscriptions match exactly these seats — one per group I
+    /// am in — creating the missing and deleting the rest, so a group I left
+    /// cannot keep buzzing this phone. An empty list removes them all.
+    func syncPokeSubscriptions(_ seats: [Seat]) async throws
+}
 
-    /// Tear down whatever `subscribeToPokes` last created. Called on leaving a
-    /// group, so a stale group's pokes cannot keep arriving.
-    func unsubscribeFromPokes() async throws
+/// One group I am in, and my seat there.
+struct Seat: Codable, Hashable {
+    var groupCode: String
+    var slot: Int
 }
 
 enum SyncError: LocalizedError {

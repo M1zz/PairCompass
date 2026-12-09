@@ -1,3 +1,4 @@
+import LeeoKit
 import Combine
 import CoreLocation
 import SwiftUI
@@ -21,6 +22,9 @@ struct CompassScreen: View {
     /// How the mutual moment colours the screen. Empty until chosen once.
     @AppStorage(MutualStyle.storageKey) private var mutualStyleRaw = ""
     @State private var showsStyleChooser = false
+    @EnvironmentObject private var pro: LeeoStore
+    @State private var paywall: ProFeature?
+    @State private var showsLooks = false
     /// `-OpenFacedDays YES` opens the calendar at launch, for a screenshot.
     @State private var showsFacedDays = UserDefaults.standard.bool(forKey: "OpenFacedDays")
     /// Where the middle of the dial sits on screen: the colour starts there.
@@ -100,6 +104,18 @@ struct CompassScreen: View {
         .sheet(isPresented: $showsFacedDays) {
             NavigationStack { FacedDaysScreen() }
         }
+        .sheet(isPresented: $showsLooks) {
+            NavigationStack { LooksScreen() }
+        }
+        .proPaywall($paywall, store: pro)
+        .onChange(of: model.widgetLink) { _, link in
+            guard let link else { return }
+            model.widgetLink = nil
+            switch link {
+            case .looks: if pro.hasPro { showsLooks = true } else { paywall = .widget }
+            case .pro: paywall = .widget
+            }
+        }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .task(id: model.isMutual) { await runHeartbeat() }
         .sensoryFeedback(trigger: isSulking) { _, sulking in
@@ -147,6 +163,9 @@ struct CompassScreen: View {
 
     private var compass: some View {
         VStack(spacing: 18) {
+            if model.memberships.count > 1, !model.isDemoGroup {
+                groupSwitcher
+            }
             if model.others.count > 1 {
                 memberChips
             }
@@ -270,14 +289,23 @@ struct CompassScreen: View {
                             .foregroundStyle(.secondary)
                     }
                     if !member.isFacingMe, let lastFaced = member.snapshot.lastFaced(model.memberID) {
-                        Text("\(member.name)님이 \(lastFaced, format: .relative(presentation: .named)) 당신 쪽을 봤어요")
-                            .font(.footnote)
-                            .foregroundStyle(member.color)
-                            .multilineTextAlignment(.center)
+                        // Free as before; tapping opens every look (Pro).
+                        Button {
+                            if pro.hasPro { showsLooks = true } else { paywall = .lookHistory }
+                        } label: {
+                            Text("\(member.name)님이 \(lastFaced, format: .relative(presentation: .named)) 당신 쪽을 봤어요")
+                                .font(.footnote)
+                                .foregroundStyle(member.color)
+                                .multilineTextAlignment(.center)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint("나를 바라본 기록을 열어요")
                     }
                     // Always there unless they are already looking: someone
                     // who left the app is exactly who needs calling back.
-                    if member.snapshot.isStale || !member.isFacingMe {
+                    if model.facingMemberID == member.memberID {
+                        lookingActions(member)
+                    } else if member.snapshot.isStale || !member.isFacingMe {
                         pokeButton(slot: member.slot, name: member.name, color: member.color)
                     }
                 }
@@ -302,6 +330,35 @@ struct CompassScreen: View {
                 }
             }
         }
+    }
+
+    /// Which group the compass is about. Only there with more than one.
+    private var groupSwitcher: some View {
+        Menu {
+            ForEach(model.memberships) { membership in
+                Button {
+                    Task { await model.switchGroup(to: membership.code) }
+                } label: {
+                    if membership.code == model.groupCode {
+                        Label(membership.title, systemImage: "checkmark")
+                    } else {
+                        Text(membership.title)
+                    }
+                }
+            }
+        } label: {
+            HStack(spacing: 6) {
+                Image(systemName: "person.2.fill").font(.caption)
+                Text(model.currentMembership?.title ?? model.formattedGroupCode)
+                    .lineLimit(1)
+                Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
+            }
+            .font(.subheadline.weight(.semibold))
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(.white.opacity(0.08)))
+        }
+        .accessibilityLabel("그룹 바꾸기")
     }
 
     private var memberChips: some View {
@@ -339,6 +396,55 @@ struct CompassScreen: View {
             pokeCapsule(slot: slot, name: name, color: color, remaining: remaining)
             // A failed send used to be reported only in 그룹 탭, so the button
             // looked as if it had worked.
+            if remaining == 0, let error = model.pokeError {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .multilineTextAlignment(.center)
+            }
+        }
+    }
+
+    /// Turned towards them: 바라보기 has already happened (they will see "you
+    /// looked my way"), and 알리기 tells them now, with a notification.
+    private func lookingActions(_ member: AppModel.Member) -> some View {
+        let _ = now
+        let remaining = model.glanceCooldownRemaining(slot: member.slot)
+        return VStack(spacing: 8) {
+            Label("\(member.name)님에게 바라본 기록이 남았어요", systemImage: "eye.fill")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(member.color))
+
+            Button {
+                UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+                if pro.hasPro {
+                    Task { await model.sendGlance(to: member.slot) }
+                } else {
+                    paywall = .glance
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Image(systemName: remaining > 0 ? "checkmark" : "paperplane.fill")
+                    if remaining > 0 {
+                        Text("알렸어요 · \(Int(remaining.rounded()))초")
+                            .monospacedDigit()
+                            .contentTransition(.numericText())
+                    } else {
+                        Text("보고 있다고 알리기")
+                        if !pro.hasPro { ProBadge() }
+                    }
+                }
+                .font(.subheadline.weight(.medium))
+                .lineLimit(1)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 9)
+                .background(Capsule().fill(member.color.opacity(remaining > 0 ? 0.10 : 0.18)))
+                .foregroundStyle(remaining > 0 ? AnyShapeStyle(.secondary) : AnyShapeStyle(member.color))
+            }
+            .buttonStyle(.plain)
+            .disabled(remaining > 0)
+            .accessibilityHint("상대 폰에 지금 바라보고 있다는 알림을 보내요")
+
             if remaining == 0, let error = model.pokeError {
                 Text(error)
                     .font(.caption)

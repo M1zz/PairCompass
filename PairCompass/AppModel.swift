@@ -1,6 +1,7 @@
 import CoreLocation
 import Observation
 import SwiftUI
+import WidgetKit
 
 @MainActor
 @Observable
@@ -30,15 +31,42 @@ final class AppModel {
     /// Identifies this install so a seat can be reclaimed after a restart.
     private(set) var memberID: String
 
-    /// The code every member of the group types in. Empty when not in a group.
+    /// Every group I am in, in the order I joined. The compass shows one of
+    /// them at a time (`groupCode`); the rest still get my position, more slowly.
+    private(set) var memberships: [Membership] {
+        didSet { defaults.set(try? JSONEncoder().encode(memberships), forKey: Key.memberships) }
+    }
+
+    struct Membership: Codable, Equatable, Identifiable {
+        var code: String
+        var slot: Int
+        /// The others' names as last seen, to tell groups apart in the switcher.
+        var names: [String] = []
+        var id: String { code }
+
+        var seat: Seat { Seat(groupCode: code, slot: slot) }
+
+        var title: String {
+            names.isEmpty ? PairingCode.formatted(code) : names.joined(separator: " · ")
+        }
+    }
+
+    /// The group on the compass now. Empty when not in a group.
     private(set) var groupCode: String {
-        didSet { defaults.set(groupCode, forKey: Key.groupCode) }
+        didSet {
+            defaults.set(groupCode, forKey: Key.groupCode)
+            if !isDemoMode { SharedStore.groupCode = groupCode; reloadWidgets() }
+        }
     }
 
     /// My seat, 1...4. Zero while I have not claimed one.
     private(set) var mySlot: Int {
         didSet {
             defaults.set(mySlot, forKey: Key.mySlot)
+            if let index = memberships.firstIndex(where: { $0.code == groupCode }),
+               memberships[index].slot != mySlot {
+                memberships[index].slot = mySlot
+            }
             // A push only carries who sent it; the seat it was addressed to is
             // implied by the subscription, so the receiver has to know its own.
             push.mySlot = mySlot
@@ -50,19 +78,24 @@ final class AppModel {
     var isSharing: Bool {
         didSet {
             defaults.set(isSharing, forKey: Key.isSharing)
+            SharedStore.isSharing = isSharing
             guard isSharing != oldValue else { return }
             if isSharing {
                 Task { await refreshNow() }
             } else {
                 facingMemberID = nil
                 isMutual = false
-                Task { await withdraw() }
+                Task { await withdrawEverywhere() }
             }
         }
     }
 
     private(set) var isDemoMode: Bool {
-        didSet { defaults.set(isDemoMode, forKey: Key.demoMode) }
+        didSet {
+            defaults.set(isDemoMode, forKey: Key.demoMode)
+            // The widget only ever shows a real group.
+            if isDemoMode { SharedStore.groupCode = "" } else { SharedStore.groupCode = groupCode }
+        }
     }
 
     // MARK: - Live state
@@ -82,13 +115,23 @@ final class AppModel {
     /// When the current mutual moment began.
     private(set) var mutualSince: Date?
     /// Days on which a mutual moment happened, on this phone.
-    private(set) var facedDayCount = 0
+    private(set) var facedDayCount = 0 {
+        didSet {
+            guard !isScreenshotScene, facedDayCount != oldValue else { return }
+            SharedStore.facedDayCount = facedDayCount
+            reloadWidgets()
+        }
+    }
+
+    /// Every time somebody turned towards me that this phone saw — in the app
+    /// or from the widget while the app was closed. Pro shows the whole list.
+    private(set) var looks = SharedStore.looks
 
     /// Everyone met in this group so far. A member who switches sharing off
     /// deletes their record, and without this there would be nobody left on
     /// screen to invite — at exactly the moment an invitation is for.
     private(set) var knownMembers: [KnownMember] {
-        didSet { defaults.set(try? JSONEncoder().encode(knownMembers), forKey: Key.knownMembers) }
+        didSet { defaults.set(try? JSONEncoder().encode(knownMembers), forKey: Key.knownMembers(groupCode)) }
     }
 
     struct KnownMember: Codable, Equatable, Identifiable {
@@ -166,6 +209,8 @@ final class AppModel {
     private var lastPublishedFacing: String?
     private var isPublishing = false
     private var pokeSubscriptionKey: String?
+    /// When each group off screen last got my position.
+    private var backgroundPublishAt: [String: Date] = [:]
 
     /// Used only in the demo when the device has no fix yet (Seoul City Hall).
     private let demoFallback = CLLocationCoordinate2D(latitude: 37.5663, longitude: 126.9779)
@@ -177,7 +222,10 @@ final class AppModel {
         static let mySlot = "mySlot"
         static let isSharing = "isSharing"
         static let demoMode = "demoMode"
-        static let knownMembers = "knownMembers"
+        /// One list per group. Builds with a single group kept it under the bare key.
+        static func knownMembers(_ code: String) -> String { "knownMembers.\(code.uppercased())" }
+        static let legacyKnownMembers = "knownMembers"
+        static let memberships = "memberships"
         static let lastFacingMemberID = "lastFacingMemberID"
         static let lastFacingAt = "lastFacingAt"
     }
@@ -197,15 +245,29 @@ final class AppModel {
         let defaults = UserDefaults.standard
         displayName = defaults.string(forKey: Key.displayName) ?? ""
         memberID = defaults.string(forKey: Key.memberID) ?? UUID().uuidString
-        groupCode = defaults.string(forKey: Key.groupCode) ?? ""
-        mySlot = defaults.integer(forKey: Key.mySlot)
+        let code = defaults.string(forKey: Key.groupCode) ?? ""
+        let slot = defaults.integer(forKey: Key.mySlot)
+        let wasDemo = defaults.bool(forKey: Key.demoMode)
+        groupCode = code
+        mySlot = slot
         isSharing = defaults.object(forKey: Key.isSharing) as? Bool ?? true
-        isDemoMode = defaults.bool(forKey: Key.demoMode)
-        knownMembers = defaults.data(forKey: Key.knownMembers)
-            .flatMap { try? JSONDecoder().decode([KnownMember].self, from: $0) } ?? []
+        isDemoMode = wasDemo
+        knownMembers = Self.loadKnownMembers(code, defaults)
+        var saved = defaults.data(forKey: Key.memberships)
+            .flatMap { try? JSONDecoder().decode([Membership].self, from: $0) } ?? []
+        // Builds with a single group: that group becomes the first membership.
+        if saved.isEmpty, !wasDemo, PairingCode.isComplete(code), slot != 0 {
+            saved = [Membership(code: code, slot: slot)]
+            defaults.set(try? JSONEncoder().encode(saved), forKey: Key.memberships)
+        }
+        memberships = saved
         facedDayCount = history.dayCount
 
         defaults.set(memberID, forKey: Key.memberID)
+        SharedStore.memberID = memberID
+        SharedStore.isSharing = isSharing
+        if !isDemoMode { SharedStore.groupCode = groupCode }
+        SharedStore.facedDayCount = facedDayCount
         demo.anchorProvider = { [weak self] in self?.myCoordinate }
         demo.myMemberIDProvider = { [weak self] in self?.memberID ?? "" }
 
@@ -412,11 +474,20 @@ final class AppModel {
 
     // MARK: - Group membership
 
+    /// Real groups, never the demo.
+    var hasGroups: Bool { !memberships.isEmpty }
+
+    /// The first group is free; each one after it is Pro (`ProFeature.moreGroups`).
+    var needsProForAnotherGroup: Bool { !memberships.isEmpty }
+
+    var currentMembership: Membership? {
+        memberships.first { $0.code == groupCode }
+    }
+
     func createGroup() async {
-        isDemoMode = false
-        groupCode = PairingCode.generate()
-        mySlot = 1
-        resetLiveState()
+        leaveDemoIfNeeded()
+        let code = PairingCode.generate()
+        activate(Membership(code: code, slot: 1))
         await refreshNow()
         await offerPokes()
     }
@@ -424,54 +495,105 @@ final class AppModel {
     func joinGroup(code: String) async {
         let sanitized = PairingCode.sanitize(code)
         guard PairingCode.isComplete(sanitized) else { return }
-
-        isDemoMode = false
-        groupCode = sanitized
-        mySlot = 0
-        resetLiveState()
+        if memberships.contains(where: { $0.code == sanitized }) {
+            await switchGroup(to: sanitized)
+            return
+        }
+        leaveDemoIfNeeded()
 
         syncStatus = .working
         do {
             let existing = try await service.fetchGroup(code: sanitized)
+            let slot: Int
             if let mine = existing.first(where: { $0.memberID == memberID }) {
-                mySlot = mine.slot
+                slot = mine.slot
             } else {
                 let taken = Set(existing.filter { !$0.isExpired }.map(\.slot))
                 guard let free = GroupSlot.all.first(where: { !taken.contains($0) }) else {
                     syncStatus = .failed(SyncError.groupFull.localizedDescription)
-                    groupCode = ""
                     return
                 }
-                mySlot = free
+                slot = free
             }
+            activate(Membership(code: sanitized, slot: slot))
             syncStatus = .ok
             await refreshNow()
             await offerPokes()
         } catch {
-            groupCode = ""
-            syncStatus = .failed(error.localizedDescription)
+            report(error)
         }
     }
 
+    /// Puts another group I am in on the compass.
+    func switchGroup(to code: String) async {
+        guard let membership = memberships.first(where: { $0.code == code }) else { return }
+        leaveDemoIfNeeded()
+        guard code != groupCode || !isInGroup else { return }
+        activate(membership)
+        await refreshNow()
+    }
+
+    /// Leaves the group on the compass; the next one I am in takes its place.
     func leaveGroup() async {
-        await withdraw()
-        try? await service.unsubscribeFromPokes()
-        groupCode = ""
-        mySlot = 0
-        isDemoMode = false
-        resetLiveState()
+        if isDemoMode {
+            leaveDemoIfNeeded()
+            return
+        }
+        await withdraw(from: currentMembership?.seat)
+        memberships.removeAll { $0.code == groupCode }
+        defaults.removeObject(forKey: Key.knownMembers(groupCode))
+        if let next = memberships.first {
+            activate(next)
+            await refreshNow()
+        } else {
+            groupCode = ""
+            mySlot = 0
+            resetLiveState()
+        }
+        await syncPokeSubscriptions()
     }
 
     func regenerateGroupCode() async {
-        await withdraw()
-        try? await service.unsubscribeFromPokes()
+        await withdraw(from: currentMembership?.seat)
+        memberships.removeAll { $0.code == groupCode }
+        defaults.removeObject(forKey: Key.knownMembers(groupCode))
         await createGroup()
+    }
+
+    /// Makes one group the one on screen, adding it to the list if it is new.
+    private func activate(_ membership: Membership) {
+        if !memberships.contains(where: { $0.code == membership.code }) {
+            memberships.append(membership)
+        }
+        groupCode = membership.code
+        mySlot = membership.slot
+        resetLiveState()
+    }
+
+    /// The demo borrows the compass; real groups are left as they were and come back after it.
+    private func leaveDemoIfNeeded() {
+        guard isDemoMode else { return }
+        isDemoMode = false
+        if let first = memberships.first {
+            groupCode = first.code
+            mySlot = first.slot
+        } else {
+            groupCode = ""
+            mySlot = 0
+        }
+        resetLiveState()
+    }
+
+    private static func loadKnownMembers(_ code: String, _ defaults: UserDefaults) -> [KnownMember] {
+        let data = defaults.data(forKey: Key.knownMembers(code)) ?? defaults.data(forKey: Key.legacyKnownMembers)
+        return data.flatMap { try? JSONDecoder().decode([KnownMember].self, from: $0) } ?? []
     }
 
     // MARK: - Demo
 
     /// One tap: an imaginary partner far away, no network at all.
     func startDemo() {
+        resetLiveState()
         isDemoMode = true
         groupCode = DemoSyncService.groupCode
         mySlot = 1
@@ -576,14 +698,50 @@ final class AppModel {
         }
     }
 
+    // MARK: - 보고 있어요 (I am looking your way)
+
+    /// When each seat was last told, so the button rests like 마주보자.
+    private(set) var lastGlanceSentAt: [Int: Date] = [:]
+
+    func glanceCooldownRemaining(slot: Int) -> TimeInterval {
+        guard let last = lastGlanceSentAt[slot] else { return 0 }
+        return max(0, pokeCooldown - Date().timeIntervalSince(last))
+    }
+
+    /// Facing someone already leaves "they looked your way" on their side,
+    /// quietly. This is the loud version: a notification, right now, while I
+    /// am turned towards them.
+    func sendGlance(to slot: Int) async {
+        guard isInGroup, glanceCooldownRemaining(slot: slot) == 0 else { return }
+        let glance = Poke(kind: .glance,
+                          groupCode: groupCode,
+                          fromSlot: mySlot,
+                          toSlot: slot,
+                          fromName: myName,
+                          sentAt: Date())
+        lastGlanceSentAt[slot] = Date()
+        do {
+            try await service.sendPoke(glance)
+            pokeError = nil
+        } catch {
+            lastGlanceSentAt[slot] = nil
+            if !(error is CancellationError) { pokeError = error.localizedDescription }
+        }
+    }
+
     /// Somebody asked me to face them and I tapped the banner: turn sharing
     /// on, point the compass at them, and fetch at once.
     private func handleOpenedPoke(_ poke: Poke) {
-        guard poke.groupCode.uppercased() == groupCode.uppercased() else { return }
+        guard let membership = memberships.first(where: { $0.code.uppercased() == poke.groupCode.uppercased() })
+        else { return }
         push.openedPoke = nil
         if !isSharing { isSharing = true }
-        if GroupSlot.all.contains(poke.fromSlot) { focusedSlot = poke.fromSlot }
-        Task { await refreshNow() }
+        Task {
+            // The invitation may come from a group that is not on screen.
+            if membership.code != groupCode || isDemoMode { await switchGroup(to: membership.code) }
+            if GroupSlot.all.contains(poke.fromSlot) { focusedSlot = poke.fromSlot }
+            await refreshNow()
+        }
     }
 
     /// Asks for notification permission, then stands up the subscription.
@@ -603,11 +761,17 @@ final class AppModel {
     }
 
     private func refreshPokeSubscription() async {
-        guard isInGroup, !isDemoMode, push.isAuthorized else { return }
-        let key = "\(groupCode)-\(mySlot)"
-        guard pokeSubscriptionKey != key else { return }
+        guard hasGroups, push.isAuthorized else { return }
+        await syncPokeSubscriptions()
+    }
+
+    /// One subscription per group I am in, so an invitation from any of them rings.
+    private func syncPokeSubscriptions() async {
+        let seats = memberships.map(\.seat)
+        let key = seats.map { "\($0.groupCode)-\($0.slot)" }.joined(separator: ",")
+        guard pokeSubscriptionKey != key, seats.isEmpty || push.isAuthorized else { return }
         do {
-            try await service.subscribeToPokes(groupCode: groupCode, slot: mySlot)
+            try await cloudKit.syncPokeSubscriptions(seats)
             pokeSubscriptionKey = key
             pokeError = nil
         } catch where !(error is CancellationError) {
@@ -620,6 +784,9 @@ final class AppModel {
     }
 
     // MARK: - Siri · Shortcuts
+
+    /// What a widget tap asked for; the compass screen acts on it and clears it.
+    var widgetLink: WidgetLink?
 
     /// Bumped when Siri asks to open the compass, so `RootView` switches tab.
     private(set) var compassRequest = 0
@@ -656,6 +823,31 @@ final class AppModel {
         guard isSharing else { return }
         await publishIfNeeded(force: false)
         await fetchGroup()
+        await publishToOtherGroups()
+    }
+
+    /// The groups not on screen still need to know where I am, just not every
+    /// few seconds: once a minute, at the 500 m grid, and never facing anyone.
+    private func publishToOtherGroups() async {
+        guard !isDemoMode, let raw = myCoordinate else { return }
+        let coordinate = Geo.blurred(raw)
+        for membership in memberships where membership.code != groupCode {
+            if let last = backgroundPublishAt[membership.code], Date().timeIntervalSince(last) < 60 { continue }
+            let snapshot = BeaconSnapshot(groupCode: membership.code,
+                                          slot: membership.slot,
+                                          memberID: memberID,
+                                          displayName: displayName,
+                                          coordinate: coordinate,
+                                          updatedAt: Date(),
+                                          lastFacingMemberID: lastFacingMemberID,
+                                          lastFacingAt: lastFacingAt)
+            do {
+                try await service.publish(snapshot)
+                backgroundPublishAt[membership.code] = Date()
+            } catch {
+                report(error)
+            }
+        }
     }
 
     private func publishIfNeeded(force: Bool) async {
@@ -709,6 +901,7 @@ final class AppModel {
                 .filter { $0.memberID != memberID }
                 .sorted { $0.slot < $1.slot }
             remember(others)
+            noteLooks(all)
             await resolveSlotCollisionIfNeeded(against: all)
             updateFacing()
             if syncStatus != .ok { syncStatus = .ok }
@@ -738,6 +931,23 @@ final class AppModel {
         await publishIfNeeded(force: true)
     }
 
+    /// Keeps every look my way, so the widget and the Pro history can show more
+    /// than the last one. The demo's made-up partner is never written down.
+    private func noteLooks(_ all: [BeaconSnapshot]) {
+        guard !isDemoMode else { return }
+        var history = SharedStore.looks          // the widget may have added some
+        guard history.note(all, me: memberID) || history != looks else { return }
+        SharedStore.looks = history
+        looks = history
+        reloadWidgets()
+    }
+
+    /// The widget redraws from the app group; WidgetKit rations these calls, so
+    /// they are only made when something it shows has changed.
+    func reloadWidgets() {
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     /// A request cut short — the app went to the background mid-fetch — is not
     /// a failure; the next tick simply asks again.
     private func report(_ error: Error) {
@@ -755,28 +965,43 @@ final class AppModel {
         }
         known.sort { $0.slot < $1.slot }
         if known != knownMembers { knownMembers = known }
+
+        let names = known.map(\.name).filter { !$0.isEmpty }
+        if let index = memberships.firstIndex(where: { $0.code == groupCode }),
+           memberships[index].names != names {
+            memberships[index].names = names
+        }
     }
 
-    private func withdraw() async {
-        guard isInGroup else { return }
+    private func withdraw(from seat: Seat?) async {
+        guard let seat, !isDemoMode else { return }
         do {
-            try await service.withdraw(groupCode: groupCode, slot: mySlot)
-            lastPublishAt = nil
-            lastPublishedCoordinate = nil
+            try await service.withdraw(groupCode: seat.groupCode, slot: seat.slot)
+            if seat.groupCode == groupCode {
+                lastPublishAt = nil
+                lastPublishedCoordinate = nil
+            }
+            backgroundPublishAt[seat.groupCode] = nil
         } catch {
             report(error)
         }
     }
 
+    /// Sharing off: my position leaves every group, not just the one on screen.
+    private func withdrawEverywhere() async {
+        if isDemoMode { return }
+        for membership in memberships { await withdraw(from: membership.seat) }
+    }
+
     private func resetLiveState() {
         others = []
-        knownMembers = []
+        knownMembers = isDemoMode ? [] : Self.loadKnownMembers(groupCode, defaults)
         focusedSlot = nil
         facingMemberID = nil
         isMutual = false
         mutualSince = nil
         lastPokeSentAt = [:]
-        pokeSubscriptionKey = nil
+        lastGlanceSentAt = [:]
         lastPublishAt = nil
         lastPublishedCoordinate = nil
         lastPublishedFacing = nil

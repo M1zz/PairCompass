@@ -57,15 +57,15 @@ final class DemoSyncService: BeaconSyncService {
     /// There is nobody on the other end, so the partner answers: a local
     /// notification a few seconds later, as if they had asked back.
     func sendPoke(_ poke: Poke) async throws {
+        // The imaginary partner answers an invitation; a 보고 있어요 needs no answer.
+        guard poke.kind == .invite else { return }
         try await PushService.scheduleLocalPoke(fromName: Self.partnerName,
                                                 fromSlot: poke.toSlot,
                                                 groupCode: poke.groupCode,
                                                 after: 3)
     }
 
-    func subscribeToPokes(groupCode: String, slot: Int) async throws {}
-
-    func unsubscribeFromPokes() async throws {}
+    func syncPokeSubscriptions(_ seats: [Seat]) async throws {}
 
     // MARK: - The imaginary partner
 

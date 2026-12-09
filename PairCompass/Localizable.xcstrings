@@ -1730,6 +1730,570 @@
           }
         }
       }
+    },
+    "GLANCE_TITLE": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking your way"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 당신을 보고 있어요"
+          }
+        }
+      }
+    },
+    "GLANCE_BODY": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is looking your way right now."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님이 지금 당신 쪽을 바라보고 있어요."
+          }
+        }
+      }
+    },
+    "나를 바라본 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who Looked My Way"
+          }
+        }
+      }
+    },
+    "홈 화면 · 잠금 화면 위젯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home & Lock Screen Widgets"
+          }
+        }
+      }
+    },
+    "여러 그룹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More Than One Group"
+          }
+        }
+      }
+    },
+    "보고 있다고 알리기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let Them Know"
+          }
+        }
+      }
+    },
+    "그 사람이 언제 내 쪽을 바라봤는지 하나도 놓치지 않고 모아 봐요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every time they turned your way, kept in one place."
+          }
+        }
+      }
+    },
+    "그 사람 쪽을 향한 채 한 번 누르면, 지금 바라보고 있다고 알림이 가요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facing them, one tap sends a notification that you're looking their way."
+          }
+        }
+      }
+    },
+    "앱을 열지 않아도, 그 사람이 방금 나를 바라봤는지 알 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See if they just looked your way without opening the app."
+          }
+        }
+      }
+    },
+    "연인, 가족, 친구 그룹에 함께 들어가고 화면을 바꿔 가며 마주봐요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join your partner, family and friends, and switch between them."
+          }
+        }
+      }
+    },
+    "%@님이 나를 바라봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ looked your way"
+          }
+        }
+      }
+    },
+    "지금 당신을 보고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking your way"
+          }
+        }
+      }
+    },
+    "지수님이 지금 당신 쪽을 바라보고 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jisu is looking your way right now."
+          }
+        }
+      }
+    },
+    "지수 · 3분 전": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jisu · 3 min ago"
+          }
+        }
+      }
+    },
+    "지수": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jisu"
+          }
+        }
+      }
+    },
+    "엄마 · 아빠": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mom · Dad"
+          }
+        }
+      }
+    },
+    "민준 · 서연 · 하린": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minjun · Seoyeon · Harin"
+          }
+        }
+      }
+    },
+    "나를 바라본 순간": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looked My Way"
+          }
+        }
+      }
+    },
+    "전에 나를 봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ago, they looked at you"
+          }
+        }
+      }
+    },
+    "아직 바라본 순간이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No looks yet"
+          }
+        }
+      }
+    },
+    "그룹에 들어가면 여기에 보여요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join a group to see it here"
+          }
+        }
+      }
+    },
+    "오늘 %lld번": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld today"
+          }
+        }
+      }
+    },
+    "그 사람이 나를 바라보면 여기에 보여요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When they look your way, it shows here"
+          }
+        }
+      }
+    },
+    "그 사람이 언제 내 쪽을 바라봤는지 보여 줘요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows when they last looked your way."
+          }
+        }
+      }
+    },
+    "아직 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None yet"
+          }
+        }
+      }
+    },
+    "Pro로 열기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock with Pro"
+          }
+        }
+      }
+    },
+    "서로나침반 Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PairCompass Pro"
+          }
+        }
+      }
+    },
+    "누군가 내 쪽을 바라보면 여기에 하나씩 쌓여요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each time someone looks your way, it's added here."
+          }
+        }
+      }
+    },
+    "앱이나 위젯이 확인한 순간만 남아요. 이 기록은 이 폰에만 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only moments the app or widget saw are kept. This stays on this phone."
+          }
+        }
+      }
+    },
+    "오늘 %lld번 나를 바라봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looked your way %lld times today"
+          }
+        }
+      }
+    },
+    "나를 바라본 순간들": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moments they looked your way"
+          }
+        }
+      }
+    },
+    "마지막으로 %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last time %@"
+          }
+        }
+      }
+    },
+    "%lld번": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld times"
+          }
+        }
+      }
+    },
+    "%@님이 바라봤어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ looked your way"
+          }
+        }
+      }
+    },
+    "%lld분 동안": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "for %lld min"
+          }
+        }
+      }
+    },
+    "%@님에게 바라본 기록이 남았어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ will see you looked their way"
+          }
+        }
+      }
+    },
+    "알렸어요 · %lld초": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent · %lld s"
+          }
+        }
+      }
+    },
+    "그룹 바꾸기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch group"
+          }
+        }
+      }
+    },
+    "나를 바라본 기록을 열어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens who looked your way"
+          }
+        }
+      }
+    },
+    "상대 폰에 지금 바라보고 있다는 알림을 보내요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifies them that you're looking their way now"
+          }
+        }
+      }
+    },
+    "구독 관리": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage Subscription"
+          }
+        }
+      }
+    },
+    "구매 복원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Purchases"
+          }
+        }
+      }
+    },
+    "그룹 더하기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a Group"
+          }
+        }
+      }
+    },
+    "나침반과 마주보기, 마주본 날은 언제나 무료예요. 응원은 아무것도 잠그거나 열지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The compass, facing each other and your days together are always free. Tips don't lock or unlock anything."
+          }
+        }
+      }
+    },
+    "나침반에는 고른 그룹이 보여요. 다른 그룹에도 내 방향은 계속 나눠요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The compass shows the group you pick. Your direction is still shared with your other groups."
+          }
+        }
+      }
+    },
+    "내 그룹": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My Groups"
+          }
+        }
+      }
+    },
+    "내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location is removed from this group. You can rejoin with the same code. Your other groups stay as they are."
+          }
+        }
+      }
+    },
+    "체험을 끝낼까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End the demo?"
+          }
+        }
+      }
+    },
+    "이 그룹에서 나갈까요?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave this group?"
+          }
+        }
+      }
+    },
+    "닫기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "사용 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active"
+          }
+        }
+      }
+    },
+    "요금제와 응원": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans & Support"
+          }
+        }
+      }
+    },
+    "확인": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "구매를 복원했어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases restored."
+          }
+        }
+      }
+    },
+    "복원할 구매가 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No purchases to restore."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

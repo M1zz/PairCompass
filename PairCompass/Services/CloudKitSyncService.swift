@@ -42,10 +42,8 @@ final class CloudKitSyncService: BeaconSyncService {
         return database
     }
 
-    /// Matches `iCloud.$(PRODUCT_BUNDLE_IDENTIFIER)` in the entitlements file.
-    static var defaultContainerIdentifier: String {
-        "iCloud." + (Bundle.main.bundleIdentifier ?? "com.example.PairCompass")
-    }
+    /// The same container the widget reads, named in both entitlements files.
+    static var defaultContainerIdentifier: String { SharedStore.cloudContainer }
 
     private func recordID(groupCode: String, slot: Int) -> CKRecord.ID {
         CKRecord.ID(recordName: BeaconSnapshot.recordName(groupCode: groupCode, slot: slot))
@@ -98,15 +96,8 @@ final class CloudKitSyncService: BeaconSyncService {
     }
 
     func fetchGroup(code: String) async throws -> [BeaconSnapshot] {
-        let ids = GroupSlot.all.map { recordID(groupCode: code, slot: $0) }
         do {
-            let results = try await database().records(for: ids)
-            return results.values.compactMap { result in
-                // An empty seat comes back as .unknownItem, which is not an error here.
-                guard let record = try? result.get() else { return nil }
-                return BeaconSnapshot(record: record)
-            }
-            .sorted { $0.slot < $1.slot }
+            return try await BeaconSnapshot.fetchGroup(code: code, from: database())
         } catch {
             throw Self.translate(error)
         }
@@ -128,10 +119,11 @@ final class CloudKitSyncService: BeaconSyncService {
     /// overwrite rather than an insert. The subscription fires on updates too,
     /// which is what makes a second poke push as loudly as the first.
     func sendPoke(_ poke: Poke) async throws {
-        let id = CKRecord.ID(recordName: Poke.recordName(groupCode: poke.groupCode,
+        let id = CKRecord.ID(recordName: Poke.recordName(kind: poke.kind,
+                                                         groupCode: poke.groupCode,
                                                          fromSlot: poke.fromSlot,
                                                          toSlot: poke.toSlot))
-        let record = CKRecord(recordType: Poke.recordType, recordID: id)
+        let record = CKRecord(recordType: Poke.recordType(for: poke.kind), recordID: id)
         poke.apply(to: record)
         do {
             _ = try await database().modifyRecords(saving: [record],
@@ -152,68 +144,81 @@ final class CloudKitSyncService: BeaconSyncService {
     /// Unlike `Beacon`, this record type does need queryable indexes on
     /// `groupCode` and `toSlot`. That cost is confined to `Poke`; reading a
     /// group is still four `recordID` fetches with no index at all.
-    func subscribeToPokes(groupCode: String, slot: Int) async throws {
-        let id = Self.subscriptionID(groupCode: groupCode, slot: slot)
-
-        // Drop a subscription for a group we have left before making the new
-        // one, or the old group would keep buzzing this phone forever.
-        if let previous = Self.storedSubscriptionID, previous != id {
-            _ = try? await database().deleteSubscription(withID: previous)
-            Self.storedSubscriptionID = nil
+    func syncPokeSubscriptions(_ seats: [Seat]) async throws {
+        // Two per group: 마주보자 and 보고 있어요.
+        var wanted: [String: (Seat, Poke.Kind)] = [:]
+        for seat in seats {
+            for kind in Poke.Kind.allCases {
+                wanted[Self.subscriptionID(kind: kind, groupCode: seat.groupCode, slot: seat.slot)] = (seat, kind)
+            }
         }
-
-        let predicate = NSPredicate(format: "groupCode == %@ AND toSlot == %d",
-                                    groupCode.uppercased(), slot)
-        let subscription = CKQuerySubscription(recordType: Poke.recordType,
-                                               predicate: predicate,
-                                               subscriptionID: id,
-                                               options: [.firesOnRecordCreation,
-                                                         .firesOnRecordUpdate])
-
-        let info = CKSubscription.NotificationInfo()
-        // The sender's name comes out of the record, so one static subscription
-        // covers all three possible pokers without a server composing anything.
-        info.titleLocalizationKey = "POKE_TITLE"
-        info.alertLocalizationKey = "POKE_BODY"
-        info.alertLocalizationArgs = ["fromName"]
-        info.soundName = "default"
-        info.shouldBadge = true
-        info.category = Self.notificationCategory
-        // Carried in the payload so tapping can jump straight to that person.
-        info.desiredKeys = Poke.payloadKeys
-        subscription.notificationInfo = info
-
+        let stale = Self.storedSubscriptionIDs.subtracting(wanted.keys)
+        let missing = wanted.filter { !Self.storedSubscriptionIDs.contains($0.key) }
+        guard !stale.isEmpty || !missing.isEmpty else { return }
         do {
-            _ = try await database().modifySubscriptions(saving: [subscription], deleting: [])
-            Self.storedSubscriptionID = id
+            let saving = missing.map { Self.subscription(id: $0.key, seat: $0.value.0, kind: $0.value.1) }
+            _ = try await database().modifySubscriptions(saving: saving, deleting: Array(stale))
+            Self.storedSubscriptionIDs = Set(wanted.keys)
+        } catch let error as CKError where error.code == .partialFailure {
+            // A stale ID the server no longer has is not worth failing over.
+            let failed = Set((error.partialErrorsByItemID ?? [:]).keys.compactMap { $0 as? String })
+            Self.storedSubscriptionIDs = Set(wanted.keys).subtracting(failed.intersection(missing.keys))
         } catch {
             throw Self.translate(error)
         }
     }
 
-    func unsubscribeFromPokes() async throws {
-        guard let id = Self.storedSubscriptionID else { return }
-        Self.storedSubscriptionID = nil
-        do {
-            _ = try await database().deleteSubscription(withID: id)
-        } catch let error as CKError where error.code == .unknownItem {
-            return
-        } catch {
-            throw Self.translate(error)
-        }
+    /// "Tell this device whenever a Poke addressed to my seat in this group
+    /// appears or changes." CloudKit sends the push itself, so there is still
+    /// no server of my own — and, because the alert text is filled in from the
+    /// record's own fields, no silent wake-up is needed to compose it.
+    ///
+    /// Unlike `Beacon`, this record type needs queryable indexes on `groupCode`
+    /// and `toSlot`. That cost is confined to `Poke`.
+    private static func subscription(id: String, seat: Seat, kind: Poke.Kind) -> CKQuerySubscription {
+        let predicate = NSPredicate(format: "groupCode == %@ AND toSlot == %d",
+                                    seat.groupCode.uppercased(), seat.slot)
+        let subscription = CKQuerySubscription(recordType: Poke.recordType(for: kind),
+                                               predicate: predicate,
+                                               subscriptionID: id,
+                                               options: [.firesOnRecordCreation, .firesOnRecordUpdate])
+        let info = CKSubscription.NotificationInfo()
+        // The sender's name comes out of the record, so one static subscription
+        // covers all three possible pokers without a server composing anything.
+        info.titleLocalizationKey = kind == .invite ? "POKE_TITLE" : "GLANCE_TITLE"
+        info.alertLocalizationKey = kind == .invite ? "POKE_BODY" : "GLANCE_BODY"
+        info.alertLocalizationArgs = ["fromName"]
+        info.soundName = "default"
+        info.shouldBadge = true
+        info.category = notificationCategory
+        // Carried in the payload so tapping can jump straight to that person.
+        info.desiredKeys = Poke.payloadKeys
+        subscription.notificationInfo = info
+        return subscription
     }
 
     static let notificationCategory = "POKE"
 
-    private static func subscriptionID(groupCode: String, slot: Int) -> String {
-        "pokes-\(groupCode.uppercased())-\(slot)"
+    /// The 마주보자 ID is the one older builds used, so their subscription is kept.
+    private static func subscriptionID(kind: Poke.Kind, groupCode: String, slot: Int) -> String {
+        let prefix = kind == .invite ? "pokes" : "glances"
+        return "\(prefix)-\(groupCode.uppercased())-\(slot)"
     }
 
-    /// Which subscription this install currently holds. Kept on disk because it
-    /// has to be deletable on a later launch, after the group code is gone.
-    private static var storedSubscriptionID: String? {
-        get { UserDefaults.standard.string(forKey: "pokeSubscriptionID") }
-        set { UserDefaults.standard.set(newValue, forKey: "pokeSubscriptionID") }
+    /// Which subscriptions this install holds. Kept on disk because they have
+    /// to be deletable on a later launch, after a group code is gone. Builds
+    /// before several groups kept a single ID under the old key.
+    private static var storedSubscriptionIDs: Set<String> {
+        get {
+            let defaults = UserDefaults.standard
+            var ids = Set(defaults.stringArray(forKey: "pokeSubscriptionIDs") ?? [])
+            if let old = defaults.string(forKey: "pokeSubscriptionID") { ids.insert(old) }
+            return ids
+        }
+        set {
+            UserDefaults.standard.set(Array(newValue).sorted(), forKey: "pokeSubscriptionIDs")
+            UserDefaults.standard.removeObject(forKey: "pokeSubscriptionID")
+        }
     }
 
     nonisolated private static func translate(_ error: Error) -> Error {

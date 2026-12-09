@@ -117,6 +117,20 @@ extension BeaconSnapshot {
         record["lastFacingAt"] = lastFacingAt as CKRecordValue?
     }
 
+    /// A whole group is four fetches by record name — no query, no index.
+    static func recordIDs(groupCode: String) -> [CKRecord.ID] {
+        GroupSlot.all.map { CKRecord.ID(recordName: recordName(groupCode: groupCode, slot: $0)) }
+    }
+
+    /// Everyone on the air in a group. An empty seat is simply missing.
+    static func fetchGroup(code: String, from database: CKDatabase) async throws -> [BeaconSnapshot] {
+        let results = try await database.records(for: recordIDs(groupCode: code))
+        return results.values
+            .compactMap { try? $0.get() }
+            .compactMap(BeaconSnapshot.init(record:))
+            .sorted { $0.slot < $1.slot }
+    }
+
     /// The fields older builds never wrote. If the production schema does not
     /// have them yet, a save is retried without them rather than failing.
     static let facingTrailKeys = ["lastFacingMemberID", "lastFacingAt"]
