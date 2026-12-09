@@ -35,6 +35,11 @@ final class ReviewShotTests: XCTestCase {
                                    "-proOverride", "lock", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
             app.launch()
             sleep(6)
+            if product.id.contains(".tip.") {
+                // Each tip's image shows that tip chosen (three identical images stall in App Store Connect).
+                app.staticTexts[product.price].firstMatch.tap()
+                sleep(1)
+            }
             let png = XCUIScreen.main.screenshot().pngRepresentation
             try png.write(to: folder.appendingPathComponent("\(product.id).png"))
             app.terminate()

@@ -2294,6 +2294,26 @@
           }
         }
       }
+    },
+    "나를 바라본 순간 위젯": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looked-My-Way Widget"
+          }
+        }
+      }
+    },
+    "그 사람이 방금 내 쪽을 봤는지 홈 화면에서 바로 알 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See on your Home Screen if they just looked your way."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

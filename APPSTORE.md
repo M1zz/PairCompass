@@ -41,6 +41,16 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 함께 마주본 날
 서로 마주본 날을 세어 두어요. 이 기록은 내 폰에만 남습니다.
 
+서로나침반 Pro
+나침반과 마주보기, 마주본 날은 언제나 무료예요. Pro를 쓰면 더 할 수 있어요.
+그 사람이 언제 나를 바라봤는지 모아 보기
+홈 화면과 잠금 화면 위젯
+여러 그룹에 들어가 화면을 바꿔 가며 마주보기
+마주보는 중에 지금 보고 있다고 알리기
+Pro는 1년 구독이나 한 번 사서 평생 쓸 수 있고, 소중한 사람에게 선물할 수도 있어요.
+1년 구독은 갱신일 24시간 전까지 끄지 않으면 저절로 이어지고, App Store 계정 설정에서 관리할 수 있어요.
+이용약관: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+
 이런 사람에게 좋아요
 장거리 연애 중인 연인
 유학이나 해외 근무로 떨어져 지내는 가족과 친구
@@ -107,6 +117,16 @@ If they haven't opened the app, send a notification asking them to face you. It 
 
 Days you've faced each other
 PairCompass counts the days you've faced each other. This count stays on your phone.
+
+PairCompass Pro
+The compass, facing each other and your days together are always free. Pro adds more.
+See every time they looked your way
+Home Screen and Lock Screen widgets
+Join more groups and switch between them
+Let them know you're looking their way, while you face them
+Get Pro yearly or once for life, or give it to someone you love.
+The yearly plan renews automatically unless turned off at least 24 hours before it renews. Manage it in your App Store account settings.
+Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 Made for
 Couples in long-distance relationships
