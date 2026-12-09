@@ -5,7 +5,7 @@
 여러 그룹에 들어가 화면을 바꿔 가며 마주봐요
 그 사람이 나를 바라본 순간을 모아 볼 수 있어요
 홈 화면과 잠금 화면 위젯이 생겼어요
-마주보는 중에 지금 보고 있다고 알릴 수 있어요
+마주보면 신호를 보내 서로 진동으로 느껴요
 서로나침반 Pro와 응원, 선물하기가 생겼어요
 
 ### App Store (English, en)
@@ -13,7 +13,7 @@
 Join more groups and switch between them
 See every moment they looked your way
 New Home Screen and Lock Screen widgets
-Let them know you're looking their way
+Send a signal you both feel while facing
 Meet PairCompass Pro, tips and gifts
 
 ## 2026.50.3

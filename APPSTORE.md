@@ -33,7 +33,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 한 사람이 그룹을 만들고 코드를 보냅니다.
 다른 사람이 앱에서 그 코드를 입력합니다.
 화살표 쪽으로 돌아서면 상대가 지금 나를 보고 있는지 바로 알 수 있어요.
-둘이 마주보는 동안 폰이 심장처럼 조용히 두근거려요.
+마주보는 동안 버튼을 누르면 상대 폰에 빛이 날아가고 진동이 전해져요.
 
 마주보자고 부르기
 상대가 앱을 열지 않았다면 알림을 보내 마주보자고 부를 수 있어요. 앱이 닫혀 있어도 알림이 도착합니다.
@@ -110,7 +110,7 @@ How it works
 One of you creates a group and shares the code.
 The other enters that code in the app.
 Turn toward the arrow and see right away whether they are facing you too.
-While you face each other, your phone beats softly like a heart.
+While you face each other, tap to send a light that flies to their screen and a buzz they feel.
 
 Ask them to face you
 If they haven't opened the app, send a notification asking them to face you. It arrives even when their app is closed.
@@ -170,7 +170,7 @@ Paid content: none. The app is free with no In-App Purchases, ads, or subscripti
 PairCompass is for people who are far apart from someone they love: long-distance couples, families and friends separated by study or work abroad, and people waiting for someone in military service. The app shows an arrow pointing to the direction of the other person (great-circle bearing, so it works even between Seoul and New York). When both people turn toward each other at the same time, both phones light up and vibrate softly. It gives distant people a small shared moment of "facing each other" without needing a call or chat.
 
 3. How to review (no login or credentials needed)
-Single device (recommended): launch the app and tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). Allow location access. A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; the partner faces back for about 22 seconds every 30 seconds, and the screen shows "You're facing each other" with a soft heartbeat vibration. The Group tab shows the group screen; tap "End Demo" to finish.
+Single device (recommended): launch the app and tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). Allow location access. A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; the partner faces back for about 22 seconds every 30 seconds, and the screen shows "You're facing each other" with a vibration. Tap "Tap to send a signal": a light flies out, and the simulated partner sends one back a moment later. The Group tab shows the group screen; tap "End Demo" to finish.
 Two devices: both must be signed in to iCloud. On device A, tap "Start Something New" (or "Create a New Group" on the Group tab) and share the 8-character code. On device B, tap "Enter a Code", type the code, and tap "Join". Each phone now shows an arrow to the other. Tap "Ask [name] to face you" to send a push notification that arrives even when the other app is closed. Directions are hidden within a few dozen meters, so the demo is the best way to see the full flow.
 
 4. External services
