@@ -42,6 +42,8 @@ final class AppModel {
         var slot: Int
         /// The others' names as last seen, to tell groups apart in the switcher.
         var names: [String] = []
+        /// What I call this group. Only on this phone; empty means the names.
+        var name: String?
         /// When I came in. A kick from before this was for an earlier visit.
         var joinedAt: Date?
         /// Mine to keep only while I own the group: who I asked to leave
@@ -52,6 +54,12 @@ final class AppModel {
         var seat: Seat { Seat(groupCode: code, slot: slot) }
 
         var title: String {
+            if let name, !name.trimmingCharacters(in: .whitespaces).isEmpty { return name }
+            return defaultTitle
+        }
+
+        /// The others' names, or the code before anyone came.
+        var defaultTitle: String {
             names.isEmpty ? PairingCode.formatted(code) : names.joined(separator: " · ")
         }
     }
@@ -257,14 +265,15 @@ final class AppModel {
         mySlot = slot
         isSharing = defaults.object(forKey: Key.isSharing) as? Bool ?? true
         isDemoMode = wasDemo
-        knownMembers = Self.loadKnownMembers(code, defaults)
         var saved = defaults.data(forKey: Key.memberships)
             .flatMap { try? JSONDecoder().decode([Membership].self, from: $0) } ?? []
         // Builds with a single group: that group becomes the first membership.
         if saved.isEmpty, !wasDemo, PairingCode.isComplete(code), slot != 0 {
             saved = [Membership(code: code, slot: slot)]
-            defaults.set(try? JSONEncoder().encode(saved), forKey: Key.memberships)
         }
+        Self.settleLegacyKnownMembers(&saved, defaults)
+        defaults.set(try? JSONEncoder().encode(saved), forKey: Key.memberships)
+        knownMembers = Self.loadKnownMembers(code, defaults)
         memberships = saved
         facedDayCount = history.dayCount
 
@@ -684,8 +693,39 @@ final class AppModel {
     }
 
     private static func loadKnownMembers(_ code: String, _ defaults: UserDefaults) -> [KnownMember] {
-        let data = defaults.data(forKey: Key.knownMembers(code)) ?? defaults.data(forKey: Key.legacyKnownMembers)
-        return data.flatMap { try? JSONDecoder().decode([KnownMember].self, from: $0) } ?? []
+        defaults.data(forKey: Key.knownMembers(code))
+            .flatMap { try? JSONDecoder().decode([KnownMember].self, from: $0) } ?? []
+    }
+
+    /// The single-group builds kept one list of known members. It belongs to the
+    /// first group only; earlier builds also lent it to every group added later,
+    /// which gave a new group the old group's people and name. Moves it home,
+    /// takes it back from the others, and forgets the old key.
+    private static func settleLegacyKnownMembers(_ memberships: inout [Membership], _ defaults: UserDefaults) {
+        guard let data = defaults.data(forKey: Key.legacyKnownMembers) else { return }
+        defer { defaults.removeObject(forKey: Key.legacyKnownMembers) }
+        guard let legacy = try? JSONDecoder().decode([KnownMember].self, from: data),
+              let home = memberships.first else { return }
+        if defaults.data(forKey: Key.knownMembers(home.code)) == nil {
+            defaults.set(data, forKey: Key.knownMembers(home.code))
+        }
+        let lent = Set(legacy.map(\.memberID))
+        for index in memberships.indices.dropFirst() {
+            let code = memberships[index].code
+            // Somebody really in both groups comes back at the next look.
+            let own = loadKnownMembers(code, defaults).filter { !lent.contains($0.memberID) }
+            defaults.set(try? JSONEncoder().encode(own), forKey: Key.knownMembers(code))
+            memberships[index].names = own.map(\.name).filter { !$0.isEmpty }
+        }
+    }
+
+    /// What I call the group on screen; empty clears it back to the names.
+    var groupName: String {
+        get { currentMembership?.name ?? "" }
+        set {
+            guard let index = memberships.firstIndex(where: { $0.code == groupCode }) else { return }
+            memberships[index].name = newValue.isEmpty ? nil : String(newValue.prefix(30))
+        }
     }
 
     // MARK: - Demo

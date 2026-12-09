@@ -335,6 +335,10 @@ struct GroupScreen: View {
                     run { await model.leaveGroup() }
                 }
             } else {
+                TextField(model.currentMembership?.defaultTitle ?? "",
+                          text: Binding(get: { model.groupName }, set: { model.groupName = $0 }))
+                    .submitLabel(.done)
+                    .accessibilityLabel("그룹 이름")
                 HStack {
                     Text(model.formattedGroupCode)
                         .font(.system(.title2, design: .monospaced).weight(.bold))
@@ -352,10 +356,10 @@ struct GroupScreen: View {
                 Button("그룹 나가기", role: .destructive) { confirmLeave = true }
             }
         } header: {
-            Text("그룹 코드")
+            Text(model.showsDemoBadge ? "그룹 코드" : "그룹 이름과 코드")
         } footer: {
             if !model.showsDemoBadge {
-                Text("최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.")
+                Text("이름은 이 폰에서만 보여요. 최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.")
             }
         }
     }

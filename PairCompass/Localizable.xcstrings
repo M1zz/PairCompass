@@ -2554,6 +2554,36 @@
           }
         }
       }
+    },
+    "그룹 이름": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group name"
+          }
+        }
+      }
+    },
+    "그룹 이름과 코드": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group name and code"
+          }
+        }
+      }
+    },
+    "이름은 이 폰에서만 보여요. 최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name shows only on this phone. Up to 4 people can join. After a new code, the old one stops working."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
