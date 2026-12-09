@@ -30,7 +30,17 @@ struct PairCompassApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            Group {
+                #if DEBUG
+                if let productID = ReviewShotView.productID {
+                    ReviewShotView(productID: productID)
+                } else {
+                    RootView()
+                }
+                #else
+                RootView()
+                #endif
+            }
                 .modifier(LeeoCards())
                 .environment(model)
                 .environmentObject(pro)

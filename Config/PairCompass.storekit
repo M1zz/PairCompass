@@ -1,0 +1,170 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "PC0000AA",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29000",
+      "familyShareable": false,
+      "internalID": "PC000001",
+      "localizations": [
+        {
+          "description": "한 번 사면 Pro를 평생 써요",
+          "displayName": "서로나침반 Pro 평생",
+          "locale": "ko"
+        },
+        {
+          "description": "Pay once, keep Pro for life",
+          "displayName": "PairCompass Pro Lifetime",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.pro",
+      "referenceName": "pro",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "29000",
+      "familyShareable": false,
+      "internalID": "PC000002",
+      "localizations": [
+        {
+          "description": "소중한 사람에게 Pro 평생을 선물해요",
+          "displayName": "Pro 선물하기",
+          "locale": "ko"
+        },
+        {
+          "description": "Give someone Pro for life",
+          "displayName": "Gift PairCompass Pro",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.gift.pro",
+      "referenceName": "gift.pro",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "1100",
+      "familyShareable": false,
+      "internalID": "PC000003",
+      "localizations": [
+        {
+          "description": "개발자에게 작은 응원을 보내요",
+          "displayName": "작은 응원",
+          "locale": "ko"
+        },
+        {
+          "description": "Send the developer a small thank-you",
+          "displayName": "Small Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.tip.small",
+      "referenceName": "tip.small",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3300",
+      "familyShareable": false,
+      "internalID": "PC000004",
+      "localizations": [
+        {
+          "description": "개발자에게 응원을 보내요",
+          "displayName": "응원",
+          "locale": "ko"
+        },
+        {
+          "description": "Send the developer a thank-you",
+          "displayName": "Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.tip.medium",
+      "referenceName": "tip.medium",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "5500",
+      "familyShareable": false,
+      "internalID": "PC000005",
+      "localizations": [
+        {
+          "description": "개발자에게 큰 응원을 보내요",
+          "displayName": "큰 응원",
+          "locale": "ko"
+        },
+        {
+          "description": "Send the developer a big thank-you",
+          "displayName": "Big Tip",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.tip.large",
+      "referenceName": "tip.large",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6808478977",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "KOR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "PC000100",
+      "localizations": [],
+      "name": "PairCompass Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "12000",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "PC000010",
+          "introductoryOffer": {
+            "internalID": "PC000011",
+            "numberOfPeriods": 1,
+            "paymentMode": "payUpFront",
+            "subscriptionPeriod": "P1Y",
+            "displayPrice": "6000"
+          },
+          "localizations": [
+            {
+              "description": "바라본 기록, 위젯, 여러 그룹, 알리기",
+              "displayName": "서로나침반 Pro (1년)",
+              "locale": "ko"
+            },
+            {
+              "description": "Look history, widgets, groups, nudges",
+              "displayName": "PairCompass Pro (1 Year)",
+              "locale": "en_US"
+            }
+          ],
+          "productID": "com.devkoan.PairCompass.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "pro.yearly",
+          "subscriptionGroupID": "PC000100",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

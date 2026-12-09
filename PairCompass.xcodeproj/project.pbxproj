@@ -26,6 +26,13 @@
 			remoteGlobalIDString = AA0000000000000000000008;
 			remoteInfo = PairCompass;
 		};
+		AB0000000000000000000048 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA0000000000000000000009 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA0000000000000000000008;
+			remoteInfo = PairCompass;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -46,6 +53,7 @@
 		AA0000000000000000000003 /* PairCompass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PairCompass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000010 /* PairCompassWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PairCompassWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000030 /* PairCompassTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PairCompassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0000000000000000000040 /* PairCompassUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PairCompassUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -67,6 +75,11 @@
 		AB0000000000000000000003 /* PairCompassTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = PairCompassTests;
+			sourceTree = "<group>";
+		};
+		AB0000000000000000000004 /* PairCompassUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PairCompassUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -94,6 +107,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AB0000000000000000000043 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -104,6 +124,7 @@
 				AB0000000000000000000001 /* Shared */,
 				AB0000000000000000000002 /* PairCompassWidget */,
 				AB0000000000000000000003 /* PairCompassTests */,
+				AB0000000000000000000004 /* PairCompassUITests */,
 				AA0000000000000000000002 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -114,6 +135,7 @@
 				AA0000000000000000000003 /* PairCompass.app */,
 				AB0000000000000000000010 /* PairCompassWidget.appex */,
 				AB0000000000000000000030 /* PairCompassTests.xctest */,
+				AB0000000000000000000040 /* PairCompassUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -193,6 +215,29 @@
 			productReference = AB0000000000000000000030 /* PairCompassTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		AB0000000000000000000041 /* PairCompassUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AB0000000000000000000045 /* Build configuration list for PBXNativeTarget "PairCompassUITests" */;
+			buildPhases = (
+				AB0000000000000000000042 /* Sources */,
+				AB0000000000000000000043 /* Frameworks */,
+				AB0000000000000000000044 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AB0000000000000000000049 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				AB0000000000000000000004 /* PairCompassUITests */,
+			);
+			name = PairCompassUITests;
+			packageProductDependencies = (
+			);
+			productName = PairCompassUITests;
+			productReference = AB0000000000000000000040 /* PairCompassUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -210,6 +255,10 @@
 						CreatedOnToolsVersion = 16.0;
 					};
 					AB0000000000000000000031 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = AA0000000000000000000008;
+					};
+					AB0000000000000000000041 = {
 						CreatedOnToolsVersion = 16.0;
 						TestTargetID = AA0000000000000000000008;
 					};
@@ -236,6 +285,7 @@
 				AA0000000000000000000008 /* PairCompass */,
 				AB0000000000000000000011 /* PairCompassWidget */,
 				AB0000000000000000000031 /* PairCompassTests */,
+				AB0000000000000000000041 /* PairCompassUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -256,6 +306,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AB0000000000000000000034 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0000000000000000000044 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -286,6 +343,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AB0000000000000000000042 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -298,6 +362,11 @@
 			isa = PBXTargetDependency;
 			target = AA0000000000000000000008 /* PairCompass */;
 			targetProxy = AB0000000000000000000038 /* PBXContainerItemProxy */;
+		};
+		AB0000000000000000000049 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA0000000000000000000008 /* PairCompass */;
+			targetProxy = AB0000000000000000000048 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -531,6 +600,40 @@
 			};
 			name = Release;
 		};
+		AB0000000000000000000046 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2026.50.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.PairCompassUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PairCompass;
+			};
+			name = Debug;
+		};
+		AB0000000000000000000047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2026.50.3;
+				PRODUCT_BUNDLE_IDENTIFIER = com.devkoan.PairCompassUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = PairCompass;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -566,6 +669,15 @@
 			buildConfigurations = (
 				AB0000000000000000000036 /* Debug */,
 				AB0000000000000000000037 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AB0000000000000000000045 /* Build configuration list for PBXNativeTarget "PairCompassUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB0000000000000000000046 /* Debug */,
+				AB0000000000000000000047 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
