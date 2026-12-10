@@ -121,7 +121,9 @@ extension BeaconSnapshot {
                   signalTo: record["signalTo"] as? String,
                   signalAt: record["signalAt"] as? Date,
                   kicks: record["kicks"] as? [String] ?? [])
-        account = record.creatorUserRecordID?.recordName
+        // My own records name their creator "__defaultOwner__", not the account.
+        let creator = record.creatorUserRecordID?.recordName
+        account = creator == CKCurrentUserDefaultName ? nil : creator
     }
 
     func apply(to record: CKRecord) {

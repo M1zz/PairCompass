@@ -224,6 +224,9 @@ final class AppModel {
     private var pokeSubscriptionKey: String?
     /// When each group off screen last got my position.
     private var backgroundPublishAt: [String: Date] = [:]
+    /// Groups not on screen that have someone within `Geo.nearbyRange`, as of
+    /// their last once-a-minute look; they get the fine grid too.
+    private var backgroundNearby: [String: Bool] = [:]
 
     /// Used only in the demo when the device has no fix yet (Seoul City Hall).
     private let demoFallback = CLLocationCoordinate2D(latitude: 37.5663, longitude: 126.9779)
@@ -966,12 +969,20 @@ final class AppModel {
     }
 
     /// The groups not on screen still need to know where I am, just not every
-    /// few seconds: once a minute, at the 500 m grid, and never facing anyone.
+    /// few seconds: once a minute, never facing anyone, and on the same grid as
+    /// the group on screen would get — fine when someone there is nearby, or
+    /// they could never find my direction.
     private func publishToOtherGroups() async {
         guard !isDemoMode, let raw = myCoordinate else { return }
-        let coordinate = Geo.blurred(raw)
         for membership in memberships where membership.code != groupCode {
             if let last = backgroundPublishAt[membership.code], Date().timeIntervalSince(last) < 60 { continue }
+            let theirs = (try? await service.fetchGroup(code: membership.code)) ?? []
+            let nearby = location.hasFullAccuracy && theirs.contains {
+                $0.memberID != memberID && !$0.isExpired
+                    && Geo.distance(from: raw, to: $0.coordinate) < Geo.nearbyRange
+            }
+            backgroundNearby[membership.code] = nearby
+            let coordinate = Geo.blurred(raw, precise: nearby)
             let snapshot = BeaconSnapshot(groupCode: membership.code,
                                           slot: membership.slot,
                                           memberID: memberID,
@@ -993,7 +1004,7 @@ final class AppModel {
     private func publishIfNeeded(force: Bool) async {
         guard isInGroup, isSharing, let raw = myCoordinate, !isPublishing else { return }
         let precise = wantsPrecise(near: raw)
-        location.isPrecise = precise
+        location.isPrecise = precise || backgroundNearby.values.contains(true)
         let coordinate = Geo.blurred(raw, precise: precise)
 
         if !force, let lastCoordinate = lastPublishedCoordinate, let lastPublishAt {
