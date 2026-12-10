@@ -19,6 +19,7 @@ struct CompassScreen: View {
     /// Bumped by every signal sent or received; the dial and the screen pulse once.
     @State private var beat = 0
     @State private var flights: [SignalFlight] = []
+    @State private var pops: [SignalPop] = []
     @State private var lastSignalTap = Date.distantPast
     /// My back is turned on the person the compass is about.
     @State private var isSulking = false
@@ -127,11 +128,23 @@ struct CompassScreen: View {
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: model.incomingSignal) { _, signal in
             guard let signal, let member = model.members.first(where: { $0.slot == signal.slot }) else { return }
-            launch(SignalFlight(color: signalColor(member), angle: member.needleAngle ?? 0, inbound: true))
+            // A burst comes in as a stream, one light after another.
+            let gap = 0.14
+            for index in 0..<signal.count {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Double(index) * gap) {
+                    launch(SignalFlight(color: signalColor(member), angle: member.needleAngle ?? 0, inbound: true))
+                }
+            }
+            Self.feelApproach()
             Task {
                 try? await Task.sleep(for: .seconds(SignalFlight.travel))
                 Self.feelArrival()
                 beat += 1
+                for index in 1..<max(signal.count, 1) {
+                    try? await Task.sleep(for: .seconds(gap))
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred(intensity: 0.8)
+                    if index == signal.count - 1 { beat += 1 }
+                }
             }
         }
         .sensoryFeedback(trigger: isSulking) { _, sulking in
@@ -141,6 +154,35 @@ struct CompassScreen: View {
             // Only on the way in: each click is a little harder than the last.
             guard new > 0, old == 0 || new < old else { return nil }
             return .impact(weight: .light, intensity: 1.0 - Double(new) / 12)
+        }
+    }
+
+    /// Their signal on its way in: faint ticks that grow as it comes closer.
+    private static func feelApproach() {
+        let light = UIImpactFeedbackGenerator(style: .light)
+        for (at, strength) in [(0.25, 0.25), (0.5, 0.4), (0.7, 0.55), (0.85, 0.7), (0.97, 0.85)] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + at * SignalFlight.travel) {
+                light.impactOccurred(intensity: strength)
+            }
+        }
+    }
+
+    /// Mine leaving: one firm push, then ticks fading into the distance.
+    private static func feelLaunch() {
+        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        let light = UIImpactFeedbackGenerator(style: .light)
+        for (at, strength) in [(0.12, 0.8), (0.3, 0.55), (0.5, 0.35), (0.72, 0.2)] {
+            DispatchQueue.main.asyncAfter(deadline: .now() + at * SignalFlight.travel) {
+                light.impactOccurred(intensity: strength)
+            }
+        }
+    }
+
+    /// Two signals meeting halfway: a soft, bubbly 뽁.
+    private static func feelPop() {
+        UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 1)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) {
+            UIImpactFeedbackGenerator(style: .light).impactOccurred(intensity: 0.6)
         }
     }
 
@@ -155,9 +197,28 @@ struct CompassScreen: View {
     }
 
     private func launch(_ flight: SignalFlight) {
+        var flight = flight
+        // Mine going out and theirs coming in, on the same line: they meet
+        // halfway and burst.
+        if let index = flights.firstIndex(where: {
+            $0.inbound != flight.inbound && $0.endsAt == nil
+                && abs(Geo.shortestDelta(from: $0.angle, to: flight.angle)) < 25
+        }), let meeting = SignalFlight.meeting(flights[index], flight) {
+            flights[index].endsAt = meeting.date
+            flight.endsAt = meeting.date
+            let pop = SignalPop(start: meeting.date, angle: flight.angle, distance: meeting.distance,
+                                colors: [flights[index].color, flight.color])
+            pops.append(pop)
+            let wait = meeting.date.timeIntervalSinceNow
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { Self.feelPop() }
+            Task {
+                try? await Task.sleep(for: .seconds(wait + SignalPop.lifetime))
+                pops.removeAll { $0.id == pop.id }
+            }
+        }
         flights.append(flight)
         Task {
-            try? await Task.sleep(for: .seconds(2))
+            try? await Task.sleep(for: .seconds(SignalFlight.lifetime))
             flights.removeAll { $0.id == flight.id }
         }
     }
@@ -168,9 +229,10 @@ struct CompassScreen: View {
     }
 
     private func sendSignal(to member: AppModel.Member) {
-        guard Date().timeIntervalSince(lastSignalTap) > 0.6 else { return }
+        // Tap as fast as you like; only a finger bounce is ignored.
+        guard Date().timeIntervalSince(lastSignalTap) > 0.06 else { return }
         lastSignalTap = Date()
-        UIImpactFeedbackGenerator(style: .rigid).impactOccurred()
+        Self.feelLaunch()
         beat += 1
         launch(SignalFlight(color: signalColor(member), angle: member.needleAngle ?? 0, inbound: false))
         Task { await model.sendSignal(to: member) }
@@ -213,7 +275,7 @@ struct CompassScreen: View {
 
     private var compass: some View {
         VStack(spacing: 14) {
-            if model.others.count > 1 {
+            if model.members.count > 1 {
                 memberChips
             }
 
@@ -235,23 +297,21 @@ struct CompassScreen: View {
                 .animation(.easeInOut(duration: 0.4), value: model.isMutual)
                 .accessibilityElement()
                 .accessibilityLabel(accessibilityDial)
-                .overlay { SignalFlightsLayer(flights: flights) }
+                .overlay { SignalFlightsLayer(flights: flights, pops: pops) }
 
             readout
         }
     }
 
     private var needles: [CompassDial.Needle] {
-        let focusedSlot = model.focusedMember?.slot
-        return model.members.compactMap { member in
-            guard member.needleAngle != nil else { return nil }
-            return CompassDial.Needle(id: member.slot,
-                                      rotation: needleRotations[member.slot] ?? member.needleAngle ?? 0,
-                                      // On a screen full of their colour the arrow would vanish.
-                                      color: isColored && member.slot == focusedSlot ? .white : member.color,
-                                      isFocused: member.slot == focusedSlot,
-                                      isStale: member.snapshot.isStale)
-        }
+        // One to one: only the person I picked gets an arrow.
+        guard let member = model.focusedMember, let angle = member.needleAngle else { return [] }
+        return [CompassDial.Needle(id: member.slot,
+                                   rotation: needleRotations[member.slot] ?? angle,
+                                   // On a screen full of their colour the arrow would vanish.
+                                   color: isColored ? .white : member.color,
+                                   isFocused: true,
+                                   isStale: member.snapshot.isStale)]
     }
 
     /// The one sentence that says where we are in the moment.
@@ -411,32 +471,41 @@ struct CompassScreen: View {
         .accessibilityLabel("그룹 바꾸기")
     }
 
+    /// Who the compass is about. One at a time: the picked one is drawn big in
+    /// their colour, the rest small. Someone else looking my way blinks an eye.
     private var memberChips: some View {
         HStack(spacing: 8) {
             ForEach(model.members) { member in
                 let isFocused = member.slot == model.focusedMember?.slot
                 Button {
-                    model.focusedSlot = isFocused && model.focusedSlot != nil ? nil : member.slot
+                    guard !isFocused else { return }
+                    UISelectionFeedbackGenerator().selectionChanged()
+                    model.focusedSlot = member.slot
                 } label: {
                     HStack(spacing: 5) {
                         Circle()
-                            .fill(member.snapshot.isStale ? Color.clear : member.color)
-                            .strokeBorder(member.color, lineWidth: 1.5)
+                            .fill(member.snapshot.isStale ? Color.clear : (isFocused ? Color.white : member.color))
+                            .strokeBorder(isFocused ? Color.white : member.color, lineWidth: 1.5)
                             .frame(width: 8, height: 8)
                         Text(member.name).lineLimit(2).minimumScaleFactor(0.7)
-                        if member.isFacingMe {
-                            Image(systemName: "eye.fill").font(.caption2)
+                        if member.isFacingMe, !isFocused {
+                            Image(systemName: "eye.fill")
+                                .font(.caption2)
+                                .phaseAnimator([1.0, 0.25]) { eye, opacity in eye.opacity(opacity) }
+                                    animation: { _ in .easeInOut(duration: 0.5) }
                         }
                     }
-                    .font(.subheadline.weight(isFocused ? .semibold : .regular))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 7)
-                    .background(Capsule().fill(member.color.opacity(isFocused ? 0.25 : 0.08)))
-                    .overlay(Capsule().strokeBorder(member.color.opacity(isFocused ? 0.8 : 0.2)))
+                    .font(isFocused ? .subheadline.weight(.bold) : .footnote)
+                    .foregroundStyle(isFocused ? AnyShapeStyle(.white) : AnyShapeStyle(member.color))
+                    .padding(.horizontal, isFocused ? 14 : 10)
+                    .padding(.vertical, isFocused ? 8 : 6)
+                    .background(Capsule().fill(isFocused ? member.color : member.color.opacity(0.1)))
                 }
                 .buttonStyle(.plain)
+                .accessibilityAddTraits(isFocused ? .isSelected : [])
             }
         }
+        .animation(.snappy(duration: 0.25), value: model.focusedMember?.slot)
     }
 
     // MARK: - 마주보자
@@ -537,29 +606,43 @@ struct CompassScreen: View {
         .accessibilityHint("상대 폰에 알림을 보내 앱을 열어 달라고 합니다")
     }
 
-    /// Somebody in another group is turned my way. Facing only happens in the
-    /// group on screen, so offer to go there.
+    /// Somebody not on the compass is turned my way: in this group, or in
+    /// another one. The compass never switches by itself; this offers to.
     @ViewBuilder
     private var lookerElsewhereBanner: some View {
-        if let looker = model.lookerElsewhere, !model.isDemoGroup {
-            Button {
-                Task { await model.switchGroup(to: looker.membership.code) }
-            } label: {
-                HStack(spacing: 10) {
-                    Image(systemName: "eye.fill")
-                    Text("\(looker.membership.title) 그룹의 \(looker.name)님이 당신 쪽을 보고 있어요")
-                        .multilineTextAlignment(.leading)
-                    Spacer(minLength: 4)
-                    Text("보기").fontWeight(.semibold)
-                }
-                .font(.footnote)
-                .padding(12)
-                .background(.orange.opacity(0.2), in: RoundedRectangle(cornerRadius: 12))
-                .foregroundStyle(.orange)
+        if let looker = model.lookerHere {
+            lookerBanner(text: String(localized: "\(looker.name)님이 당신 쪽을 보고 있어요"),
+                         color: looker.color, id: "here-\(looker.slot)") {
+                UISelectionFeedbackGenerator().selectionChanged()
+                model.focusedSlot = looker.slot
             }
-            .buttonStyle(.plain)
-            .sensoryFeedback(.impact(weight: .light), trigger: looker.membership.code)
+        } else if let looker = model.lookerElsewhere, !model.isDemoGroup {
+            lookerBanner(text: String(localized: "\(looker.membership.title) 그룹의 \(looker.name)님이 당신 쪽을 보고 있어요"),
+                         color: .orange, id: looker.membership.code) {
+                Task { await model.switchGroup(to: looker.membership.code) }
+            }
         }
+    }
+
+    private func lookerBanner(text: String, color: Color, id: String,
+                              action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: "eye.fill")
+                Text(text)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
+                Text("보기").fontWeight(.semibold)
+            }
+            .font(.footnote)
+            .padding(12)
+            .background(color.opacity(0.2), in: RoundedRectangle(cornerRadius: 12))
+            .foregroundStyle(color)
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.impact(weight: .light), trigger: id)
+        .transition(.move(edge: .top).combined(with: .opacity))
     }
 
     /// Shown until this phone can be invited. Without it the only way to find

@@ -63,9 +63,22 @@ final class FacingTogetherTests: XCTestCase {
         let signal = try XCTUnwrap(model.incomingSignal, "their signal never arrived")
         XCTAssertEqual(signal.slot, member.slot)
 
+        XCTAssertEqual(signal.count, 1)
+
         // Seen once is enough: looking again does not replay it.
         model.incomingSignal = nil
         await model.refreshNow()
         XCTAssertNil(model.incomingSignal)
+    }
+
+    func testRapidTapsComeBackAsABurst() async throws {
+        let toward = try XCTUnwrap(partner?.needleAngle)
+        turn(to: (model.effectiveHeading ?? 0) + toward)
+        let member = try XCTUnwrap(partner)
+        for _ in 0..<4 { await model.sendSignal(to: member) }
+        try await Task.sleep(for: .seconds(1.8))
+        await model.refreshNow()
+        let signal = try XCTUnwrap(model.incomingSignal, "their burst never arrived")
+        XCTAssertEqual(signal.count, 4)
     }
 }

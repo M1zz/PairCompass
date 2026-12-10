@@ -116,10 +116,19 @@ final class AppModel {
 
     /// Everyone in the group except me, ordered by seat.
     private(set) var others: [BeaconSnapshot] = []
-    /// The member the compass is about. Nil means "pick for me".
+    /// The one person the compass is about. Nil means "the last one I chose
+    /// in this group", else the first one on the air.
     var focusedSlot: Int? {
-        didSet { updateFacing() }
+        didSet {
+            if let focusedSlot, !isDemoMode, !groupCode.isEmpty {
+                var saved = defaults.dictionary(forKey: Self.focusedSlotsKey) as? [String: Int] ?? [:]
+                saved[groupCode] = focusedSlot
+                defaults.set(saved, forKey: Self.focusedSlotsKey)
+            }
+            updateFacing()
+        }
     }
+    private static let focusedSlotsKey = "focusedSlots"
     private(set) var syncStatus: SyncStatus = .idle
 
     /// Whom my phone is turned towards right now, by member ID.
@@ -453,15 +462,24 @@ final class AppModel {
         }
     }
 
-    /// The pinned member, else whoever is facing me, else the first one still
-    /// on the air.
+    /// The compass is always one to one: the person I picked, else the one I
+    /// picked last time in this group, else the first one on the air. Someone
+    /// else looking my way never takes the compass over; they get a banner.
     var focusedMember: Member? {
         let all = members
-        if let focusedSlot, let pinned = all.first(where: { $0.slot == focusedSlot }) {
-            return pinned
+        let saved = isDemoMode ? nil
+            : (defaults.dictionary(forKey: Self.focusedSlotsKey) as? [String: Int])?[groupCode]
+        for slot in [focusedSlot, saved].compactMap({ $0 }) {
+            if let pinned = all.first(where: { $0.slot == slot }) { return pinned }
         }
-        let live = all.filter { !$0.snapshot.isExpired }
-        return live.first(where: \.isFacingMe) ?? live.first ?? all.first
+        return all.first(where: { !$0.snapshot.isExpired }) ?? all.first
+    }
+
+    /// Someone in this group, other than the person on the compass, turned
+    /// my way right now.
+    var lookerHere: Member? {
+        guard let focused = focusedMember else { return nil }
+        return members.first { $0.slot != focused.slot && $0.isFacingMe && !$0.snapshot.isStale }
     }
 
     static let appStoreLink = "https://apps.apple.com/app/id6808478977"
@@ -563,11 +581,18 @@ final class AppModel {
     private var outgoingSignal: (to: String, at: Date)?
     private var signalPending = false
     private var lastSignalSeen: [String: Date] = [:]
+    /// Taps close together are one burst; the other side plays what is new in it.
+    private var signalBurst = (id: 0, count: 0, lastTap: Date.distantPast)
+    private var lastSignalTag: [String: SignalTag.Tag] = [:]
+    /// The most taps one look of theirs plays back, so a long burst stays a burst.
+    static let maxSignalBurst = 12
 
     /// One signal that just arrived; the compass flies it in and clears it.
     struct IncomingSignal: Equatable {
         let id = UUID()
         var slot: Int
+        /// Taps in this burst, at least one.
+        var count = 1
     }
     var incomingSignal: IncomingSignal?
 
@@ -578,18 +603,30 @@ final class AppModel {
             demo.echoSignal(from: member.slot)
             return
         }
-        outgoingSignal = (member.memberID, Date())
+        let now = Date()
+        if now.timeIntervalSince(signalBurst.lastTap) > 3 {
+            signalBurst.id = Int(now.timeIntervalSince1970 * 10) % 1_000_000
+            signalBurst.count = 0
+        }
+        signalBurst.count += 1
+        signalBurst.lastTap = now
+        outgoingSignal = (SignalTag.make(to: member.memberID, burst: signalBurst.id, count: signalBurst.count), now)
         signalPending = true
         await publishIfNeeded(force: true)
     }
 
     private func receiveSignals(from beacons: [BeaconSnapshot]) {
         for beacon in beacons {
-            guard beacon.signalTo == memberID, let at = beacon.signalAt,
+            guard let tag = SignalTag.read(beacon.signalTo), tag.to == memberID,
+                  let at = beacon.signalAt,
                   at > (lastSignalSeen[beacon.memberID] ?? .distantPast) else { continue }
             lastSignalSeen[beacon.memberID] = at
+            let previous = lastSignalTag[beacon.memberID]
+            lastSignalTag[beacon.memberID] = tag
             // Old taps are not replayed when the app opens.
-            if Date().timeIntervalSince(at) < 15 { incomingSignal = IncomingSignal(slot: beacon.slot) }
+            guard Date().timeIntervalSince(at) < 15 else { continue }
+            let taps = SignalTag.newTaps(tag, after: previous)
+            incomingSignal = IncomingSignal(slot: beacon.slot, count: min(taps, Self.maxSignalBurst))
         }
     }
 
@@ -1192,6 +1229,7 @@ final class AppModel {
         outgoingSignal = nil
         signalPending = false
         lastSignalSeen = [:]
+        lastSignalTag = [:]
         lastPublishAt = nil
         lastPublishedCoordinate = nil
         lastPublishedFacing = nil

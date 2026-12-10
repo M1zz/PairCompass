@@ -25,7 +25,11 @@ struct BeaconSnapshot: Equatable, Identifiable {
     /// away, so the other side can see "they looked my way 5 minutes ago".
     var lastFacingMemberID: String?
     var lastFacingAt: Date?
-    /// A tap sent while facing someone: whom it is for, and when.
+    /// A tap sent while facing someone, and when.
+    /// Who my last signal went to, with which burst it belongs to and how
+    /// many taps that burst has so far: `memberID#burst:count`. A burst sent
+    /// between two looks of theirs still lands as a burst. A bare member ID
+    /// (older versions) is one tap.
     var signalTo: String?
     var signalAt: Date?
     /// Only the group owner's beacon carries this: who was asked to leave
@@ -164,4 +168,36 @@ extension BeaconSnapshot {
         ["signalTo", "signalAt", "kicks"],
         ["lastFacingMemberID", "lastFacingAt"],
     ]
+}
+
+/// The `signalTo` field: who a signal is for, which burst, and the taps in
+/// that burst so far.
+enum SignalTag {
+    struct Tag: Equatable {
+        var to: String
+        var burst: Int?
+        var count: Int?
+    }
+
+    static func make(to memberID: String, burst: Int, count: Int) -> String {
+        "\(memberID)#\(burst):\(count)"
+    }
+
+    static func read(_ raw: String?) -> Tag? {
+        guard let raw, !raw.isEmpty else { return nil }
+        let parts = raw.split(separator: "#", maxSplits: 1).map(String.init)
+        guard parts.count > 1 else { return Tag(to: parts[0]) }
+        let numbers = parts[1].split(separator: ":").map { Int($0) }
+        guard numbers.count == 2, let burst = numbers[0], let count = numbers[1] else { return Tag(to: parts[0]) }
+        return Tag(to: parts[0], burst: burst, count: count)
+    }
+
+    /// How many taps to play for a tag, given the last one seen from that sender.
+    static func newTaps(_ tag: Tag, after previous: Tag?) -> Int {
+        guard let count = tag.count else { return 1 }
+        if let previous, previous.burst == tag.burst, let seen = previous.count {
+            return max(count - seen, 1)
+        }
+        return max(count, 1)
+    }
 }

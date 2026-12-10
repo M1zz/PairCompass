@@ -84,7 +84,10 @@ final class DemoSyncService: BeaconSyncService {
             coordinate: Geo.coordinate(from: anchor, bearing: 118, distance: 1_150_000),
             updatedAt: Date(),
             facingMemberID: isFacingMe ? myMemberIDProvider?() : nil,
-            signalTo: echoAt.flatMap { $0 <= Date() ? myMemberIDProvider?() : nil },
+            signalTo: echoAt.flatMap { at in
+                guard at <= Date(), let me = myMemberIDProvider?() else { return nil }
+                return SignalTag.make(to: me, burst: echoBurst, count: echoCount)
+            },
             signalAt: echoAt.flatMap { $0 <= Date() ? $0 : nil }
         )
     }
@@ -92,8 +95,16 @@ final class DemoSyncService: BeaconSyncService {
     /// The pretend partner taps back a moment after I tap, so the demo shows a
     /// signal arriving too.
     private var echoAt: Date?
+    private var echoCount = 0
+    private var echoBurst = 0
 
+    /// Every tap is echoed, so a burst comes back as a burst.
     func echoSignal(from slot: Int) {
+        if let echoAt, Date().timeIntervalSince(echoAt) > 3 {
+            echoBurst += 1
+            echoCount = 0
+        }
+        echoCount += 1
         echoAt = Date().addingTimeInterval(1.5)
     }
 
