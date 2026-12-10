@@ -120,7 +120,7 @@ enum ProShowcase {
     private static var lockScreenLine: some View {
         HStack(spacing: 6) {
             Image(systemName: "eye.fill")
-            Text("지수 · 3분 전").lineLimit(1)
+            Text("지수 · 3분 전").lineLimit(2).minimumScaleFactor(0.7)
         }
         .font(.footnote.weight(.semibold))
         .padding(.horizontal, 12)

@@ -222,7 +222,7 @@ struct GroupScreen: View {
                             .foregroundStyle(membership.code == model.groupCode ? Color.orange : Color.secondary)
                         Text(membership.title)
                             .foregroundStyle(Color.primary)
-                            .lineLimit(1)
+                            .lineLimit(2).minimumScaleFactor(0.7)
                         Spacer()
                         Text(PairingCode.formatted(membership.code))
                             .font(.caption.monospaced())

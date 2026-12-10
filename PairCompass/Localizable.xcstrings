@@ -755,6 +755,16 @@
         }
       }
     },
+    "지금 접속 중": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online now"
+          }
+        }
+      }
+    },
     "지금 서로 마주보고 있어요": {
       "localizations": {
         "en": {

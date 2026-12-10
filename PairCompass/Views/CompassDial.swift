@@ -216,8 +216,11 @@ struct CompassDial: View {
         [String(localized: "북"), String(localized: "동"), String(localized: "남"), String(localized: "서")]
     }
 
+    /// An old position keeps its seat colour: grey arrows all looked alike and
+    /// nobody could tell whose they were. It is drawn hollow and a little dim
+    /// instead, so "old" still reads at a glance.
     private func needle(_ needle: Needle, size: CGFloat) -> some View {
-        let color = needle.isStale ? Color.gray : needle.color
+        let color = needle.color
         let scale = needle.isFocused ? 1.0 : 0.62
         let glow = needle.isFocused && isAligned ? 18.0 : 7.0
         let tip = needle.isFocused ? Ring.needleTip : Ring.unfocusedNeedleTip
@@ -225,14 +228,14 @@ struct CompassDial: View {
         let tail = max(tip - head - Ring.hub, 0.04)
 
         return VStack(spacing: 0) {
-            Image(systemName: "location.north.fill")
+            Image(systemName: needle.isStale ? "location.north" : "location.north.fill")
                 .font(.system(size: size * head, weight: .black))
                 .foregroundStyle(color)
-                .shadow(color: color.opacity(needle.isFocused ? 0.55 : 0.3), radius: glow)
+                .shadow(color: color.opacity(needle.isStale ? 0 : (needle.isFocused ? 0.55 : 0.3)), radius: glow)
 
             Capsule()
                 .fill(
-                    LinearGradient(colors: [color.opacity(0.85), color.opacity(0.03)],
+                    LinearGradient(colors: [color.opacity(needle.isStale ? 0.5 : 0.85), color.opacity(0.03)],
                                    startPoint: .top,
                                    endPoint: .bottom)
                 )
@@ -242,7 +245,7 @@ struct CompassDial: View {
         }
         // The frame is centred, so half its height is where the arrow tip sits.
         .frame(height: size * tip * 2)
-        .opacity(needle.isStale ? 0.5 : 1)
+        .opacity(needle.isStale ? 0.75 : 1)
     }
 
     private func topMarker(size: CGFloat) -> some View {

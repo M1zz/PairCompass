@@ -101,7 +101,7 @@ struct LooksWidgetView: View {
                 if let look = entry.summary.latest {
                     Text(look.name.isEmpty ? String(localized: "친구") : look.name)
                         .font(.headline)
-                        .lineLimit(1)
+                        .lineLimit(2).minimumScaleFactor(0.7)
                     Text(look.end, style: .relative)
                         .font(.caption)
                 } else {

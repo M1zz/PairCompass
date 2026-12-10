@@ -51,9 +51,9 @@ struct CompassScreen: View {
             ZStack {
                 background
 
-                VStack(spacing: 16) {
+                VStack(spacing: 12) {
                     if model.isInGroup {
-                        sharingBar
+                        topBar
                         notificationHint
                         lookerElsewhereBanner
                     }
@@ -77,9 +77,10 @@ struct CompassScreen: View {
                     .opacity(model.isSharing || !model.isInGroup ? 1 : 0.45)
                     .animation(.easeInOut(duration: 0.3), value: model.isSharing)
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 8)
-                .frame(maxWidth: 520)
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .padding(.bottom, 8)
+                .frame(maxWidth: 560)
             }
             .toolbar(.hidden, for: .navigationBar)
         }
@@ -211,16 +212,12 @@ struct CompassScreen: View {
     // MARK: - The compass
 
     private var compass: some View {
-        VStack(spacing: 18) {
-            if model.memberships.count > 1, !model.isDemoGroup {
-                groupSwitcher
-            }
+        VStack(spacing: 14) {
             if model.others.count > 1 {
                 memberChips
             }
 
             headline
-                .frame(minHeight: 64)
 
             CompassDial(dialRotation: dialRotation,
                         needles: needles,
@@ -230,7 +227,9 @@ struct CompassScreen: View {
                         beat: beat,
                         isSulking: isSulking)
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midY } action: { dialCenterY = $0 }
-                .padding(.horizontal, 8)
+                // The dial is the screen: it takes the room first, the words fit around it.
+                .layoutPriority(1)
+                .padding(.top, 6)
                 .contentShape(Circle())
                 .gesture(simulatedHeadingDrag)
                 .animation(.easeInOut(duration: 0.4), value: model.isMutual)
@@ -239,8 +238,6 @@ struct CompassScreen: View {
                 .overlay { SignalFlightsLayer(flights: flights) }
 
             readout
-
-            Spacer(minLength: 0)
         }
     }
 
@@ -314,7 +311,7 @@ struct CompassScreen: View {
     @ViewBuilder
     private var readout: some View {
         if let member = model.focusedMember {
-            VStack(spacing: 12) {
+            VStack(spacing: 10) {
                 if let distance = member.distance {
                     Text(Geo.formattedDistance(distance))
                         .font(.system(.title, design: .rounded).weight(.semibold))
@@ -328,16 +325,8 @@ struct CompassScreen: View {
                         .foregroundStyle(isColored ? .white : member.color)
                     signalButton(member)
                 } else {
-                    if member.isRoughDirection {
-                        Label("가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요", systemImage: "scope")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
-                    if member.snapshot.isStale {
-                        Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                    }
+                    presence(member)
+                    // One small line at most: what matters most about this arrow.
                     if !member.isFacingMe, let lastFaced = member.snapshot.lastFaced(model.memberID) {
                         // Free as before; tapping opens every look (Pro).
                         Button {
@@ -350,6 +339,10 @@ struct CompassScreen: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint("나를 바라본 기록을 열어요")
+                    } else if member.isRoughDirection {
+                        Label("가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요", systemImage: "scope")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                     // Always there unless they are already looking: someone
                     // who left the app is exactly who needs calling back.
@@ -360,18 +353,6 @@ struct CompassScreen: View {
                     }
                 }
 
-                if model.facedDayCount > 0 {
-                    Button { showsFacedDays = true } label: {
-                        HStack(spacing: 4) {
-                            Label("함께 마주본 날 \(model.facedDayCount)일", systemImage: "heart.fill")
-                            Image(systemName: "chevron.right").imageScale(.small)
-                        }
-                        .font(.caption)
-                        .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                    }
-                    .buttonStyle(.plain)
-                }
-
                 if case .failed(let message) = model.syncStatus {
                     Text(message)
                         .font(.caption)
@@ -380,6 +361,25 @@ struct CompassScreen: View {
                 }
             }
         }
+    }
+
+    /// Is the other phone with us right now? A beacon younger than three
+    /// minutes means the app is open there; older, and the arrow is a memory.
+    private func presence(_ member: AppModel.Member) -> some View {
+        HStack(spacing: 6) {
+            Circle()
+                .fill(member.snapshot.isStale ? Color.clear : Color.green)
+                .strokeBorder(member.snapshot.isStale ? Color.gray : Color.green, lineWidth: 1.5)
+                .frame(width: 8, height: 8)
+            if member.snapshot.isStale {
+                Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
+            } else {
+                Text("지금 접속 중")
+            }
+        }
+        .font(.footnote.weight(.medium))
+        .foregroundStyle(.secondary)
+        .accessibilityElement(children: .combine)
     }
 
     /// Which group the compass is about. Only there with more than one.
@@ -400,7 +400,7 @@ struct CompassScreen: View {
             HStack(spacing: 6) {
                 Image(systemName: "person.2.fill").font(.caption)
                 Text(model.currentMembership?.title ?? model.formattedGroupCode)
-                    .lineLimit(1)
+                    .lineLimit(2).minimumScaleFactor(0.7)
                 Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
             }
             .font(.subheadline.weight(.semibold))
@@ -419,8 +419,11 @@ struct CompassScreen: View {
                     model.focusedSlot = isFocused && model.focusedSlot != nil ? nil : member.slot
                 } label: {
                     HStack(spacing: 5) {
-                        Circle().fill(member.color).frame(width: 8, height: 8)
-                        Text(member.name).lineLimit(1)
+                        Circle()
+                            .fill(member.snapshot.isStale ? Color.clear : member.color)
+                            .strokeBorder(member.color, lineWidth: 1.5)
+                            .frame(width: 8, height: 8)
+                        Text(member.name).lineLimit(2).minimumScaleFactor(0.7)
                         if member.isFacingMe {
                             Image(systemName: "eye.fill").font(.caption2)
                         }
@@ -485,7 +488,8 @@ struct CompassScreen: View {
                     }
                 }
                 .font(.subheadline.weight(.medium))
-                .lineLimit(1)
+                .lineLimit(2).minimumScaleFactor(0.7)
+                .multilineTextAlignment(.center)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 9)
                 .background(Capsule().fill(member.color.opacity(remaining > 0 ? 0.10 : 0.18)))
@@ -521,7 +525,8 @@ struct CompassScreen: View {
                 }
             }
             .font(.subheadline.weight(.medium))
-            .lineLimit(1)
+            .lineLimit(2).minimumScaleFactor(0.7)
+            .multilineTextAlignment(.center)
             .padding(.horizontal, 16)
             .padding(.vertical, 9)
             .background(Capsule().fill(color.opacity(remaining > 0 ? 0.10 : 0.18)))
@@ -574,8 +579,7 @@ struct CompassScreen: View {
                 HStack(spacing: 8) {
                     Image(systemName: "bell.slash.fill")
                     Text("알림을 켜야 상대가 부를 때 알 수 있어요")
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .lineLimit(2).minimumScaleFactor(0.7)
                     Spacer(minLength: 0)
                     Text("켜기").fontWeight(.semibold)
                 }
@@ -589,50 +593,60 @@ struct CompassScreen: View {
         }
     }
 
-    // MARK: - The master switch
+    // MARK: - Top bar
 
-    private var sharingBar: some View {
+    /// Everything that is not the compass, in one slim row: which group,
+    /// how many days we have faced, and the master switch.
+    private var topBar: some View {
+        HStack(spacing: 8) {
+            if model.memberships.count > 1, !model.isDemoGroup {
+                groupSwitcher
+            } else {
+                Text(model.currentMembership?.title ?? model.formattedGroupCode)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(2).minimumScaleFactor(0.7)
+                    .padding(.leading, 4)
+            }
+            Spacer(minLength: 0)
+            if model.facedDayCount > 0 {
+                Button { showsFacedDays = true } label: {
+                    HStack(spacing: 4) {
+                        Image(systemName: "heart.fill")
+                        Text(verbatim: "\(model.facedDayCount)").monospacedDigit()
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(Color.pink))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Capsule().fill(.white.opacity(isColored ? 0.2 : 0.08)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("함께 마주본 날 \(model.facedDayCount)일")
+            }
+            sharingSwitch
+        }
+        .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
+    }
+
+    private var sharingSwitch: some View {
         let isOn = model.isSharing
-        let accent: Color = isOn ? .green : .secondary
-
         return Button {
             UIImpactFeedbackGenerator(style: isOn ? .rigid : .medium).impactOccurred()
             model.isSharing.toggle()
         } label: {
-            HStack(spacing: 11) {
-                Image(systemName: "power")
-                    .font(.system(size: 14, weight: .bold))
-                    .frame(width: 30, height: 30)
-                    .background(Circle().fill(isOn ? Color.green.opacity(0.2) : Color.gray.opacity(0.12)))
-                    .foregroundStyle(isOn ? Color.green : Color.gray)
-
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(isOn ? "방향 나누는 중" : "꺼짐")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(accent)
-                    Text(isOn ? "멀리선 약 500m, 가까우면 약 25m 단위로 보내요" : "아무것도 보내지 않아요")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-
-                Spacer(minLength: 0)
-
-                Text(isOn ? "끄기" : "켜기")
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(accent)
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(accent.opacity(0.16)))
+            HStack(spacing: 6) {
+                Image(systemName: "power").font(.caption.weight(.bold))
+                Text(isOn ? "방향 나누는 중" : "꺼짐")
             }
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(isOn ? (isColored ? Color.white : Color.green) : Color.gray)
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 16)
-                .fill(isColored ? Color.black.opacity(0.35) : Color.white.opacity(0.06)))
+            .background(Capsule().fill((isOn ? Color.green : Color.gray).opacity(isColored ? 0.3 : 0.16)))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(isOn ? String(localized: "방향 나누기 켜짐") : String(localized: "방향 나누기 꺼짐"))
+        .accessibilityHint("멀리선 약 500m, 가까우면 약 25m 단위로 보내요")
     }
 
     // MARK: - Other states
