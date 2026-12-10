@@ -183,7 +183,7 @@ final class AppModel {
         var needleAngle: Double?
         /// True while they are turned towards me.
         var isFacingMe: Bool
-        /// Closer than this, the two positions are too rough to point anywhere.
+        /// Closer than this, the arrow is a rough guess. It is still drawn.
         var directionFloor: CLLocationDistance
 
         var id: Int { snapshot.slot }
@@ -192,14 +192,19 @@ final class AppModel {
         var name: String {
             snapshot.displayName.isEmpty ? String(localized: "친구") : snapshot.displayName
         }
-        /// Too close for blurred positions to give an honest direction.
-        var isTooCloseForDirection: Bool {
+        /// So close that the blurred positions only give a rough direction.
+        /// The arrow stays; the screen just says it is rough.
+        static let closeSlack: Double = 50
+
+        var isRoughDirection: Bool {
             (distance ?? .greatestFiniteMagnitude) < directionFloor
         }
         /// How many degrees the arrow itself may be off, from how rough the
-        /// positions are at this distance. Facing allows for it, capped so a
-        /// wild guess never counts.
+        /// positions are at this distance. Facing allows for it. Up close the
+        /// arrow is a guess anyway, so turning roughly their way is enough:
+        /// near each other, facing should be easy, not impossible.
         var directionSlack: Double {
+            if isRoughDirection { return Self.closeSlack }
             guard let distance, distance > 0 else { return 0 }
             let error = directionFloor / 2
             return min(atan(error / distance) * 180 / .pi, 15)
@@ -765,7 +770,7 @@ final class AppModel {
     func updateFacing() {
         var target: String?
         if isSharing, isInGroup, let member = focusedMember, !member.snapshot.isStale,
-           !member.isTooCloseForDirection, let angle = member.needleAngle {
+           let angle = member.needleAngle {
             let wasFacing = facingMemberID == member.memberID
             let band = (wasFacing ? facingLeave : facingEnter) + member.directionSlack
             if Geo.offAxis(angle) < band {

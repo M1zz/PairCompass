@@ -200,7 +200,7 @@ struct CompassScreen: View {
     /// its notch. Zero when there is nothing to build up to.
     private var approachStep: Int {
         guard !model.isMutual, let member = model.focusedMember, member.isFacingMe,
-              !member.snapshot.isStale, !member.isTooCloseForDirection,
+              !member.snapshot.isStale,
               let angle = member.needleAngle
         else { return 0 }
         let off = Geo.offAxis(angle)
@@ -246,7 +246,7 @@ struct CompassScreen: View {
     private var needles: [CompassDial.Needle] {
         let focusedSlot = model.focusedMember?.slot
         return model.members.compactMap { member in
-            guard member.needleAngle != nil, !member.isTooCloseForDirection else { return nil }
+            guard member.needleAngle != nil else { return nil }
             return CompassDial.Needle(id: member.slot,
                                       rotation: needleRotations[member.slot] ?? member.needleAngle ?? 0,
                                       // On a screen full of their colour the arrow would vanish.
@@ -268,12 +268,6 @@ struct CompassScreen: View {
                     Text("\(member.name)님도 당신 쪽을 보고 있어요")
                         .font(.subheadline)
                         .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
-                } else if member.isTooCloseForDirection {
-                    Text("가까이 있어요")
-                        .font(.title2.weight(.bold))
-                    Text("이렇게 가까우면 방향이 정확하지 않아요")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                 } else if isSulking {
                     Text("흥, 등 돌리고 있어요")
                         .font(.title3.weight(.bold))
@@ -333,6 +327,11 @@ struct CompassScreen: View {
                         .foregroundStyle(isColored ? .white : member.color)
                     signalButton(member)
                 } else {
+                    if member.isRoughDirection {
+                        Label("가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요", systemImage: "scope")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     if member.snapshot.isStale {
                         Text("\(member.snapshot.updatedAt, format: .relative(presentation: .named)) 위치예요")
                             .font(.footnote)
@@ -811,7 +810,7 @@ struct CompassScreen: View {
     private func updateSulking() {
         var off: Double?
         if model.isSharing, let member = model.focusedMember, !member.snapshot.isStale,
-           !member.isTooCloseForDirection, let angle = member.needleAngle {
+           let angle = member.needleAngle {
             off = Geo.offAxis(angle)
         }
         let sulking = (off ?? 0) > (isSulking ? 150 : 165)

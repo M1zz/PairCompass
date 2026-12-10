@@ -1145,16 +1145,6 @@
         }
       }
     },
-    "%@님까지 %@, 아주 가까이 있어요. 이만큼 가까우면 방향은 알려 드리지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is %2$@ away, very close. At this distance I don't give a direction."
-          }
-        }
-      }
-    },
     "%@님까지 %@으로 %@예요. %@에 알린 위치예요.": {
       "localizations": {
         "en": {
@@ -2601,6 +2591,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "It opens soon. Everything you use now stays free."
+          }
+        }
+      }
+    },
+    "%@님까지 %@, 아주 가까이 있어요. 대략 %@ 쪽이에요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is %2$@ away, very close. Roughly to the %3$@."
+          }
+        }
+      }
+    },
+    "가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're close, so roughly facing is enough"
           }
         }
       }

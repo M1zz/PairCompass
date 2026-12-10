@@ -80,10 +80,10 @@ struct WhereIsMemberIntent: AppIntent {
         let km = (meters / 100).rounded() / 10
         let distance = Geo.formattedDistance(meters)
         let name = them.name
-        if them.isTooCloseForDirection {
-            return .result(value: km, dialog: IntentDialog("\(name)님까지 \(distance), 아주 가까이 있어요. 이만큼 가까우면 방향은 알려 드리지 않아요."))
-        }
         let direction = CompassPoint(bearing: Geo.bearing(from: me, to: them.snapshot.coordinate)).name
+        if them.isRoughDirection {
+            return .result(value: km, dialog: IntentDialog("\(name)님까지 \(distance), 아주 가까이 있어요. 대략 \(direction) 쪽이에요."))
+        }
         if them.snapshot.isStale {
             let ago = them.snapshot.updatedAt.formatted(.relative(presentation: .named))
             return .result(value: km, dialog: IntentDialog("\(name)님까지 \(direction)으로 \(distance)예요. \(ago)에 알린 위치예요."))
