@@ -17,7 +17,8 @@ final class AppModel {
     let push = PushService.shared
     /// Built on first use, so the demo never touches CloudKit at all.
     @ObservationIgnored private lazy var cloudKit = CloudKitSyncService()
-    private let demo = DemoSyncService()
+    /// Internal, not private, so the core-feature test can pin the partner.
+    let demo = DemoSyncService()
     private let history = FacingHistory()
 
     private var service: BeaconSyncService { isDemoMode ? demo : cloudKit }
