@@ -532,9 +532,6 @@ struct CompassScreen: View {
         .accessibilityHint("상대 폰에 알림을 보내 앱을 열어 달라고 합니다")
     }
 
-    /// Shown until this phone can be invited. Without it the only way to find
-    /// out was a button in 그룹 탭.
-    @ViewBuilder
     /// Somebody in another group is turned my way. Facing only happens in the
     /// group on screen, so offer to go there.
     @ViewBuilder
@@ -560,6 +557,9 @@ struct CompassScreen: View {
         }
     }
 
+    /// Shown until this phone can be invited. Without it the only way to find
+    /// out was a button in 그룹 탭.
+    @ViewBuilder
     private var notificationHint: some View {
         let status = model.push.authorizationStatus
         if !model.isDemoMode, model.push.hasLoadedAuthorization,
