@@ -2614,6 +2614,26 @@
           }
         }
       }
+    },
+    "%@ 그룹의 %@님이 당신 쪽을 보고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$@ in %1$@ is looking your way"
+          }
+        }
+      }
+    },
+    "보기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -232,6 +232,19 @@ final class AppModel {
     /// Groups not on screen that have someone within `Geo.nearbyRange`, as of
     /// their last once-a-minute look; they get the fine grid too.
     private var backgroundNearby: [String: Bool] = [:]
+    /// Someone in a group not on screen who is turned towards me, by group code.
+    private var lookersElsewhere: [String: String] = [:]
+
+    /// The first group not on screen where somebody is looking my way, and
+    /// their name, so the compass can offer to switch there.
+    var lookerElsewhere: (membership: Membership, name: String)? {
+        for membership in memberships where membership.code != groupCode {
+            if let name = lookersElsewhere[membership.code] {
+                return (membership, name.isEmpty ? String(localized: "친구") : name)
+            }
+        }
+        return nil
+    }
 
     /// Used only in the demo when the device has no fix yet (Seoul City Hall).
     private let demoFallback = CLLocationCoordinate2D(latitude: 37.5663, longitude: 126.9779)
@@ -987,6 +1000,9 @@ final class AppModel {
                     && Geo.distance(from: raw, to: $0.coordinate) < Geo.nearbyRange
             }
             backgroundNearby[membership.code] = nearby
+            lookersElsewhere[membership.code] = theirs.first {
+                $0.memberID != memberID && $0.isFacing(memberID)
+            }?.displayName
             let coordinate = Geo.blurred(raw, precise: nearby)
             let snapshot = BeaconSnapshot(groupCode: membership.code,
                                           slot: membership.slot,

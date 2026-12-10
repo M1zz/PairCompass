@@ -55,6 +55,7 @@ struct CompassScreen: View {
                     if model.isInGroup {
                         sharingBar
                         notificationHint
+                        lookerElsewhereBanner
                     }
 
                     Group {
@@ -534,6 +535,31 @@ struct CompassScreen: View {
     /// Shown until this phone can be invited. Without it the only way to find
     /// out was a button in 그룹 탭.
     @ViewBuilder
+    /// Somebody in another group is turned my way. Facing only happens in the
+    /// group on screen, so offer to go there.
+    @ViewBuilder
+    private var lookerElsewhereBanner: some View {
+        if let looker = model.lookerElsewhere, !model.isDemoGroup {
+            Button {
+                Task { await model.switchGroup(to: looker.membership.code) }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "eye.fill")
+                    Text("\(looker.membership.title) 그룹의 \(looker.name)님이 당신 쪽을 보고 있어요")
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 4)
+                    Text("보기").fontWeight(.semibold)
+                }
+                .font(.footnote)
+                .padding(12)
+                .background(.orange.opacity(0.2), in: RoundedRectangle(cornerRadius: 12))
+                .foregroundStyle(.orange)
+            }
+            .buttonStyle(.plain)
+            .sensoryFeedback(.impact(weight: .light), trigger: looker.membership.code)
+        }
+    }
+
     private var notificationHint: some View {
         let status = model.push.authorizationStatus
         if !model.isDemoMode, model.push.hasLoadedAuthorization,
