@@ -1,3 +1,21 @@
+## 2026.50.5
+
+### 앱스토어 (한국어, ko)
+
+나침반이 한 사람씩 크고 또렷하게 보여요
+다른 사람이 나를 보면 위에서 바로 알려 줘요
+신호를 연달아 보내고 멀리서 날아오는 걸 느껴요
+둘이 함께 보낸 신호가 가운데서 만나면 톡 터져요
+상대가 지금 접속 중인지 한눈에 보여요
+
+### App Store (English, en)
+
+The compass shows one person, big and clear
+See right away when someone looks your way
+Tap signals in a row and feel theirs fly in
+Signals sent together pop when they meet
+See at a glance whether they are online
+
 ## 2026.50.4
 
 ### 앱스토어 (한국어, ko)
