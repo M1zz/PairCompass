@@ -161,26 +161,28 @@ https://m1zz.github.io/PairCompass/en/
 ## 심사 메모
 
 1. Screen recording
-The attached screen recording was made on the iPhone 17 Pro Max simulator running iOS 27.2, with a debug copy of the submitted build that plays the typical flow by itself. Turning toward the arrow means physically rotating the phone, so in the recording the app turns the compass the way a finger dragging the dial would. The submitted build itself was installed and run on a physical iPhone 16 Plus. The recording starts by launching the app and shows: the welcome screen, "Try It on Your Own" (demo mode), "Ask Alex to face you", the partner turning toward me, turning toward the arrow until both sides face each other ("You're facing each other"), the Group tab, and ending the demo, which returns to the group start screen (Create a New Group, Join with a Code).
-Account: the app has no account registration or login, so there is no account to delete. Leaving a group immediately deletes the user's location record from CloudKit.
-User-generated content: the only user-entered content is a display name (shown next to the arrow) inside a private group of at most 4 people who joined with an 8-character code the user shared personally. There is no public feed, search, chat, or free-text messaging; the notification text is fixed by the app. A user who no longer wants contact with someone can tap "Leave Group", or tap "Make a New Code", which removes everyone else's access to the old code. Contact for reports: leeo@kakao.com (also on the support page).
-Paid content: none. The app is free with no In-App Purchases, ads, or subscriptions.
+The attached recording was made on the iPhone simulator with a debug copy of the submitted build that plays the typical flow by itself (turning the phone is shown as the compass turning). The submitted build was run on physical iPhones. It shows the welcome screen, "Try It on Your Own" (demo), the partner turning toward me, both facing each other, the Group tab, and ending the demo.
+Account: no registration or login, so nothing to delete. Leaving a group deletes the user's location record from CloudKit at once.
+User-generated content: only a display name, inside a private group of at most 4 people who joined with an 8-character code shared in person. No feed, search, chat or free text; notification text is fixed by the app. The group creator can remove a member (a third removal blocks that person from the group). Anyone can "Leave Group" or "Make a New Code". Reports: leeo@kakao.com (also on the support page).
 
-2. Purpose and target audience
-PairCompass is for people who are far apart from someone they love: long-distance couples, families and friends separated by study or work abroad, and people waiting for someone in military service. The app shows an arrow pointing to the direction of the other person (great-circle bearing, so it works even between Seoul and New York). When both people turn toward each other at the same time, both phones light up and vibrate softly. It gives distant people a small shared moment of "facing each other" without needing a call or chat.
+2. In-App Purchases (submitted with this version)
+PairCompass Pro: yearly subscription (first year at an introductory price) or lifetime purchase. Pro adds new extras only: every time someone looked your way (list and widget), letting someone know you are looking, and joining a second group or more. Everything that was free stays free: the compass, facing each other, signals, asking to face, the faced-days calendar.
+Tips (small, medium, large): a thank-you only; they unlock nothing.
+Gift: buying it gives the buyer an App Store offer code for PairCompass Pro lifetime to send to someone; it does not unlock Pro for the buyer.
+Where to see them: Group tab > "Plans & Support": PairCompass Pro (paywall), tips and gift, and Restore Purchases. Terms of Use (Apple standard EULA) and the Privacy Policy are linked in the paywall and the description.
 
-3. How to review (no login or credentials needed)
-Single device (recommended): launch the app and tap "Try It on Your Own" (Korean: 혼자 먼저 체험해 보기). Allow location access. A simulated partner about 1,150 km away appears. Turn the phone toward the arrow; the partner faces back for about 22 seconds every 30 seconds, and the screen shows "You're facing each other" with a vibration. Tap "Tap to send a signal": a light flies out, and the simulated partner sends one back a moment later. The Group tab shows the group screen; tap "End Demo" to finish.
-Two devices: both must be signed in to iCloud. On device A, tap "Start Something New" (or "Create a New Group" on the Group tab) and share the 8-character code. On device B, tap "Enter a Code", type the code, and tap "Join". Each phone now shows an arrow to the other. Tap "Ask [name] to face you" to send a push notification that arrives even when the other app is closed. Directions are hidden within a few dozen meters, so the demo is the best way to see the full flow.
+3. Purpose
+For people far apart from someone they love: long-distance couples, families and friends abroad, people waiting for someone in military service. An arrow points to the other person (great-circle bearing). When both turn toward each other, both phones vibrate and either can tap to send a signal that flies across to the other screen.
 
-4. External services
-Apple CloudKit (public database of the app's own iCloud container) stores each member's blurred location (about 500 m grid, or about 25 m while another member is within 2 km), display name, and who they are facing. Apple Push Notification service (via CloudKit subscriptions) delivers the "Face each other?" notification. Apple Core Location and Core Motion provide location and compass heading on the device. No third-party SDKs, analytics, advertising, authentication, payment, or AI services are used. There is no developer-operated server.
+4. How to review (no login needed)
+One device (recommended): tap "Try It on Your Own" and allow location. A simulated partner about 1,150 km away appears. Turn toward the arrow; the partner faces back for about 22 of every 30 seconds and the screen shows "You're facing each other". Tap "Tap to send a signal": a light flies out and the partner sends one back. Tap "End Demo" in the Group tab to finish.
+Two devices: both signed in to iCloud. On A, "Create a New Group" and share the code; on B, "Enter a Code" and "Join". Each shows an arrow to the other. "Ask [name] to face you" sends a push that arrives even when the other app is closed.
 
-5. Regional differences
-The app works the same in all regions. The only requirement is an iCloud account for group features. The UI is available in Korean and English.
+5. External services
+Apple CloudKit (the app's own public database) stores each member's blurred location (about 500 m grid, about 25 m while another member is within 2 km), display name, whom they face, signals and removals. CloudKit subscriptions deliver push notifications. StoreKit handles purchases. Core Location provides location and heading. No third-party SDKs, analytics, ads, or developer server.
 
-6. Regulated industry or third-party material
-Not applicable. The app does not operate in a regulated industry and contains no protected third-party content.
+6. Regions and regulated content
+Works the same in all regions; group features need iCloud. Korean and English. No regulated industry or third-party content.
 
 ## 연령 등급
 
