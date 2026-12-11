@@ -21,6 +21,7 @@ enum SharedStore {
         static let proUntil = "proUntil"
         static let facedDayCount = "facedDayCount"
         static let looks = "looks"
+        static let calls = "calls"
     }
 
     /// Empty when not in a group.
@@ -63,5 +64,14 @@ enum SharedStore {
                 .flatMap { try? JSONDecoder().decode(LookHistory.self, from: $0) } ?? LookHistory()
         }
         set { defaults.set(try? JSONEncoder().encode(newValue), forKey: Key.looks) }
+    }
+
+    /// Who called me (마주보자, 보고 있어요). Only the widget writes it.
+    static var calls: CallHistory {
+        get {
+            defaults.data(forKey: Key.calls)
+                .flatMap { try? JSONDecoder().decode(CallHistory.self, from: $0) } ?? CallHistory()
+        }
+        set { defaults.set(try? JSONEncoder().encode(newValue), forKey: Key.calls) }
     }
 }

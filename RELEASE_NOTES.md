@@ -1,3 +1,17 @@
+## 2026.50.6
+
+### 앱스토어 (한국어, ko)
+
+알림을 꺼 두어도 누가 불렀는지 위젯에서 볼 수 있어요
+홈 화면과 잠금 화면에 나를 부른 기록 위젯이 생겼어요
+마주보자와 보고 있어요를 언제 받았는지 한눈에 보여요
+
+### App Store (English, en)
+
+See who called you, even with alerts off
+A new widget for Home and Lock Screen
+See each call and when it came at a glance
+
 ## 2026.50.5
 
 ### 앱스토어 (한국어, ko)

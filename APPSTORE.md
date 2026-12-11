@@ -45,6 +45,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 나침반과 마주보기, 마주본 날은 언제나 무료예요. Pro를 쓰면 더 할 수 있어요.
 그 사람이 언제 나를 바라봤는지 모아 보기
 홈 화면과 잠금 화면 위젯
+알림을 꺼 두어도 누가 불렀는지 위젯에서 보기
 여러 그룹에 들어가 화면을 바꿔 가며 마주보기
 마주보는 중에 지금 보고 있다고 알리기
 Pro는 1년 구독이나 한 번 사서 평생 쓸 수 있고, 소중한 사람에게 선물할 수도 있어요.
@@ -122,6 +123,7 @@ PairCompass Pro
 The compass, facing each other and your days together are always free. Pro adds more.
 See every time they looked your way
 Home Screen and Lock Screen widgets
+See who called you in a widget, even with notifications off
 Join more groups and switch between them
 Let them know you're looking their way, while you face them
 Get Pro yearly or once for life, or give it to someone you love.
@@ -166,7 +168,7 @@ Account: no registration or login, so nothing to delete. Leaving a group deletes
 User-generated content: only a display name, inside a private group of at most 4 people who joined with an 8-character code shared in person. No feed, search, chat or free text; notification text is fixed by the app. The group creator can remove a member (a third removal blocks that person from the group). Anyone can "Leave Group" or "Make a New Code". Reports: leeo@kakao.com (also on the support page).
 
 2. In-App Purchases (submitted with this version)
-PairCompass Pro: yearly subscription (first year at an introductory price) or lifetime purchase. Pro adds new extras only: every time someone looked your way (list and widget), letting someone know you are looking, and joining a second group or more. Everything that was free stays free: the compass, facing each other, signals, asking to face, the faced-days calendar.
+PairCompass Pro: yearly subscription (first year at an introductory price) or lifetime purchase. Pro adds new extras only: every time someone looked your way (list and widget), who called you (widget, works with notifications off), letting someone know you are looking, and joining a second group or more. Everything that was free stays free: the compass, facing each other, signals, asking to face, the faced-days calendar.
 Tips (small, medium, large): a thank-you only; they unlock nothing.
 Gift: buying it gives the buyer an App Store offer code for PairCompass Pro lifetime to send to someone; it does not unlock Pro for the buyer.
 Where to see them: Group tab > "Plans & Support": PairCompass Pro (paywall), tips and gift, and Restore Purchases. Terms of Use (Apple standard EULA) and the Privacy Policy are linked in the paywall and the description.

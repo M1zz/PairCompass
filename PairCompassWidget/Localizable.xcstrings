@@ -1,6 +1,96 @@
 {
   "sourceLanguage": "ko",
   "strings": {
+    "나를 부른 기록": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who Called Me"
+          }
+        }
+      }
+    },
+    "알림을 꺼 두어도 누가 언제 나를 불렀는지 보여 줘요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows who called you and when, even with notifications off."
+          }
+        }
+      }
+    },
+    "마주보자고 했어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "asked you to face them"
+          }
+        }
+      }
+    },
+    "보고 있다고 알렸어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "said they're facing you"
+          }
+        }
+      }
+    },
+    "마주보자": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face me"
+          }
+        }
+      }
+    },
+    "보고 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facing you"
+          }
+        }
+      }
+    },
+    "아직 부른 사람이 없어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No one has called yet"
+          }
+        }
+      }
+    },
+    "알림을 꺼 두어도 누가 불렀는지 여기에 보여요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See who called, even with notifications off"
+          }
+        }
+      }
+    },
+    "민준": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sam"
+          }
+        }
+      }
+    },
     "나를 바라본 순간": {
       "localizations": {
         "en": {
