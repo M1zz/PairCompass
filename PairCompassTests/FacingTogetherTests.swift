@@ -13,6 +13,7 @@ final class FacingTogetherTests: XCTestCase {
     override func setUp() async throws {
         savedDefaults = UserDefaults.standard.dictionaryRepresentation()
         model = AppModel()
+        model.headingIsScripted = true          // the test turns the dial, not the phone's compass
         model.startDemo()
         model.demo.forcedFacing = true          // the partner looks my way
         await model.refreshNow()

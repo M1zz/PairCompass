@@ -341,6 +341,7 @@ final class AppModel {
     /// the dial would.
     private func runAutoDemo() async {
         isAutoDemo = true
+        headingIsScripted = true
         groupCode = ""
         mySlot = 0
         isDemoMode = false
@@ -388,6 +389,7 @@ final class AppModel {
     private func applyScreenshotScene() {
         guard let scene = defaults.string(forKey: "ScreenshotScene") else { return }
         isScreenshotScene = true
+        headingIsScripted = true
         if displayName.isEmpty { displayName = String(localized: "나") }
         startDemo()
         demo.forcedFacing = scene == "mutual" || scene == "facingMe" || scene == "group" ? true : nil
@@ -409,9 +411,14 @@ final class AppModel {
         return isDemoMode ? demoFallback : nil
     }
 
+    /// The app turns the dial itself (the review recording, a store screenshot,
+    /// a test), so the real magnetometer must not overrule it. Without this the
+    /// scripted demo only worked where there is no compass: the simulator.
+    var headingIsScripted = false
+
     /// The way the phone faces: the magnetometer, or the draggable stand-in in the demo.
     var effectiveHeading: Double? {
-        if let heading = location.heading { return heading }
+        if !headingIsScripted, let heading = location.heading { return heading }
         return isDemoMode ? simulatedHeading : nil
     }
 
