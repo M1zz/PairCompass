@@ -33,8 +33,9 @@ struct BeaconSnapshot: Equatable, Identifiable {
     var signalTo: String?
     var signalAt: Date?
     /// Only the group owner's beacon carries this: who was asked to leave
-    /// (`GroupKick.Entry`, one string each). Owners are the only writers of
-    /// their own record, so nobody else can add to it.
+    /// (`GroupKick.Entry`, one string each). The app only ever writes its own
+    /// seat, but CloudKit lets any signed-in member write any seat (so an
+    /// abandoned one can be taken over), so this list is not tamper-proof.
     var kicks: [String] = []
     /// The iCloud account that wrote this record. Read only; survives a reinstall,
     /// so a kick sticks to the person rather than to one install.

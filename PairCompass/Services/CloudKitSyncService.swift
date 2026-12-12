@@ -82,8 +82,11 @@ final class CloudKitSyncService: BeaconSyncService {
     }
 
     private func save(_ record: CKRecord) async throws {
-        // .allKeys + a freshly built record means "last writer wins",
-        // which is exactly right: only my device ever writes my seat.
+        // .allKeys + a freshly built record means "last writer wins". A seat
+        // record may have been created by another iCloud account (an abandoned
+        // seat taken over), so the `_icloud` role must have Write on these
+        // record types in CloudKit: with the default creator-only write, the
+        // save fails with "WRITE operation not permitted".
         let results = try await database().modifyRecords(saving: [record],
                                                        deleting: [],
                                                        savePolicy: .allKeys,

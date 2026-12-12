@@ -1,3 +1,17 @@
+## 2026.50.7
+
+### 앱스토어 (한국어, ko)
+
+그룹 자리를 이어받을 때 나던 오류를 고쳤어요
+앱을 다시 설치해도 그룹에 바로 들어가져요
+앱이 더 안정적으로 움직여요
+
+### App Store (English, en)
+
+Fixed an error when taking a seat in a group
+Rejoining after a reinstall now just works
+The app runs more reliably
+
 ## 2026.50.6
 
 ### 앱스토어 (한국어, ko)
