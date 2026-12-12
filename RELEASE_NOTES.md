@@ -8,9 +8,9 @@
 
 ### App Store (English, en)
 
-Fixed group names mixing in people from other groups
-Members now stay put when you switch groups
-Mixed-up names fix themselves when you reopen a group
+Fixed group names mixing up members
+Members stay put when you switch groups
+Reopen a group to fix mixed-up names
 
 ## 2026.50.7
 
