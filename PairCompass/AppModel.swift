@@ -269,6 +269,7 @@ final class AppModel {
         /// One list per group. Builds with a single group kept it under the bare key.
         static func knownMembers(_ code: String) -> String { "knownMembers.\(code.uppercased())" }
         static let legacyKnownMembers = "knownMembers"
+        static let strayMembersSettled = "strayMembersSettled"
         static let memberships = "memberships"
         static let lastFacingMemberID = "lastFacingMemberID"
         static let lastFacingAt = "lastFacingAt"
@@ -303,6 +304,7 @@ final class AppModel {
             saved = [Membership(code: code, slot: slot)]
         }
         Self.settleLegacyKnownMembers(&saved, defaults)
+        Self.settleStrayKnownMembers(&saved, defaults)
         defaults.set(try? JSONEncoder().encode(saved), forKey: Key.memberships)
         knownMembers = Self.loadKnownMembers(code, defaults)
         memberships = saved
@@ -785,6 +787,27 @@ final class AppModel {
         }
     }
 
+    /// Earlier builds could write one group's people into another: a look at
+    /// the group sent before a switch landed after it. Nobody can tell which
+    /// list such a person belongs in, so anyone on more than one list leaves
+    /// them all; the next look at their real group brings them back. Once.
+    static func settleStrayKnownMembers(_ memberships: inout [Membership], _ defaults: UserDefaults) {
+        guard !defaults.bool(forKey: Key.strayMembersSettled) else { return }
+        defaults.set(true, forKey: Key.strayMembersSettled)
+        guard memberships.count > 1 else { return }
+        let lists = memberships.map { loadKnownMembers($0.code, defaults) }
+        var seen = Set<String>(), stray = Set<String>()
+        for list in lists {
+            for id in Set(list.map(\.memberID)) where !seen.insert(id).inserted { stray.insert(id) }
+        }
+        guard !stray.isEmpty else { return }
+        for (index, list) in lists.enumerated() {
+            let own = list.filter { !stray.contains($0.memberID) }
+            defaults.set(try? JSONEncoder().encode(own), forKey: Key.knownMembers(memberships[index].code))
+            memberships[index].names = own.map(\.name).filter { !$0.isEmpty }
+        }
+    }
+
     /// What I call the group on screen; empty clears it back to the names.
     var groupName: String {
         get { currentMembership?.name ?? "" }
@@ -1115,14 +1138,21 @@ final class AppModel {
     private func fetchGroup() async {
         guard isInGroup else { return }
         do {
-            let all = try await service.fetchGroup(code: groupCode)
+            let code = groupCode
+            let all = try await service.fetchGroup(code: code)
+            // Another group came on screen while this was in the air. Its people
+            // are not this group's: writing them down mixed the two groups' names.
+            guard code == groupCode else { return }
             groupBeacons = all
             let kicks = GroupKick.entries(in: all, ownerSlot: ownerSlot)
-            if !isOwner, !isDemoMode,
-               GroupKick.wasKicked(memberID: memberID, account: await myAccount(),
-                                   joinedAt: currentMembership?.joinedAt, by: kicks) {
-                await leaveAfterKick()
-                return
+            if !isOwner, !isDemoMode {
+                let account = await myAccount()
+                guard code == groupCode else { return }
+                if GroupKick.wasKicked(memberID: memberID, account: account,
+                                       joinedAt: currentMembership?.joinedAt, by: kicks) {
+                    await leaveAfterKick()
+                    return
+                }
             }
             // Identity is the member ID, never the seat: two phones can land on
             // the same seat, and filtering by seat would hide the other person.
