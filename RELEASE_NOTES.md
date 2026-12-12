@@ -1,3 +1,17 @@
+## 2026.50.8
+
+### 앱스토어 (한국어, ko)
+
+그룹 이름에 다른 그룹 사람이 섞이던 문제를 고쳤어요
+그룹을 바꿔도 멤버가 제자리에 그대로 있어요
+섞여 있던 이름은 그룹을 다시 열면 바로잡혀요
+
+### App Store (English, en)
+
+Fixed group names mixing in people from other groups
+Members now stay put when you switch groups
+Mixed-up names fix themselves when you reopen a group
+
 ## 2026.50.7
 
 ### 앱스토어 (한국어, ko)
