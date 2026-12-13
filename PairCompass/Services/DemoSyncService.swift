@@ -48,7 +48,7 @@ final class DemoSyncService: BeaconSyncService {
         return result.sorted { $0.slot < $1.slot }
     }
 
-    func withdraw(groupCode: String, slot: Int) async throws {
+    func withdraw(groupCode: String, slot: Int, memberID: String) async throws {
         storage[key(groupCode, slot)] = nil
     }
 

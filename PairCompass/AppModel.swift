@@ -1236,7 +1236,7 @@ final class AppModel {
     private func withdraw(from seat: Seat?) async {
         guard let seat, !isDemoMode else { return }
         do {
-            try await service.withdraw(groupCode: seat.groupCode, slot: seat.slot)
+            try await service.withdraw(groupCode: seat.groupCode, slot: seat.slot, memberID: memberID)
             if seat.groupCode == groupCode {
                 lastPublishAt = nil
                 lastPublishedCoordinate = nil

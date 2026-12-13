@@ -115,9 +115,15 @@ final class CloudKitSyncService: BeaconSyncService {
         }
     }
 
-    func withdraw(groupCode: String, slot: Int) async throws {
+    /// Takes my record off the seat, and only mine: someone else may be sitting
+    /// there by now, and deleting their record would make them vanish.
+    func withdraw(groupCode: String, slot: Int, memberID: String) async throws {
+        let id = recordID(groupCode: groupCode, slot: slot)
         do {
-            _ = try await database().deleteRecord(withID: recordID(groupCode: groupCode, slot: slot))
+            let database = await database()
+            let record = try await database.record(for: id)
+            guard record["memberID"] as? String == memberID else { return }
+            _ = try await database.deleteRecord(withID: id)
         } catch let error as CKError where error.code == .unknownItem {
             return
         } catch {

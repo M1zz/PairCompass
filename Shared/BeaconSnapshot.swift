@@ -126,9 +126,12 @@ extension BeaconSnapshot {
                   signalTo: record["signalTo"] as? String,
                   signalAt: record["signalAt"] as? Date,
                   kicks: record["kicks"] as? [String] ?? [])
-        // My own records name their creator "__defaultOwner__", not the account.
-        let creator = record.creatorUserRecordID?.recordName
-        account = creator == CKCurrentUserDefaultName ? nil : creator
+        // Whoever wrote it last, not whoever made it: a seat record outlives its
+        // first sitter, and the creator can be someone else entirely. Kicks are
+        // matched on this, so the creator would send the wrong person out.
+        // My own writes come back as "__defaultOwner__", not the account.
+        let writer = record.lastModifiedUserRecordID?.recordName
+        account = writer == CKCurrentUserDefaultName ? nil : writer
     }
 
     func apply(to record: CKRecord) {

@@ -9,7 +9,7 @@ protocol BeaconSyncService: AnyObject {
     /// Read every occupied seat in the group, mine included.
     func fetchGroup(code: String) async throws -> [BeaconSnapshot]
     /// Give up my seat when I stop sharing or leave the group.
-    func withdraw(groupCode: String, slot: Int) async throws
+    func withdraw(groupCode: String, slot: Int, memberID: String) async throws
 
     /// Ask one member to face me, so their phone buzzes even with the app closed.
     func sendPoke(_ poke: Poke) async throws
