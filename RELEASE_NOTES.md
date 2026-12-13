@@ -1,3 +1,17 @@
+## 2026.50.9
+
+### 앱스토어 (한국어, ko)
+
+멤버를 내보낼 때 다른 사람까지 빠지던 문제를 고쳤어요
+그룹을 나가도 남은 멤버는 그대로 보여요
+빠졌던 멤버는 코드로 다시 들어오면 돼요
+
+### App Store (English, en)
+
+Removing a member no longer drops others
+Members stay visible when someone leaves
+Dropped members can rejoin with the code
+
 ## 2026.50.8
 
 ### 앱스토어 (한국어, ko)
