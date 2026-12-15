@@ -1,3 +1,17 @@
+## 2026.51.1
+
+### 앱스토어 (한국어, ko)
+
+그룹 멤버 이름이 서로 바뀌어 보이던 문제를 고쳤어요
+위치 공유를 꺼도 내 자리는 그대로 지켜져요
+예전 버전을 쓰는 멤버가 있으면 알려 드려요
+
+### App Store (English, en)
+
+Fixed member names swapping in groups
+Your seat stays yours with sharing off
+Alerts when a member needs to update
+
 ## 2026.50.9
 
 ### 앱스토어 (한국어, ko)
