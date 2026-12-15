@@ -111,6 +111,26 @@
       "productID": "com.devkoan.PairCompass.tip.large",
       "referenceName": "tip.large",
       "type": "Consumable"
+    },
+    {
+      "displayPrice": "9600",
+      "familyShareable": false,
+      "internalID": "gift_pro_year",
+      "localizations": [
+        {
+          "description": "A gift of 서로나침반 Pro 1 year for someone else.",
+          "displayName": "Gift Pro 1 Year",
+          "locale": "en_US"
+        },
+        {
+          "description": "다른 사람에게 보내는 서로나침반 Pro 1년 선물",
+          "displayName": "Pro 1년 선물",
+          "locale": "ko"
+        }
+      ],
+      "productID": "com.devkoan.PairCompass.gift.pro.yearly",
+      "referenceName": "Gift pro.yearly",
+      "type": "Consumable"
     }
   ],
   "settings": {

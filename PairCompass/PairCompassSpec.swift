@@ -44,6 +44,12 @@ enum PairCompassSpec: LeeoAppSpec {
                                  grantsProductID: ProAccess.lifetimeID,
                                  containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
                                  sellsGifts: true),
+            // Pro 1년 선물: 받는 사람은 연 구독 1년을 받는다.
+            moreGifts: [LeeoGiftConfig(productID: ProAccess.yearlyGiftProductID,
+                                       grantsProductID: ProAccess.yearlyID,
+                                       containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+                                       sellsGifts: true,
+                                       term: .year)],
             tipJar: LeeoTipJarConfig(productIDs: ProAccess.tipProductIDs)))
 
     /// 그룹 탭 ▸ 앞으로 만들 기능. An `id` is never changed once given.

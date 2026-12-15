@@ -121,7 +121,7 @@ struct GroupScreen: View {
             .sheet(isPresented: $showsAddGroup) { addGroupSheet }
             .sheet(isPresented: $showsGiftSupport) {
                 NavigationStack {
-                    LeeoFeedbackView<PairCompassSpec>(initialType: .bug, extraInfo: pro.gift?.supportLines ?? [])
+                    LeeoFeedbackView<PairCompassSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines))
                 }
             }
             .manageSubscriptionsSheet(isPresented: $showsManageSubscription)
@@ -304,8 +304,8 @@ struct GroupScreen: View {
                     Label("구독 관리", systemImage: "calendar.badge.clock")
                 }
             }
-            if let gift = pro.gift {
-                GiftRows(gift: gift, hasPro: pro.hasPro) { showsGiftSupport = true }
+            if let gift = pro.gift, let last = pro.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.hasPro) { showsGiftSupport = true }
             }
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<PairCompassSpec>(tipJar: tipJar)
@@ -482,18 +482,32 @@ struct ProBadge: View {
 }
 
 /// Send Pro as a gift, or redeem one. Only shown once the gift product has
-/// come from the App Store.
+/// come from the App Store. 보내는 선물은 평생과 1년 구독을 한 화면에서 고른다
+/// (`LeeoGiftPickerView`). 상품은 적힌 순서대로 오므로 첫 선물과 마지막 선물을 지켜본다.
 private struct GiftRows: View {
     @ObservedObject var gift: LeeoGiftStore
+    @ObservedObject var last: LeeoGiftStore
+    let gifts: [LeeoGiftStore]
     let hasPro: Bool
     let onContactSupport: () -> Void
 
+    /// 보낼 수 있는 선물, 짧은 것부터: 1년 · 평생. 처음 골라 둔 줄은 맨 끝이다.
+    private var senders: [LeeoGiftStore] {
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        return gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { (terms.firstIndex(of: $0.config.term) ?? 0) < (terms.firstIndex(of: $1.config.term) ?? 0) }
+    }
+
     var body: some View {
-        if gift.isAvailable || gift.pendingCount > 0 || !gift.sentGifts.isEmpty || gift.redeemed != nil {
-            NavigationLink {
-                LeeoGiftView<PairCompassSpec>(gift: gift, showsRedeemLink: false, onContactSupport: onContactSupport)
-            } label: {
-                Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+        let senders = self.senders
+        if !senders.isEmpty || gift.redeemed != nil {
+            if !senders.isEmpty {
+                NavigationLink {
+                    LeeoGiftPickerView<PairCompassSpec>(gifts: senders, showsRedeemLink: false, onContactSupport: onContactSupport)
+                } label: {
+                    Label(LeeoGiftText.sendEntry, systemImage: "gift.fill")
+                }
             }
             if !hasPro || gift.redeemed != nil {
                 NavigationLink {

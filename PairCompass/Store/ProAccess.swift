@@ -26,6 +26,9 @@ enum ProAccess {
     /// offer code for `lifetimeID` to send on.
     /// ⚠️ Never in `saleProductIDs` — the buyer would become Pro.
     static let giftProductID = "\(bundleID).gift.pro"
+    /// Pro 1년 선물 (소모성). 받는 사람은 연 구독(`yearlyID`)의 1년 무료를 App Store 오퍼 코드로 받는다.
+    /// 값은 연 구독보다 20% 싸다(2026-12-15 결정). ⚠️ 이것도 `saleProductIDs` 에 넣지 않는다.
+    static let yearlyGiftProductID = "\(bundleID).gift.pro.yearly"
 
     /// 응원 — three sizes, unlock nothing. ⚠️ Never in `saleProductIDs` either.
     static let tipProductIDs = [
