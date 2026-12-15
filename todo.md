@@ -13,7 +13,7 @@
 - [x] SeatClaimTests 10개
 - [x] 안내 장치: 기록에 빌드 번호(appBuild)를 남겨, 같은 그룹에 예전 버전 사용자가 있으면 알림창 1회 + 그룹 탭에 업데이트 링크 보내기. 내 자리를 빼앗겨 옮기면 알림창
 - [x] CloudKit Development 에 Beacon.appBuild (INT64) 추가 (cktool)
-- [ ] CloudKit Console 에서 스키마를 Production 으로 배포 (appBuild) — 새 빌드 출시 전에. 안 해도 앱은 동작하지만 예전 버전 안내가 안 뜬다
+- [x] CloudKit Console 에서 스키마를 Production 으로 배포 (appBuild, 2026-12-15) — 새 빌드 출시 전에. 안 해도 앱은 동작하지만 예전 버전 안내가 안 뜬다
 - [ ] 실기기 확인: 한 명이 공유 끈 상태에서 새 사람 참가 → 이름 그대로, 다른 자리
 - [ ] 업데이트 제출 (2026.50.9 이하 구 빌드는 위치 없는 레코드를 빈 자리로 봄: 구 빌드끼리는 여전히 겹칠 수 있음)
 
