@@ -51,25 +51,74 @@ final class CloudKitSyncService: BeaconSyncService {
         CKRecord.ID(recordName: BeaconSnapshot.recordName(groupCode: groupCode, slot: slot))
     }
 
+    /// Writes my seat, and only if it is mine.
+    ///
+    /// A seat is one record that every phone in the group reads by name. It
+    /// used to be saved blind ("last writer wins"), so two people who ended up
+    /// on one seat took turns overwriting it and the name everyone else saw
+    /// flipped between them. Now the server's copy is checked first — whose is
+    /// it? — and the save carries its change tag, so if someone else claims the
+    /// seat in between, the save fails instead of erasing them.
     func publish(_ snapshot: BeaconSnapshot) async throws {
-        let record = CKRecord(recordType: BeaconSnapshot.recordType,
-                              recordID: recordID(groupCode: snapshot.groupCode, slot: snapshot.slot))
-        snapshot.apply(to: record)
-        strippedKeys.forEach { record[$0] = nil }
-        while true {
+        let id = recordID(groupCode: snapshot.groupCode, slot: snapshot.slot)
+        var base: CKRecord?
+        do {
+            if let owned = ownedRecords[id] {
+                base = owned
+            } else {
+                base = try await serverRecord(id)
+            }
+        } catch {
+            throw Self.translate(error)
+        }
+        // A conflict or two can happen when phones claim a seat at once; more
+        // than a few means something else is wrong.
+        for _ in 0..<4 {
+            if let base, !SeatClaim.mayWrite(base, as: snapshot.memberID) {
+                ownedRecords[id] = nil
+                throw SyncError.seatTaken
+            }
+            let record = base ?? CKRecord(recordType: BeaconSnapshot.recordType, recordID: id)
+            snapshot.apply(to: record)
+            strippedKeys.forEach { record[$0] = nil }
             do {
-                try await save(record)
+                ownedRecords[id] = try await save(record)
+                if !strippedKeys.contains("appBuild") { recordsAppBuild = true }
                 return
+            } catch let error as CKError where error.code == .serverRecordChanged {
+                // Changed since I last looked: decide again on the server's copy.
+                base = error.serverRecord
+                ownedRecords[id] = nil
+            } catch let error as CKError where error.code == .unknownItem && base != nil {
+                // Deleted since I last looked: the seat is empty, claim it afresh.
+                base = nil
+                ownedRecords[id] = nil
             } catch let error as CKError where Self.isSchemaRejection(error) {
                 // Production has not been given the newer fields yet: drop the
                 // newest group and try again, down to the plain beacon.
                 guard let next = BeaconSnapshot.optionalKeyGroups.first(where: { !Set($0).isSubset(of: strippedKeys) })
                 else { throw Self.translate(error) }
                 strippedKeys.formUnion(next)
-                next.forEach { record[$0] = nil }
             } catch {
+                ownedRecords[id] = nil
                 throw Self.translate(error)
             }
+        }
+        throw SyncError.networkUnavailable
+    }
+
+    private(set) var recordsAppBuild = false
+
+    /// The server's copy of each seat I last wrote, so the next write carries
+    /// its change tag without fetching it first.
+    private var ownedRecords: [CKRecord.ID: CKRecord] = [:]
+
+    /// The seat's record as the server has it, nil when nobody sits there.
+    private func serverRecord(_ id: CKRecord.ID) async throws -> CKRecord? {
+        do {
+            return try await database().record(for: id)
+        } catch let error as CKError where error.code == .unknownItem {
+            return nil
         }
     }
 
@@ -81,17 +130,22 @@ final class CloudKitSyncService: BeaconSyncService {
         return try? await cachedContainer?.userRecordID().recordName
     }
 
-    private func save(_ record: CKRecord) async throws {
-        // .allKeys + a freshly built record means "last writer wins". A seat
-        // record may have been created by another iCloud account (an abandoned
-        // seat taken over), so the `_icloud` role must have Write on these
-        // record types in CloudKit: with the default creator-only write, the
-        // save fails with "WRITE operation not permitted".
+    private func save(_ record: CKRecord) async throws -> CKRecord {
+        // .ifServerRecordUnchanged: a new record fails if the seat was claimed
+        // meanwhile, a fetched one fails if it changed since. A seat record may
+        // have been created by another iCloud account (an abandoned seat taken
+        // over), so the `_icloud` role must have Write on these record types in
+        // CloudKit: with the default creator-only write, the save fails with
+        // "WRITE operation not permitted".
         let results = try await database().modifyRecords(saving: [record],
                                                        deleting: [],
-                                                       savePolicy: .allKeys,
+                                                       savePolicy: .ifServerRecordUnchanged,
                                                        atomically: true)
-        if case .failure(let error) = results.saveResults[record.recordID] { throw error }
+        switch results.saveResults[record.recordID] {
+        case .success(let saved): return saved
+        case .failure(let error): throw error
+        case nil: return record
+        }
     }
 
     private static func isSchemaRejection(_ error: CKError) -> Bool {
@@ -107,9 +161,9 @@ final class CloudKitSyncService: BeaconSyncService {
         }
     }
 
-    func fetchGroup(code: String) async throws -> [BeaconSnapshot] {
+    func fetchGroupState(code: String) async throws -> GroupState {
         do {
-            return try await BeaconSnapshot.fetchGroup(code: code, from: database())
+            return try await BeaconSnapshot.fetchGroupState(code: code, from: database())
         } catch {
             throw Self.translate(error)
         }
@@ -124,6 +178,7 @@ final class CloudKitSyncService: BeaconSyncService {
             let record = try await database.record(for: id)
             guard record["memberID"] as? String == memberID else { return }
             _ = try await database.deleteRecord(withID: id)
+            ownedRecords[id] = nil
         } catch let error as CKError where error.code == .unknownItem {
             return
         } catch {

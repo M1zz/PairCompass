@@ -2644,6 +2644,96 @@
           }
         }
       }
+    },
+    "서로나침반을 최신 버전으로 업데이트해 주세요. 그래야 그룹에서 멤버 이름이 서로 바뀌어 보이지 않아요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please update PairCompass to the latest version so member names in our group don't get mixed up."
+          }
+        }
+      }
+    },
+    "업데이트가 필요한 사람이 있어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone needs to update"
+          }
+        }
+      }
+    },
+    "업데이트 링크 보내기": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send update link"
+          }
+        }
+      }
+    },
+    "나중에": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Later"
+          }
+        }
+      }
+    },
+    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요. 업데이트해 달라고 알려 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is using an older version of PairCompass, which can mix up member names. Ask them to update."
+          }
+        }
+      }
+    },
+    "다른 자리로 옮겼어요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You moved to another seat"
+          }
+        }
+      }
+    },
+    "%@ 그룹에서 다른 사람이 내 자리에 들어와서, 비어 있는 자리로 옮겼어요. 내 이름은 그대로고 화살표 색만 바뀌어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone took your seat in %@, so you moved to a free one. Your name stays the same; only your arrow color changes."
+          }
+        }
+      }
+    },
+    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is using an older version of PairCompass, which can mix up member names."
+          }
+        }
+      }
+    },
+    "업데이트가 필요해요": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update needed"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

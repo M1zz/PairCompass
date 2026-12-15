@@ -99,7 +99,7 @@ final class AppModel {
             } else {
                 facingMemberID = nil
                 isMutual = false
-                Task { await withdrawEverywhere() }
+                Task { await holdSeatsEverywhere() }
             }
         }
     }
@@ -543,6 +543,41 @@ final class AppModel {
     private(set) var groupBeacons: [BeaconSnapshot] = []
     /// Set when the owner asked me to leave; the app says so once.
     var kickedNotice: String?
+
+    // MARK: - Old builds in the group
+
+    /// Names of people in the group on screen who are on the air with a build
+    /// up to 2026.50.9. Those builds treat a seat as free while its sitter has
+    /// sharing off, so names can swap on their screens and on others'.
+    private(set) var oldBuildMembers: [String] = []
+    /// The group's title, shown once per group when an old build first turns up.
+    var oldBuildNotice: String?
+    /// The group's title, when someone took my seat and I moved to a free one.
+    var seatMovedNotice: String?
+
+    var oldBuildNames: String { oldBuildMembers.formatted(.list(type: .and)) }
+
+    var updateRequestMessage: String {
+        String(localized: "서로나침반을 최신 버전으로 업데이트해 주세요. 그래야 그룹에서 멤버 이름이 서로 바뀌어 보이지 않아요.")
+            + "\n" + Self.appStoreLink
+    }
+
+    private static let oldBuildWarnedKey = "oldBuildWarnedGroups"
+
+    private func noteOldBuilds(in present: [BeaconSnapshot], code: String) {
+        // Until a save of mine has carried the field, a missing one proves nothing.
+        guard !isDemoMode, service.recordsAppBuild else { return }
+        let names = present
+            .filter { $0.appBuild == nil && !$0.isExpired }
+            .map { $0.displayName.isEmpty ? String(localized: "친구") : $0.displayName }
+        if names != oldBuildMembers { oldBuildMembers = names }
+        guard !names.isEmpty else { return }
+        var warned = Set(defaults.stringArray(forKey: Self.oldBuildWarnedKey) ?? [])
+        guard !warned.contains(code) else { return }
+        warned.insert(code)
+        defaults.set(Array(warned), forKey: Self.oldBuildWarnedKey)
+        oldBuildNotice = currentMembership?.title ?? formattedGroupCode
+    }
     private var cachedAccount: String??
 
     private func myAccount() async -> String? {
@@ -576,6 +611,9 @@ final class AppModel {
         if focusedSlot == member.slot { focusedSlot = nil }
         updateFacing()
         await publishIfNeeded(force: true)
+        // Their seat would otherwise stay held for a week; free it now. Only
+        // deleted if it is still theirs.
+        try? await service.withdraw(groupCode: groupCode, slot: member.slot, memberID: member.memberID)
     }
 
     private func leaveAfterKick() async {
@@ -670,7 +708,8 @@ final class AppModel {
 
         syncStatus = .working
         do {
-            let existing = try await service.fetchGroup(code: sanitized)
+            let state = try await service.fetchGroupState(code: sanitized)
+            let existing = state.beacons
             let account = await myAccount()
             let owner = existing.map(\.slot).min() ?? 0
             if GroupKick.isBanned(memberID: memberID, account: account,
@@ -679,13 +718,17 @@ final class AppModel {
                 return
             }
             let slot: Int
-            if let mine = existing.first(where: { $0.memberID == memberID }) {
+            if let mine = state.claims.first(where: { $0.memberID == memberID }) {
+                // My own seat, sharing on or off, from an earlier visit.
                 slot = mine.slot
             } else {
-                let taken = Set(existing.filter { !$0.isExpired }.map(\.slot))
-                // The front seat is the owner's; a newcomer takes it only last.
-                let order = existing.isEmpty ? GroupSlot.all : Array(GroupSlot.all.dropFirst()) + [GroupSlot.all[0]]
-                guard let free = order.first(where: { !taken.contains($0) }) else {
+                // A seat is taken while its sitter holds it — sharing off or the
+                // app closed included — not just while they are on the air.
+                // Handing it out after fifteen quiet minutes put two people on
+                // one record, and their names swapped on everyone else's phone.
+                guard let free = SeatClaim.freeSlot(in: state.claims, for: memberID,
+                                                    released: Self.released(in: state.beacons, mySlot: 0))
+                else {
                     syncStatus = .failed(SyncError.groupFull.localizedDescription)
                     return
                 }
@@ -1048,7 +1091,10 @@ final class AppModel {
     private func tick() async {
         // Being invitable matters most exactly while sharing is off.
         await refreshPokeSubscription()
-        guard isSharing else { return }
+        guard isSharing else {
+            await holdSeatsIfDue()
+            return
+        }
         await publishIfNeeded(force: false)
         await fetchGroup()
         await publishToOtherGroups()
@@ -1084,6 +1130,8 @@ final class AppModel {
             do {
                 try await service.publish(snapshot)
                 backgroundPublishAt[membership.code] = Date()
+            } catch SyncError.seatTaken {
+                await relocate(in: membership.code)
             } catch {
                 report(error)
             }
@@ -1130,6 +1178,10 @@ final class AppModel {
             lastPublishAt = Date()
             if snapshot.signalAt == outgoingSignal?.at { signalPending = false }
             if syncStatus != .ok { syncStatus = .ok }
+        } catch SyncError.seatTaken {
+            // Somebody else holds this seat. Their record is left alone; I move,
+            // and the next tick publishes from the new seat.
+            await relocate(in: snapshot.groupCode)
         } catch {
             report(error)
         }
@@ -1139,7 +1191,8 @@ final class AppModel {
         guard isInGroup else { return }
         do {
             let code = groupCode
-            let all = try await service.fetchGroup(code: code)
+            let state = try await service.fetchGroupState(code: code)
+            let all = state.beacons
             // Another group came on screen while this was in the air. Its people
             // are not this group's: writing them down mixed the two groups' names.
             guard code == groupCode else { return }
@@ -1160,9 +1213,12 @@ final class AppModel {
                 .filter { $0.memberID != memberID && !GroupKick.isKicked($0, by: kicks) }
                 .sorted { $0.slot < $1.slot }
             receiveSignals(from: others)
+            noteOldBuilds(in: others, code: code)
             remember(others)
             noteLooks(all)
-            await resolveSlotCollisionIfNeeded(against: all)
+            if !isDemoMode, SeatClaim.isTaken(mySlot, in: state.claims, from: memberID) {
+                await relocate(in: code)
+            }
             updateFacing()
             if syncStatus != .ok { syncStatus = .ok }
         } catch {
@@ -1170,25 +1226,45 @@ final class AppModel {
         }
     }
 
-    /// Two people can claim the same seat — `createGroup` always takes seat 1,
-    /// and a joiner sees a free seat until the creator's first record lands. A
-    /// shared seat means a shared colour, so whoever claimed it later moves.
-    private func resolveSlotCollisionIfNeeded(against all: [BeaconSnapshot]) async {
-        guard isInGroup, !isDemoMode else { return }
-        guard let squatter = all.first(where: { $0.slot == mySlot && $0.memberID != memberID })
+    /// Someone else holds my seat in `code` — I was away longer than a seat is
+    /// kept, or a phone on an older build took it. Their record stays as it is;
+    /// I take the first free seat. Identity never moves with a seat, only the
+    /// colour does.
+    private func relocate(in code: String) async {
+        guard !isDemoMode,
+              let index = memberships.firstIndex(where: { $0.code == code }),
+              let state = try? await service.fetchGroupState(code: code)
         else { return }
-
-        if let mine = all.first(where: { $0.memberID == memberID }),
-           mine.updatedAt < squatter.updatedAt {
+        let current = memberships[index].slot
+        // It may have come free again meanwhile; the next write will tell.
+        guard SeatClaim.isTaken(current, in: state.claims, from: memberID) else { return }
+        guard let free = SeatClaim.freeSlot(in: state.claims, for: memberID,
+                                            released: Self.released(in: state.beacons, mySlot: current))
+        else {
+            report(SyncError.groupFull)
             return
         }
+        let title = memberships[index].title
+        if code == groupCode {
+            mySlot = free
+            lastPublishAt = nil
+            lastPublishedCoordinate = nil
+        } else {
+            memberships[index].slot = free
+            backgroundPublishAt[code] = nil
+        }
+        // Two people joining at the same moment is not news; losing a seat I
+        // had been sitting on is.
+        if let joinedAt = memberships[index].joinedAt, Date().timeIntervalSince(joinedAt) > 120 {
+            seatMovedNotice = title
+        }
+        await syncPokeSubscriptions()
+    }
 
-        let taken = Set(all.filter { $0.memberID != memberID }.map(\.slot))
-        guard let free = GroupSlot.all.first(where: { !taken.contains($0) }) else { return }
-
-        mySlot = free
-        pokeSubscriptionKey = nil
-        await publishIfNeeded(force: true)
+    /// Members the owner sent out: their seats are free to take.
+    private static func released(in beacons: [BeaconSnapshot], mySlot: Int) -> Set<String> {
+        let entries = GroupKick.entries(in: beacons, ownerSlot: GroupKick.ownerSlot(beacons, mySlot: mySlot))
+        return Set(beacons.filter { GroupKick.isKicked($0, by: entries) }.map(\.memberID))
     }
 
     /// Keeps every look my way, so the widget and the Pro history can show more
@@ -1247,10 +1323,51 @@ final class AppModel {
         }
     }
 
-    /// Sharing off: my position leaves every group, not just the one on screen.
-    private func withdrawEverywhere() async {
+    /// Sharing off: my position leaves every group, not just the one on screen —
+    /// but my seats stay mine. Deleting the record used to make the seat look
+    /// free, the next person to join sat on it, and from then on two people
+    /// shared one record and one name.
+    private func holdSeatsEverywhere() async {
         if isDemoMode { return }
-        for membership in memberships { await withdraw(from: membership.seat) }
+        for membership in memberships {
+            if await holdSeat(in: membership.code) == false {
+                // Lost it while away: hold the new one instead.
+                await relocate(in: membership.code)
+                _ = await holdSeat(in: membership.code)
+            }
+        }
+        seatsHeldAt = Date()
+        lastPublishAt = nil
+        lastPublishedCoordinate = nil
+        backgroundPublishAt = [:]
+    }
+
+    /// Writes a position-free record on my seat in `code`. False if someone
+    /// else holds the seat.
+    private func holdSeat(in code: String) async -> Bool {
+        guard let membership = memberships.first(where: { $0.code == code }) else { return true }
+        let hold = BeaconSnapshot.seatHold(groupCode: code, slot: membership.slot,
+                                           memberID: memberID, displayName: displayName,
+                                           kicks: membership.kicks ?? [])
+        do {
+            try await service.publish(hold)
+            return true
+        } catch SyncError.seatTaken {
+            return false
+        } catch {
+            report(error)
+            return true
+        }
+    }
+
+    /// When my seats were last held with sharing off. Refreshed now and then
+    /// while the app is open, so a week of sharing off does not lose them.
+    private var seatsHeldAt: Date?
+
+    private func holdSeatsIfDue() async {
+        guard hasGroups, !isDemoMode else { return }
+        if let seatsHeldAt, Date().timeIntervalSince(seatsHeldAt) < 6 * 60 * 60 { return }
+        await holdSeatsEverywhere()
     }
 
     private func resetLiveState() {
@@ -1263,6 +1380,7 @@ final class AppModel {
         lastPokeSentAt = [:]
         lastGlanceSentAt = [:]
         groupBeacons = []
+        oldBuildMembers = []
         outgoingSignal = nil
         signalPending = false
         lastSignalSeen = [:]

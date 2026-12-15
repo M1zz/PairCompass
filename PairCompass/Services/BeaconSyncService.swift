@@ -4,11 +4,14 @@ import Foundation
 /// Swapping CloudKit for a custom backend later means writing one more conformance.
 @MainActor
 protocol BeaconSyncService: AnyObject {
-    /// Upload (or overwrite) my own beacon.
+    /// Upload my own beacon, or a seat hold (`BeaconSnapshot.seatHold`).
+    /// Throws `SyncError.seatTaken`, writing nothing, when someone else holds
+    /// the seat: their record is never written over.
     func publish(_ snapshot: BeaconSnapshot) async throws
-    /// Read every occupied seat in the group, mine included.
-    func fetchGroup(code: String) async throws -> [BeaconSnapshot]
-    /// Give up my seat when I stop sharing or leave the group.
+    /// Read the group: who is on the air, and who holds which seat.
+    func fetchGroupState(code: String) async throws -> GroupState
+    /// Give up my seat when I leave the group. Deletes the record only if it is
+    /// `memberID`'s.
     func withdraw(groupCode: String, slot: Int, memberID: String) async throws
 
     /// Ask one member to face me, so their phone buzzes even with the app closed.
@@ -19,9 +22,20 @@ protocol BeaconSyncService: AnyObject {
     /// cannot keep buzzing this phone. An empty list removes them all.
     func syncPokeSubscriptions(_ seats: [Seat]) async throws
 
+    /// True once a save has gone through with `appBuild` in it — the server
+    /// knows the field, so a record without it really is from an old build.
+    var recordsAppBuild: Bool { get }
+
     /// This phone's iCloud account as CloudKit names it, so a kick can follow
     /// the person across reinstalls. Nil when unknown.
     func accountName() async -> String?
+}
+
+extension BeaconSyncService {
+    /// Everyone on the air, mine included.
+    func fetchGroup(code: String) async throws -> [BeaconSnapshot] {
+        try await fetchGroupState(code: code).beacons
+    }
 }
 
 /// One group I am in, and my seat there.
@@ -36,6 +50,9 @@ enum SyncError: LocalizedError {
     case cloudKitNotConfigured
     case groupFull
     case notificationsDenied
+    /// Someone else holds the seat I tried to write. Never shown: the app
+    /// moves to a free seat instead.
+    case seatTaken
     case underlying(String)
 
     var errorDescription: String? {
@@ -50,6 +67,8 @@ enum SyncError: LocalizedError {
             return String(localized: "이 그룹은 이미 4명이 모두 찼어요.")
         case .notificationsDenied:
             return String(localized: "알림이 꺼져 있어요. 설정 앱에서 서로나침반 알림을 켜 주세요.")
+        case .seatTaken:
+            return nil
         case .underlying(let message):
             return message
         }

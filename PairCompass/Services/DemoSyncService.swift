@@ -39,13 +39,22 @@ final class DemoSyncService: BeaconSyncService {
         storage[key(snapshot.groupCode, snapshot.slot)] = snapshot
     }
 
-    func fetchGroup(code: String) async throws -> [BeaconSnapshot] {
-        var result = GroupSlot.all.compactMap { storage[key(code, $0)] }
+    /// The demo partner is imaginary; nobody to ask to update.
+    var recordsAppBuild: Bool { false }
+
+    func fetchGroupState(code: String) async throws -> GroupState {
+        var stored = GroupSlot.all.compactMap { storage[key(code, $0)] }
         let partnerSlot = reservedSlot == 2 ? 1 : 2
         if let anchor = anchorProvider?() {
-            result.append(partner(code: code, slot: partnerSlot, around: anchor))
+            stored.append(partner(code: code, slot: partnerSlot, around: anchor))
         }
-        return result.sorted { $0.slot < $1.slot }
+        stored.sort { $0.slot < $1.slot }
+        return GroupState(
+            beacons: stored.filter(\.hasLocation),
+            claims: stored.map {
+                SeatClaim(slot: $0.slot, memberID: $0.memberID, displayName: $0.displayName,
+                          updatedAt: $0.updatedAt, hasLocation: $0.hasLocation)
+            })
     }
 
     func withdraw(groupCode: String, slot: Int, memberID: String) async throws {

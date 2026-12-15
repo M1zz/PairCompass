@@ -40,6 +40,18 @@ struct BeaconSnapshot: Equatable, Identifiable {
     /// The iCloud account that wrote this record. Read only; survives a reinstall,
     /// so a kick sticks to the person rather than to one install.
     var account: String?
+    /// False for a seat hold: sharing is off, so the record keeps my seat and
+    /// my name but no position. Such a record never becomes a `BeaconSnapshot`
+    /// when read back — it only shows up as a `SeatClaim`.
+    var hasLocation = true
+    /// The build that wrote this record. Nil from builds up to 2026.50.9, which
+    /// do not write it — that is how an old app in the group is recognised.
+    var appBuild: Int?
+
+    /// This app's build number, written on every record it saves.
+    static var currentBuild: Int? {
+        (Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String).flatMap(Int.init)
+    }
 
     var id: String { "\(groupCode)-\(slot)" }
 
@@ -91,6 +103,17 @@ struct BeaconSnapshot: Equatable, Identifiable {
         self.kicks = kicks
     }
 
+    /// My seat while sharing is off: who sits here, nothing about where.
+    static func seatHold(groupCode: String, slot: Int, memberID: String,
+                         displayName: String, kicks: [String]) -> BeaconSnapshot {
+        var hold = BeaconSnapshot(groupCode: groupCode, slot: slot, memberID: memberID,
+                                  displayName: displayName,
+                                  coordinate: CLLocationCoordinate2D(latitude: 0, longitude: 0),
+                                  updatedAt: Date(), kicks: kicks)
+        hold.hasLocation = false
+        return hold
+    }
+
     /// When this person last turned towards `memberID`, if they ever did.
     func lastFaced(_ memberID: String) -> Date? {
         lastFacingMemberID == memberID ? lastFacingAt : nil
@@ -130,6 +153,7 @@ extension BeaconSnapshot {
         // first sitter, and the creator can be someone else entirely. Kicks are
         // matched on this, so the creator would send the wrong person out.
         // My own writes come back as "__defaultOwner__", not the account.
+        appBuild = record["appBuild"] as? Int
         let writer = record.lastModifiedUserRecordID?.recordName
         account = writer == CKCurrentUserDefaultName ? nil : writer
     }
@@ -139,8 +163,11 @@ extension BeaconSnapshot {
         record["slot"] = slot as CKRecordValue
         record["memberID"] = memberID as CKRecordValue
         record["displayName"] = displayName as CKRecordValue
-        record["latitude"] = latitude as CKRecordValue
-        record["longitude"] = longitude as CKRecordValue
+        // A seat hold clears the position. Builds up to 2026.50.9 cannot read
+        // a record without one, so to them the seat looks empty, as it always
+        // did while sharing was off.
+        record["latitude"] = hasLocation ? latitude as CKRecordValue : nil
+        record["longitude"] = hasLocation ? longitude as CKRecordValue : nil
         record["updatedAt"] = updatedAt as CKRecordValue
         record["facingMemberID"] = facingMemberID as CKRecordValue?
         record["lastFacingMemberID"] = lastFacingMemberID as CKRecordValue?
@@ -149,6 +176,7 @@ extension BeaconSnapshot {
         record["signalAt"] = signalAt as CKRecordValue?
         // An empty list is left out, so a record without kicks stays as it was.
         record["kicks"] = kicks.isEmpty ? nil : kicks as CKRecordValue
+        record["appBuild"] = Self.currentBuild as CKRecordValue?
     }
 
     /// A whole group is four fetches by record name — no query, no index.
@@ -158,20 +186,105 @@ extension BeaconSnapshot {
 
     /// Everyone on the air in a group. An empty seat is simply missing.
     static func fetchGroup(code: String, from database: CKDatabase) async throws -> [BeaconSnapshot] {
+        try await fetchGroupState(code: code, from: database).beacons
+    }
+
+    /// The same four fetches, read twice: who is on the air, and who holds
+    /// which seat — sharing off included.
+    static func fetchGroupState(code: String, from database: CKDatabase) async throws -> GroupState {
         let results = try await database.records(for: recordIDs(groupCode: code))
-        return results.values
-            .compactMap { try? $0.get() }
-            .compactMap(BeaconSnapshot.init(record:))
-            .sorted { $0.slot < $1.slot }
+        let records = results.values.compactMap { try? $0.get() }
+        return GroupState(beacons: records.compactMap(BeaconSnapshot.init(record:)).sorted { $0.slot < $1.slot },
+                          claims: records.compactMap(SeatClaim.init(record:)).sorted { $0.slot < $1.slot })
     }
 
     /// Fields newer than the first schema, newest first. If production does not
     /// have a group yet, a save is retried without it rather than failing:
     /// losing a signal or the look trail is fine, losing the beacon is not.
     static let optionalKeyGroups: [[String]] = [
+        ["appBuild"],
         ["signalTo", "signalAt", "kicks"],
         ["lastFacingMemberID", "lastFacingAt"],
     ]
+}
+
+// MARK: - Seats
+
+/// One group as fetched: the people on the air, and every seat that is taken.
+struct GroupState: Equatable {
+    var beacons: [BeaconSnapshot]
+    var claims: [SeatClaim]
+}
+
+/// Who sits on a seat, whether or not they are sharing right now.
+///
+/// A seat is a record name, so two people on one seat write one record and
+/// everyone else sees the name flip between them. A seat therefore stays its
+/// sitter's for a week after their last word — sharing off, app closed for the
+/// night or not — and is never written over while it does.
+struct SeatClaim: Equatable {
+    var slot: Int
+    var memberID: String
+    var displayName: String
+    var updatedAt: Date
+    var hasLocation: Bool
+
+    /// How long a seat is kept for someone who has gone quiet.
+    static let holdDuration: TimeInterval = 7 * 24 * 60 * 60
+
+    /// Still this person's seat. After this, it can be taken over.
+    var holdsSeat: Bool { Self.holds(updatedAt: updatedAt) }
+
+    static func holds(updatedAt: Date, now: Date = Date()) -> Bool {
+        now.timeIntervalSince(updatedAt) < holdDuration
+    }
+
+    init(slot: Int, memberID: String, displayName: String = "", updatedAt: Date, hasLocation: Bool = true) {
+        self.slot = slot
+        self.memberID = memberID
+        self.displayName = displayName
+        self.updatedAt = updatedAt
+        self.hasLocation = hasLocation
+    }
+
+    init?(record: CKRecord) {
+        guard record.recordType == BeaconSnapshot.recordType,
+              let updatedAt = record["updatedAt"] as? Date
+        else { return nil }
+        self.init(slot: (record["slot"] as? Int) ?? 1,
+                  memberID: record["memberID"] as? String ?? "",
+                  displayName: record["displayName"] as? String ?? "",
+                  updatedAt: updatedAt,
+                  hasLocation: record["latitude"] is Double && record["longitude"] is Double)
+    }
+
+    /// May `memberID` write this seat's record? Only if it is theirs already,
+    /// or its sitter has been gone longer than a seat is held.
+    static func mayWrite(_ record: CKRecord, as memberID: String) -> Bool {
+        let owner = record["memberID"] as? String ?? ""
+        if owner.isEmpty || owner == memberID { return true }
+        guard let updatedAt = record["updatedAt"] as? Date else { return true }
+        return !holds(updatedAt: updatedAt)
+    }
+
+    /// The seat a newcomer — or someone who lost theirs — should take: the first
+    /// one nobody else holds. The front seat is the owner's, so in a group that
+    /// already has people it is offered last. `released` are members the owner
+    /// sent out; their seats count as free.
+    static func freeSlot(in claims: [SeatClaim], for memberID: String,
+                         released: Set<String> = []) -> Int? {
+        let held = Set(claims.filter {
+            $0.memberID != memberID && $0.holdsSeat && !released.contains($0.memberID)
+        }.map(\.slot))
+        let others = claims.contains { $0.memberID != memberID }
+        let order = others ? Array(GroupSlot.all.dropFirst()) + [GroupSlot.all[0]] : GroupSlot.all
+        return order.first { !held.contains($0) }
+    }
+
+    /// Someone else holds `slot`: I have lost it and must move.
+    static func isTaken(_ slot: Int, in claims: [SeatClaim], from memberID: String) -> Bool {
+        claims.contains { $0.slot == slot && $0.memberID != memberID && $0.holdsSeat }
+    }
 }
 
 /// The `signalTo` field: who a signal is for, which burst, and the taps in

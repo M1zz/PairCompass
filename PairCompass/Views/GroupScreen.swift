@@ -42,6 +42,9 @@ struct GroupScreen: View {
                 if model.isInGroup {
                     groupSection
                     membersSection
+                    if !model.oldBuildMembers.isEmpty {
+                        oldBuildSection
+                    }
                     invitationSection
                 } else {
                     startSection
@@ -371,6 +374,19 @@ struct GroupScreen: View {
             if !model.showsDemoBadge {
                 Text("이름은 이 폰에서만 보여요. 최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.")
             }
+        }
+    }
+
+    /// Someone here is on a build that can swap names. Only they can fix it,
+    /// and the app cannot reach them — the people next to them can.
+    private var oldBuildSection: some View {
+        Section {
+            Text("\(model.oldBuildNames)님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요.")
+            ShareLink(item: model.updateRequestMessage) {
+                Label("업데이트 링크 보내기", systemImage: "square.and.arrow.up")
+            }
+        } header: {
+            Text("업데이트가 필요해요")
         }
     }
 
