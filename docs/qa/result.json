@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-16",
+  "commit": "9bbb410",
+  "verdict": "needs-human",
+  "passed": 15,
+  "failed": 1,
+  "device": "iPhone 16 Plus (실기기, iOS, 기기 언어 영어)",
+  "locales": ["ko", "en-US"],
+  "bugs": [
+    {"id": "wrong-code-creates-group", "title": "없는 코드를 넣으면 오류 없이 그 코드로 새 그룹이 생기고 내가 방장이 된다", "severity": "medium", "locale": "ko", "test": "PairCompassUITests/QACoreTests/testWrongCodeIsRejected"}
+  ],
+  "suspects": [
+    {"id": "roadmap-vs-store", "title": "스토어는 위젯 · 여러 그룹을 지금 되는 Pro 기능으로 약속하는데 앞으로 만들 기능 화면은 만들고 있어요 · 다음에 만들어요로 보여 준다", "severity": "medium", "locale": "ko,en", "test": "PairCompassUITests/QALocaleTests"},
+    {"id": "regen-code-no-confirm", "title": "코드 새로 만들기를 누르면 묻지 않고 바로 이전 코드가 무효가 된다", "severity": "low", "locale": "ko", "test": "PairCompassUITests/QAPersistTests/testNewCodeSurvivesRelaunch"}
+  ],
+  "notChecked": [
+    "두 폰이 서로 마주보면 함께 울림 · 신호 빛과 진동 (폰 한 대만 연결)",
+    "다른 폰이 만든 진짜 코드로 들어가기",
+    "가까이(수백 m) 있을 때 거리와 방향",
+    "마주보자 알림이 닫힌 앱으로 도착",
+    "나를 바라본 기록 · 함께 마주본 날이 실제로 쌓임",
+    "화면 색이 마주본 순간 실제로 바뀜",
+    "홈 · 잠금 화면 위젯",
+    "결제 확정 (Pro 1년 · 평생 · 선물 · 응원)",
+    "파일에서 가져오기 · iCloud 백업 복원",
+    "Siri · 단축어 실제 실행",
+    "리뷰 남기기 · 개인정보 처리방침 · 지원 페이지 링크 열기"
+  ],
+  "failures": [
+    {"feature": "받은 코드로 들어가기", "what": "아무도 만들지 않은 코드를 넣고 들어가기를 눌렀더니 안내 없이 그 코드로 그룹이 생기고 내가 방장이 됐다", "test": "PairCompassUITests/QACoreTests/testWrongCodeIsRejected", "locale": "ko"}
+  ],
+  "checks": [
+    {"area": "핵심 기능", "feature": "새 그룹 만들기", "what": "새로 시작하기를 눌러 코드가 생기고, 그룹 탭에 같은 코드와 방장인 내가 보였다", "result": "pass", "test": "PairCompassUITests/QACoreTests/testCreateGroupGivesShareableCode"},
+    {"area": "핵심 기능", "feature": "코드 보내기", "what": "코드 보내기를 눌러 초대 카드에 내 코드가 나오고 이미지 · 글 · 동영상 칸을 오간 뒤 닫기로 닫혔다", "result": "pass", "test": "PairCompassUITests/QACoreTests/testShareCodeOpensShareSheet"},
+    {"area": "핵심 기능", "feature": "받은 코드로 들어가기", "what": "없는 코드를 넣었더니 안내 없이 그 코드로 그룹이 생기고 내가 방장이 됐다", "result": "fail", "test": "PairCompassUITests/QACoreTests/testWrongCodeIsRejected"},
+    {"area": "핵심 기능", "feature": "혼자 먼저 체험해 보기", "what": "체험을 눌러 가상의 친구까지 1,151km 와 화살표가 보였고, 체험 끝내기로 첫 화면에 돌아왔다", "result": "pass", "test": "PairCompassUITests/QACoreTests/testSoloTrialShowsPretendFriend"},
+    {"area": "핵심 기능", "feature": "그룹 나가기", "what": "그룹을 나가자 첫 화면이 나왔고 앱을 강제로 껐다 켜도 그룹이 되살아나지 않았다", "result": "pass", "test": "PairCompassUITests/QACoreTests/testLeaveGroupReturnsToStart"},
+    {"area": "핵심 기능", "feature": "Pro 기능 잠금", "what": "Pro 가 잠긴 상태로 나를 바라본 기록을 누르자 가격이 있는 요금제 안내가 떴다", "result": "pass", "test": "PairCompassUITests/QACoreTests/testLockedProShowsPaywall"},
+    {"area": "저장", "feature": "내 이름 · 그룹 이름", "what": "이름과 그룹 이름을 바꾸고 강제로 껐다 켜도 그대로였고 멤버 목록의 내 이름도 바뀌어 있었다", "result": "pass", "test": "PairCompassUITests/QAPersistTests/testMyNameAndGroupNameSurviveRelaunch"},
+    {"area": "저장", "feature": "코드 새로 만들기", "what": "코드를 새로 만들자 옛 코드가 사라지고, 다시 켠 뒤에도 새 코드였다", "result": "pass", "test": "PairCompassUITests/QAPersistTests/testNewCodeSurvivesRelaunch"},
+    {"area": "저장", "feature": "마주본 순간 화면 색", "what": "화면 색을 두 색이 만나기로 바꾸고 다시 켜도 그대로였다", "result": "pass", "test": "PairCompassUITests/QAPersistTests/testScreenColorSurvivesRelaunch"},
+    {"area": "저장", "feature": "여러 그룹", "what": "그룹 더하기로 두 번째 그룹을 만들자 두 그룹이 보였고 다시 켠 뒤에도 둘 다 있었다", "result": "pass", "test": "PairCompassUITests/QAPersistTests/testSecondGroupSurvivesRelaunch"},
+    {"area": "다국어", "feature": "영어 화면", "what": "영어로 켜서 첫 화면 · 그룹 탭 · 기다리는 화면 · 앞으로 만들 기능 · 백업 · Siri 화면을 돌았고 한글 · 키 노출 · 잘린 글자가 없었다", "result": "pass", "locale": "en-US", "test": "PairCompassUITests/QALocaleTests/testEnglishTour"},
+    {"area": "다국어", "feature": "한국어 화면", "what": "한국어로 같은 화면들을 돌았고 키 노출 · 잘린 글자가 없었다", "result": "pass", "locale": "ko", "test": "PairCompassUITests/QALocaleTests/testKoreanTour"},
+    {"area": "버튼", "feature": "그룹 탭의 넘어가는 줄", "what": "마주본 날 · 나를 바라본 기록 · Siri · 백업 · 앞으로 만들 기능 · Pro 선물하기 · 응원하기를 눌러 각 화면이 뜨고 뒤로 돌아왔다", "result": "pass", "test": "PairCompassUITests/QAButtonTests/testGroupScreenRows"},
+    {"area": "버튼", "feature": "피드백 보내기", "what": "피드백 보내기를 눌러 문의 유형 화면이 뜨고 닫혔다", "result": "pass", "test": "PairCompassUITests/QAButtonTests/testFeedbackOpensAndCloses"},
+    {"area": "버튼", "feature": "백업", "what": "지금 백업을 누르자 백업 목록이 하나 늘었고, 파일로 내보내기는 저장 창이 떠 취소로 돌아왔다", "result": "pass", "test": "PairCompassUITests/QAButtonTests/testBackupNowAddsBackup"},
+    {"area": "버튼", "feature": "방향 나누기 켜고 끄기", "what": "방향 나누기를 끄자 지금은 꺼져 있어요가 나왔고 다시 켠 앱에서도 꺼져 있었으며 다시 켤 수 있었다", "result": "pass", "test": "PairCompassUITests/QAButtonTests/testCompassScreenButtons"},
+    {"area": "핵심 기능", "feature": "두 사람이 서로 마주보기", "what": "폰이 한 대만 연결돼 확인하지 못했다", "result": "skip"},
+    {"area": "핵심 기능", "feature": "마주보자 알림", "what": "푸시 도착은 실제 두 기기가 필요해 확인하지 못했다", "result": "skip"},
+    {"area": "핵심 기능", "feature": "홈 · 잠금 화면 위젯", "what": "위젯 붙이기는 자동화하지 않았다", "result": "skip"},
+    {"area": "핵심 기능", "feature": "결제", "what": "결제 확정은 누르지 않았다", "result": "skip"}
+  ]
+}
