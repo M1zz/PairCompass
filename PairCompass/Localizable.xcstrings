@@ -2255,16 +2255,6 @@
         }
       }
     },
-    "요금제와 응원": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plans & Support"
-          }
-        }
-      }
-    },
     "확인": {
       "localizations": {
         "en": {
