@@ -1,0 +1,112 @@
+{
+  "title": "PairCompass: face each other from anywhere in the world",
+  "description": "An arrow points to the person you miss. Turn toward each other at the same moment and both phones respond. No sign-up, just one code.",
+  "hero": {
+    "headline": "Far apart,\nfacing each other",
+    "lead": "An arrow shows which way your person is. When you both turn toward each other at the same time, both phones respond.",
+    "cta": "Get it free on the App Store",
+    "note": "The compass, facing each other and your days together are always free."
+  },
+  "problem": {
+    "title": "Ever wonder which way they are right now?",
+    "text": "Messages tell you what they are doing, not where to look. PairCompass follows the shortest path over the globe, so from Seoul to New York, turning toward your arrow means truly facing each other."
+  },
+  "features": [
+    {
+      "title": "Turn until the arrow points up",
+      "text": "Hold up your phone and turn toward the arrow. If they have not opened the app, ask them to face you. The notification arrives even when their app is closed.",
+      "shot": "aiming"
+    },
+    {
+      "title": "Know the moment they face you",
+      "text": "The screen tells you right away when they turn your way. While you face each other, tap to send a light to their screen and a buzz they can feel.",
+      "shot": "facingMe"
+    },
+    {
+      "title": "One code, no account",
+      "text": "One of you creates a group and shares the code, the other types it in. Up to four people can join, so family works too.\nYour exact location is never sent. Others get a position blurred to about 500 m, and to about 25 m only while someone in the group is within 2 km.",
+      "shot": "group"
+    }
+  ],
+  "steps": {
+    "title": "Three steps to start",
+    "items": [
+      {
+        "title": "Create a group",
+        "text": "You get a code right away."
+      },
+      {
+        "title": "Share the code",
+        "text": "They enter it in the app."
+      },
+      {
+        "title": "Turn toward the arrow",
+        "text": "See if they are facing you too."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Do we both need the app open?",
+        "a": "Yes, for the direction to update live. Your request to face each other still arrives when their app is closed."
+      },
+      {
+        "q": "Does it show exactly where I am?",
+        "a": "No. Only a blurred position is shared, and it is deleted as soon as you turn off direction sharing or leave the group."
+      },
+      {
+        "q": "Can I try it alone?",
+        "a": "Yes. Try It on Your Own lets you practice with a pretend friend."
+      },
+      {
+        "q": "What if we are close together?",
+        "a": "Within a few dozen meters, no direction is shown."
+      },
+      {
+        "q": "What do I need?",
+        "a": "An iPhone with iOS 17 or later and an iCloud account."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "Turn toward them\ntonight",
+    "cta": "Get it free on the App Store"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "languages": "Language",
+    "privacy": "Privacy Policy",
+    "contact": "Questions or ideas? Email {email}.",
+    "links": [
+      [
+        "Support",
+        "support.html"
+      ]
+    ]
+  },
+  "pricing": {
+    "title": "Facing each other is free",
+    "free": {
+      "name": "Free",
+      "items": [
+        "Compass and arrow to your person",
+        "Facing each other, with light and touch",
+        "Notifications that ask them to face you",
+        "Days you've faced each other"
+      ]
+    },
+    "pro": {
+      "name": "PairCompass Pro",
+      "items": [
+        "See every time they looked your way",
+        "Home Screen and Lock Screen widgets",
+        "Join more groups and switch between them",
+        "Let them know you're looking their way"
+      ],
+      "note": "Yearly, or once for life"
+    },
+    "note": "The yearly plan renews automatically unless turned off at least 24 hours before it renews."
+  }
+}

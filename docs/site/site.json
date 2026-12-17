@@ -1,0 +1,39 @@
+{
+  "name": {
+    "en": "PairCompass",
+    "ko": "서로나침반"
+  },
+  "url": "https://m1zz.github.io/PairCompass/",
+  "appStoreId": "6808478977",
+  "email": "leeo@kakao.com",
+  "copyright": "PairCompass",
+  "year": 2026,
+  "color": {
+    "light": "#B4500F",
+    "dark": "#FA832D",
+    "darkBg": "#0a0d0f"
+  },
+  "shots": [
+    "mutual",
+    "aiming",
+    "facingMe",
+    "group"
+  ],
+  "shotsFrom": "raw",
+  "shotsFallback": "en",
+  "frame": "phone",
+  "locales": [
+    {
+      "code": "en",
+      "path": "en/",
+      "shots": "en",
+      "name": "English"
+    },
+    {
+      "code": "ko",
+      "path": "",
+      "shots": "ko",
+      "name": "한국어"
+    }
+  ]
+}
