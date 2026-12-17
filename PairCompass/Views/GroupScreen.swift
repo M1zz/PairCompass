@@ -97,6 +97,7 @@ struct GroupScreen: View {
                 // keeps these in the same place, so LeeoKit draws them.
                 Section {
                     LeeoSupportSection<PairCompassSpec>()
+                    LeeoShareAppLink<PairCompassSpec>()
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 } header: {
                     Text("지원")
