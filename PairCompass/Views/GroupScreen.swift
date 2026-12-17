@@ -25,6 +25,9 @@ struct GroupScreen: View {
 
         NavigationStack {
             Form {
+                // 요금제와 응원: Pro · 구독 관리 · 개발자 응원하기 · 선물하기 · 구매 복원
+                if showsPlans { planSection }
+
                 Section {
                     TextField("이름", text: $model.displayName)
                         .textInputAutocapitalization(.words)
@@ -89,8 +92,6 @@ struct GroupScreen: View {
                 } footer: {
                     Text("둘이 마주보는 순간 화면 전체의 색을 바꿔요.")
                 }
-
-                if showsPlans { planSection }
 
                 // 의견 보내기 · 리뷰 · Siri와 단축어 · 정책 링크 · 버전 — every app of mine
                 // keeps these in the same place, so LeeoKit draws them.
@@ -307,11 +308,11 @@ struct GroupScreen: View {
                     Label("구독 관리", systemImage: "calendar.badge.clock")
                 }
             }
-            if let gift = pro.gift, let last = pro.gifts.last {
-                GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.hasPro) { showsGiftSupport = true }
-            }
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<PairCompassSpec>(tipJar: tipJar)
+            }
+            if let gift = pro.gift, let last = pro.gifts.last {
+                GiftRows(gift: gift, last: last, gifts: pro.gifts, hasPro: pro.hasPro) { showsGiftSupport = true }
             }
             if !pro.hasPro {
                 Button {
@@ -332,7 +333,7 @@ struct GroupScreen: View {
                 .disabled(pro.isRestoring)
             }
         } header: {
-            Text("요금제와 응원")
+            Text(LeeoTipText.planSection)
         } footer: {
             Text("나침반과 마주보기, 마주본 날은 언제나 무료예요. 응원은 아무것도 잠그거나 열지 않아요.")
         }
