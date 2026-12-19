@@ -56,6 +56,8 @@ struct PairCompassApp: App {
                 Task { await ProAccess.sync(pro) }
             case .background, .inactive:
                 model.pause()
+                // 마주볼 시간 알림을 지금 그룹 · 이름으로 다시 쓴다 (→ Services/ComebackReminder.swift).
+                if phase == .background { ComebackReminder.refresh() }
             @unknown default:
                 break
             }

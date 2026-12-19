@@ -49,6 +49,12 @@ struct GroupScreen: View {
                         oldBuildSection
                     }
                     invitationSection
+                    // 둘이 정한 시간에 마주보자는 알림 — 무료 (→ Services/ComebackReminder.swift)
+                    Section {
+                        ComebackReminderRows(title: "마주볼 시간 알림")
+                    } footer: {
+                        Text("서로 같은 시간으로 맞춰 두면 함께 알림을 받아요.")
+                    }
                 } else {
                     startSection
                 }

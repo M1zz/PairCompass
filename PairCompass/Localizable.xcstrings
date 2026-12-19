@@ -1,1275 +1,1275 @@
 {
-  "sourceLanguage": "ko",
-  "strings": {
-    "%1$@님은 %2$@으로 %3$lld도": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is %3$lld degrees to your %2$@"
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "%1$@님은 %2$@으로 %3$lld도" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %3$lld degrees to your %2$@"
           }
         }
       }
     },
-    "%@ 위치예요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location from %@"
+    "%@ 위치예요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location from %@"
           }
         }
       }
     },
-    "%@님 쪽을 보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're facing %@"
+    "%@님 쪽을 보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're facing %@"
           }
         }
       }
     },
-    "%@님과 서로 마주보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You and %@ are facing each other"
+    "%@님과 서로 마주보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You and %@ are facing each other"
           }
         }
       }
     },
-    "%@님도 당신 쪽을 보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is facing you too"
+    "%@님도 당신 쪽을 보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is facing you too"
           }
         }
       }
     },
-    "%@님도 돌아보면 알려 드릴게요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "We'll let you know when %@ turns to you"
+    "%@님도 돌아보면 알려 드릴게요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll let you know when %@ turns to you"
           }
         }
       }
     },
-    "%@님에게 마주보자고 하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask %@ to face you"
+    "%@님에게 마주보자고 하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask %@ to face you"
           }
         }
       }
     },
-    "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is facing your way. Open the app and face them back."
+    "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is facing your way. Open the app and face them back."
           }
         }
       }
     },
-    "%@님이 당신 쪽을 보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is facing you"
+    "%@님이 당신 쪽을 보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is facing you"
           }
         }
       }
     },
-    "%lld초째 마주보는 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facing each other for %lld s"
+    "%lld초째 마주보는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facing each other for %lld s"
           }
         }
       }
     },
-    "POKE_BODY": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is facing your way. Open the app and face them back."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
-          }
-        }
-      }
-    },
-    "POKE_TITLE": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face each other?"
+    "POKE_BODY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is facing your way. Open the app and face them back."
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "마주보자고 해요"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
           }
         }
       }
     },
-    "iCloud에 로그인되어 있지 않아요. 설정 앱에서 로그인해 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're not signed in to iCloud. Sign in from the Settings app."
+    "POKE_TITLE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face each other?"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마주보자고 해요"
+          }
+        }
+      }
+    },
+    "iCloud에 로그인되어 있지 않아요. 설정 앱에서 로그인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're not signed in to iCloud. Sign in from the Settings app."
+          }
         }
       }
     },
-    "가까이 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're close by"
+    "가까이 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're close by"
           }
         }
       }
     },
-    "가입도 계정도 없어요. 코드를 아는 사람만 그룹에 들어와요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No sign-up, no account. Only people with the code can join."
+    "가입도 계정도 없어요. 코드를 아는 사람만 그룹에 들어와요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sign-up, no account. Only people with the code can join."
           }
         }
       }
     },
-    "개인정보": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy"
+    "개인정보" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
           }
         }
       }
     },
-    "그룹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group"
+    "그룹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group"
           }
         }
       }
     },
-    "그룹 나가기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leave Group"
+    "그룹 나가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave Group"
           }
         }
       }
     },
-    "그룹 코드": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group Code"
+    "그룹 코드" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group Code"
           }
         }
       }
     },
-    "그룹에서 나갈까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leave this group?"
+    "그룹에서 나갈까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave this group?"
           }
         }
       }
     },
-    "꺼짐": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Off"
+    "꺼짐" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
           }
         }
       }
     },
-    "끄거나 그룹을 나가면 내 위치를 바로 지워요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turning it off or leaving deletes your location right away."
+    "끄거나 그룹을 나가면 내 위치를 바로 지워요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turning it off or leaving deletes your location right away."
           }
         }
       }
     },
-    "끄기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn Off"
+    "끄기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn Off"
           }
         }
       }
     },
-    "나": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You"
+    "나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You"
           }
         }
       }
     },
-    "나가기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leave"
+    "나가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave"
           }
         }
       }
     },
-    "나를 보는 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facing you"
+    "나를 보는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facing you"
           }
         }
       }
     },
-    "나침반": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compass"
+    "나침반" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compass"
           }
         }
       }
     },
-    "나침반을 좌우로 끌어서 돌려 보세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drag the compass left or right to turn"
+    "나침반을 좌우로 끌어서 돌려 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag the compass left or right to turn"
           }
         }
       }
     },
-    "남": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "S"
+    "남" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
           }
         }
       }
     },
-    "내 위치가 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your location will be removed from the group. You can rejoin with the same code."
+    "내 위치가 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location will be removed from the group. You can rejoin with the same code."
           }
         }
       }
     },
-    "내 이름": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Name"
+    "내 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Name"
           }
         }
       }
     },
-    "동": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "E"
+    "동" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E"
           }
         }
       }
     },
-    "들어가기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join"
+    "들어가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join"
           }
         }
       }
     },
-    "마주보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face"
+    "마주보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face"
           }
         }
       }
     },
-    "마주보러 가기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face Them"
+    "마주보러 가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face Them"
           }
         }
       }
     },
-    "마주보자고 부르면 상대 폰에 알림이 가요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask them to face you and their phone gets a notification."
+    "마주보자고 부르면 상대 폰에 알림이 가요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask them to face you and their phone gets a notification."
           }
         }
       }
     },
-    "마주보자고 해요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face each other?"
+    "마주보자고 해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face each other?"
           }
         }
       }
     },
-    "마주보자는 알림 받기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Get Face-Me Alerts"
+    "마주보자는 알림 받기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Face-Me Alerts"
           }
         }
       }
     },
-    "마주보자는 알림을 받을 수 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face-me alerts are on"
+    "마주보자는 알림을 받을 수 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face-me alerts are on"
           }
         }
       }
     },
-    "멀리 있어도\n서로 마주보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Face each other,\nhowever far apart"
+    "멀리 있어도\n서로 마주보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face each other,\nhowever far apart"
           }
         }
       }
     },
-    "멤버": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Members"
+    "멤버" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Members"
           }
         }
       }
     },
-    "받은 코드 입력하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a Code"
+    "받은 코드 입력하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a Code"
           }
         }
       }
     },
-    "받은 코드로 들어가기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join with a Code"
+    "받은 코드로 들어가기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join with a Code"
           }
         }
       }
     },
-    "방향 나누기 꺼짐": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing direction is off"
+    "방향 나누기 꺼짐" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing direction is off"
           }
         }
       }
     },
-    "방향 나누기 켜짐": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing direction is on"
+    "방향 나누기 켜짐" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing direction is on"
           }
         }
       }
     },
-    "방향 나누는 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sharing direction"
+    "방향 나누는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing direction"
           }
         }
       }
     },
-    "방향을 찾고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Finding your heading"
+    "방향을 찾고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finding your heading"
           }
         }
       }
     },
-    "보냈어요 · %lld초": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent · %lld s"
+    "보냈어요 · %lld초" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent · %lld s"
           }
         }
       }
     },
-    "북": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "N"
+    "북" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N"
           }
         }
       }
     },
-    "상대 폰에 알림을 보내 앱을 열어 달라고 합니다": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sends a notification asking them to open the app"
+    "상대 폰에 알림을 보내 앱을 열어 달라고 합니다" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sends a notification asking them to open the app"
           }
         }
       }
     },
-    "상대 화면의 화살표 옆에 이 이름이 보여요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This name appears next to your arrow on their screen."
+    "상대 화면의 화살표 옆에 이 이름이 보여요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This name appears next to your arrow on their screen."
           }
         }
       }
     },
-    "상대가 \"마주보자\"를 누르면 앱이 닫혀 있어도 알려 드려요. 무음이나 집중 모드에서는 소리가 나지 않을 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When someone asks you to face them, you'll be notified even if the app is closed. Silent mode or a Focus may keep it quiet."
+    "상대가 \"마주보자\"를 누르면 앱이 닫혀 있어도 알려 드려요. 무음이나 집중 모드에서는 소리가 나지 않을 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When someone asks you to face them, you'll be notified even if the app is closed. Silent mode or a Focus may keep it quiet."
           }
         }
       }
     },
-    "상대가 어느 쪽에 있는지 계산하려면 대략적인 위치가 필요해요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your approximate location is needed to work out which way they are."
+    "상대가 어느 쪽에 있는지 계산하려면 대략적인 위치가 필요해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your approximate location is needed to work out which way they are."
           }
         }
       }
     },
-    "상대가 지금은 꺼 두었어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They've switched off for now"
+    "상대가 지금은 꺼 두었어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They've switched off for now"
           }
         }
       }
     },
-    "상대를 기다리고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waiting for them to join"
+    "상대를 기다리고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for them to join"
           }
         }
       }
     },
-    "새 그룹 만들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a New Group"
+    "새 그룹 만들기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create a New Group"
           }
         }
       }
     },
-    "새로 시작하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start Something New"
+    "새로 시작하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Something New"
           }
         }
       }
     },
-    "서": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "W"
+    "서" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W"
           }
         }
       }
     },
-    "서로나침반에서 우리 서로 마주봐요.\n앱에서 이 코드를 입력해 주세요: %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Let's face each other on PairCompass.\nEnter this code in the app: %@"
+    "서로나침반에서 우리 서로 마주봐요.\n앱에서 이 코드를 입력해 주세요: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's face each other on PairCompass.\nEnter this code in the app: %@"
           }
         }
       }
     },
-    "설정 열기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Settings"
+    "설정 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
           }
         }
       }
     },
-    "설정에서 알림 켜기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn On Notifications in Settings"
+    "설정에서 알림 켜기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On Notifications in Settings"
           }
         }
       }
     },
-    "아무것도 보내지 않아요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing is being sent"
+    "아무것도 보내지 않아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is being sent"
           }
         }
       }
     },
-    "아직 아무도 들어오지 않았어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No one has joined yet"
+    "아직 아무도 들어오지 않았어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No one has joined yet"
           }
         }
       }
     },
-    "알림": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications"
+    "알림" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
           }
         }
       }
     },
-    "알림을 켜야 상대가 부를 때 알 수 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn on notifications to know when they call you"
+    "알림을 켜야 상대가 부를 때 알 수 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on notifications to know when they call you"
           }
         }
       }
     },
-    "알림이 꺼져 있어요. 설정 앱에서 서로나침반 알림을 켜 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifications are off. Turn them on for PairCompass in the Settings app."
+    "알림이 꺼져 있어요. 설정 앱에서 서로나침반 알림을 켜 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off. Turn them on for PairCompass in the Settings app."
           }
         }
       }
     },
-    "오른쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "right"
+    "오른쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right"
           }
         }
       }
     },
-    "왼쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "left"
+    "왼쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "left"
           }
         }
       }
     },
-    "위치 권한이 필요해요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location access needed"
+    "위치 권한이 필요해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location access needed"
           }
         }
       }
     },
-    "이 그룹은 이미 4명이 모두 찼어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This group already has 4 people."
+    "이 그룹은 이미 4명이 모두 찼어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group already has 4 people."
           }
         }
       }
     },
-    "이 코드를 보내 주세요. 상대가 입력하면 바로 화살표가 생겨요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send them this code. Their arrow appears as soon as they enter it."
+    "이 코드를 보내 주세요. 상대가 입력하면 바로 화살표가 생겨요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send them this code. Their arrow appears as soon as they enter it."
           }
         }
       }
     },
-    "이렇게 가까우면 방향이 정확하지 않아요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Direction isn't reliable this close"
+    "이렇게 가까우면 방향이 정확하지 않아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direction isn't reliable this close"
           }
         }
       }
     },
-    "이름": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Name"
+    "이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
           }
         }
       }
     },
-    "인터넷에 연결할 수 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Can't connect to the internet."
+    "인터넷에 연결할 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't connect to the internet."
           }
         }
       }
     },
-    "지금 접속 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Online now"
+    "지금 접속 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online now"
           }
         }
       }
     },
-    "지금 서로 마주보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're facing each other"
+    "지금 서로 마주보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're facing each other"
           }
         }
       }
     },
-    "지금은 꺼져 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turned off for now"
+    "지금은 꺼져 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turned off for now"
           }
         }
       }
     },
-    "지금은 서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Can't reach the server right now. Please try again shortly."
+    "지금은 서버에 연결할 수 없어요. 잠시 뒤 다시 시도해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't reach the server right now. Please try again shortly."
           }
         }
       }
     },
-    "지훈": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alex"
+    "지훈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alex"
           }
         }
       }
     },
-    "천 킬로미터 떨어진 가상의 친구와 마주보기를 해 볼 수 있어요. 인터넷을 쓰지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try facing a pretend friend about 1,000 km away. No internet needed."
+    "천 킬로미터 떨어진 가상의 친구와 마주보기를 해 볼 수 있어요. 인터넷을 쓰지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try facing a pretend friend about 1,000 km away. No internet needed."
           }
         }
       }
     },
-    "체험 끝내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "End Demo"
+    "체험 끝내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End Demo"
           }
         }
       }
     },
-    "체험 중이에요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demo in progress"
+    "체험 중이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Demo in progress"
           }
         }
       }
     },
-    "최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Up to 4 people can join. A new code stops the old one from working."
+    "최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Up to 4 people can join. A new code stops the old one from working."
           }
         }
       }
     },
-    "친구": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Friend"
+    "친구" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Friend"
           }
         }
       }
     },
-    "켜기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn On"
+    "켜기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On"
           }
         }
       }
     },
-    "켜면 서로의 방향이 다시 보여요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn it on to see each other's direction again."
+    "켜면 서로의 방향이 다시 보여요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it on to see each other's direction again."
           }
         }
       }
     },
-    "코드 8자리": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "8-character code"
+    "코드 8자리" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8-character code"
           }
         }
       }
     },
-    "코드 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send Code"
+    "코드 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Code"
           }
         }
       }
     },
-    "코드 새로 만들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make a New Code"
+    "코드 새로 만들기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a New Code"
           }
         }
       }
     },
-    "코드가 하나 생겨요. 그 코드를 마주볼 사람에게 보내 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You'll get a code. Send it to the person you want to face."
+    "코드가 하나 생겨요. 그 코드를 마주볼 사람에게 보내 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll get a code. Send it to the person you want to face."
           }
         }
       }
     },
-    "폰을 8자로 천천히 움직여 보세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Slowly move your phone in a figure eight"
+    "폰을 8자로 천천히 움직여 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slowly move your phone in a figure eight"
           }
         }
       }
     },
-    "폰을 들고 화살표 쪽으로 돌아서 보세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hold up your phone and turn toward the arrow"
+    "폰을 들고 화살표 쪽으로 돌아서 보세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hold up your phone and turn toward the arrow"
           }
         }
       }
     },
-    "함께 마주본 날 %lld일": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days we've faced each other: %lld"
+    "함께 마주본 날 %lld일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days we've faced each other: %lld"
           }
         }
       }
     },
-    "혼자 먼저 체험해 보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try It on Your Own"
+    "혼자 먼저 체험해 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try It on Your Own"
           }
         }
       }
     },
-    "화살표 쪽에 %@님이 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is where the arrow points"
+    "화살표 쪽에 %@님이 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is where the arrow points"
           }
         }
       }
     },
-    "화살표 쪽으로 돌아서 마주봐 주세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn toward the arrow to face them"
+    "화살표 쪽으로 돌아서 마주봐 주세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn toward the arrow to face them"
           }
         }
       }
     },
-    "화살표가 그 사람이 있는 쪽을 가리켜요.\n둘이 동시에 서로를 향하면 폰이 함께 울려요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The arrow points to where they are.\nWhen you both turn toward each other, both phones respond."
+    "화살표가 그 사람이 있는 쪽을 가리켜요.\n둘이 동시에 서로를 향하면 폰이 함께 울려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The arrow points to where they are.\nWhen you both turn toward each other, both phones respond."
           }
         }
       }
     },
-    "흥, 등 돌리고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hmph. Your back is turned"
+    "흥, 등 돌리고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hmph. Your back is turned"
           }
         }
       }
     },
-    "%@님이 보고 있는데요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is looking your way, though"
+    "%@님이 보고 있는데요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is looking your way, though"
           }
         }
       }
     },
-    "삐진 게 아니라면 돌아서 주세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Turn around, unless you're sulking"
+    "삐진 게 아니라면 돌아서 주세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn around, unless you're sulking"
           }
         }
       }
     },
-    "%@님이 %@ 당신 쪽을 봤어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ looked your way %2$@"
+    "%@님이 %@ 당신 쪽을 봤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ looked your way %2$@"
           }
         }
       }
     },
-    "그룹 사람": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group Member"
+    "그룹 사람" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group Member"
           }
         }
       }
     },
-    "그룹 사람에게 '마주보자' 알림을 보냅니다. 한 사람에게는 1분에 한 번 보낼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asks a group member to face you with a notification. You can ask each person once a minute."
+    "그룹 사람에게 '마주보자' 알림을 보냅니다. 한 사람에게는 1분에 한 번 보낼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asks a group member to face you with a notification. You can ask each person once a minute."
           }
         }
       }
     },
-    "나침반 열기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Compass"
+    "나침반 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Compass"
           }
         }
       }
     },
-    "나침반을 그 사람에게 맞춰 엽니다.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens the compass pointed at that person."
+    "나침반을 그 사람에게 맞춰 엽니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the compass pointed at that person."
           }
         }
       }
     },
-    "마주보자 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask to Face You"
+    "마주보자 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask to Face You"
           }
         }
       }
     },
-    "마주본 날": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days Faced"
+    "마주본 날" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days Faced"
           }
         }
       }
     },
-    "사람": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Person"
+    "사람" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Person"
           }
         }
       }
     },
-    "서로 마주본 날이 며칠인지 알려 줍니다. 이 폰에만 세어 둔 수예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tells how many days you've faced each other. Counted on this phone only."
+    "서로 마주본 날이 며칠인지 알려 줍니다. 이 폰에만 세어 둔 수예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells how many days you've faced each other. Counted on this phone only."
           }
         }
       }
     },
-    "어느 쪽에 있나": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Which Way Are They"
+    "어느 쪽에 있나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which Way Are They"
           }
         }
       }
     },
-    "${member} 어느 쪽에 있나": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Which way is ${member}"
+    "${member} 어느 쪽에 있나" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which way is ${member}"
           }
         }
       }
     },
-    "${member}에게 마주보자 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask ${member} to face you"
+    "${member}에게 마주보자 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask ${member} to face you"
           }
         }
       }
     },
-    "누구요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Who?"
+    "누구요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who?"
           }
         }
       }
     },
-    "누구에게 보낼까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Who should I ask?"
+    "누구에게 보낼까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who should I ask?"
           }
         }
       }
     },
-    "%@님까지 %@으로 %@예요. %@에 알린 위치예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ was %3$@ to the %2$@ %4$@."
+    "%@님까지 %@으로 %@예요. %@에 알린 위치예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ was %3$@ to the %2$@ %4$@."
           }
         }
       }
     },
-    "%@님까지 %@으로 %@예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is %3$@ to the %2$@."
+    "%@님까지 %@으로 %@예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %3$@ to the %2$@."
           }
         }
       }
     },
-    "북쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "north"
+    "북쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "north"
           }
         }
       }
     },
-    "북동쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "northeast"
+    "북동쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "northeast"
           }
         }
       }
     },
-    "동쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "east"
+    "동쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "east"
           }
         }
       }
     },
-    "남동쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "southeast"
+    "남동쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "southeast"
           }
         }
       }
     },
-    "남쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "south"
+    "남쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "south"
           }
         }
       }
     },
-    "남서쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "southwest"
+    "남서쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "southwest"
           }
         }
       }
     },
-    "서쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "west"
+    "서쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "west"
           }
         }
       }
     },
-    "북서쪽": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "northwest"
+    "북서쪽" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "northwest"
           }
         }
       }
     },
-    "방금 보냈어요. %lld초 뒤에 다시 보낼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "You just asked. You can ask again in %lld second."
+    "방금 보냈어요. %lld초 뒤에 다시 보낼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You just asked. You can ask again in %lld second."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "You just asked. You can ask again in %lld seconds."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You just asked. You can ask again in %lld seconds."
                 }
               }
             }
@@ -1277,41 +1277,41 @@
         }
       }
     },
-    "%@님에게 마주보자를 보냈어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Asked %@ to face you."
+    "%@님에게 마주보자를 보냈어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asked %@ to face you."
           }
         }
       }
     },
-    "아직 서로 마주본 날이 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You haven't faced each other yet."
+    "아직 서로 마주본 날이 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You haven't faced each other yet."
           }
         }
       }
     },
-    "서로 마주본 날이 %lld일이에요.": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "You've faced each other on %lld day."
+    "서로 마주본 날이 %lld일이에요." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You've faced each other on %lld day."
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "You've faced each other on %lld days."
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "You've faced each other on %lld days."
                 }
               }
             }
@@ -1319,401 +1319,401 @@
         }
       }
     },
-    "아직 그룹이 없어요. 서로나침반에서 그룹을 만들거나 코드를 넣어 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're not in a group yet. Create one or enter a code in PairCompass."
+    "아직 그룹이 없어요. 서로나침반에서 그룹을 만들거나 코드를 넣어 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're not in a group yet. Create one or enter a code in PairCompass."
           }
         }
       }
     },
-    "위치 나누기가 꺼져 있어요. 앱에서 켜면 알려 드릴게요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Location sharing is off. Turn it on in the app and I can tell you."
+    "위치 나누기가 꺼져 있어요. 앱에서 켜면 알려 드릴게요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location sharing is off. Turn it on in the app and I can tell you."
           }
         }
       }
     },
-    "지금은 %@님 위치를 받을 수 없어요. 위치 나누기를 꺼 둔 것 같아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@'s location isn't available right now. They may have turned sharing off."
+    "지금은 %@님 위치를 받을 수 없어요. 위치 나누기를 꺼 둔 것 같아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@'s location isn't available right now. They may have turned sharing off."
           }
         }
       }
     },
-    "내 위치를 아직 몰라요. 위치 권한을 확인해 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I don't know your location yet. Check location access."
+    "내 위치를 아직 몰라요. 위치 권한을 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I don't know your location yet. Check location access."
           }
         }
       }
     },
-    "마주보자를 보내지 못했어요. %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't send the request. %@"
+    "마주보자를 보내지 못했어요. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't send the request. %@"
           }
         }
       }
     },
-    "“서로나침반에서 그 사람 어느 쪽이야”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Which way are they in PairCompass”"
+    "“서로나침반에서 그 사람 어느 쪽이야”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Which way are they in PairCompass”"
           }
         }
       }
     },
-    "“서로나침반에서 마주보자 보내줘”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“Ask to face each other in PairCompass”"
+    "“서로나침반에서 마주보자 보내줘”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Ask to face each other in PairCompass”"
           }
         }
       }
     },
-    "“서로나침반 우리 며칠 마주봤어”": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“How many days have we faced each other in PairCompass”"
+    "“서로나침반 우리 며칠 마주봤어”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“How many days have we faced each other in PairCompass”"
           }
         }
       }
     },
-    "Siri와 단축어": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siri & Shortcuts"
+    "Siri와 단축어" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri & Shortcuts"
           }
         }
       }
     },
-    "앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Say these to Siri without opening the app, or use them right from the Shortcuts app."
+    "앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Say these to Siri without opening the app, or use them right from the Shortcuts app."
           }
         }
       }
     },
-    "상대 색으로 물들기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fill with their color"
+    "상대 색으로 물들기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill with their color"
           }
         }
       }
     },
-    "두 색이 만나기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Two colors meet"
+    "두 색이 만나기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two colors meet"
           }
         }
       }
     },
-    "적용하지 않음": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No color change"
+    "적용하지 않음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No color change"
           }
         }
       }
     },
-    "마주본 순간, 화면 색을 바꿀까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change the screen color when you face each other?"
+    "마주본 순간, 화면 색을 바꿀까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the screen color when you face each other?"
           }
         }
       }
     },
-    "그룹 탭에서 언제든 바꿀 수 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can change this any time in the Group tab"
+    "그룹 탭에서 언제든 바꿀 수 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change this any time in the Group tab"
           }
         }
       }
     },
-    "마주본 순간": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When you face each other"
+    "마주본 순간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you face each other"
           }
         }
       }
     },
-    "화면 색": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screen color"
+    "화면 색" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen color"
           }
         }
       }
     },
-    "둘이 마주보는 순간 화면 전체의 색을 바꿔요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Changes the color of the whole screen the moment you face each other."
+    "둘이 마주보는 순간 화면 전체의 색을 바꿔요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes the color of the whole screen the moment you face each other."
           }
         }
       }
     },
-    "지원": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Support"
+    "지원" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
           }
         }
       }
     },
-    "프로필 사진": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profile photos"
+    "프로필 사진" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile photos"
           }
         }
       }
     },
-    "화살표가 가리키는 쪽에 그 사람 사진이 보여요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See their photo right where the arrow points."
+    "화살표가 가리키는 쪽에 그 사람 사진이 보여요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See their photo right where the arrow points."
           }
         }
       }
     },
-    "약속 시간 알림": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A daily time to face each other"
+    "약속 시간 알림" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A daily time to face each other"
           }
         }
       }
     },
-    "매일 정한 시간에 마주보자고 알려 줘요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A reminder at the time you both picked, every day."
+    "매일 정한 시간에 마주보자고 알려 줘요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A reminder at the time you both picked, every day."
           }
         }
       }
     },
-    "홈 화면 위젯": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home Screen widget"
+    "홈 화면 위젯" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home Screen widget"
           }
         }
       }
     },
-    "앱을 열지 않고 그 사람이 있는 쪽을 볼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See which way they are without opening the app."
+    "앱을 열지 않고 그 사람이 있는 쪽을 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See which way they are without opening the app."
           }
         }
       }
     },
-    "애플워치에서 마주보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facing each other on Apple Watch"
+    "애플워치에서 마주보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facing each other on Apple Watch"
           }
         }
       }
     },
-    "손목에서도 방향을 보고 함께 두근거려요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find the direction and feel the heartbeat on your wrist."
+    "손목에서도 방향을 보고 함께 두근거려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find the direction and feel the heartbeat on your wrist."
           }
         }
       }
     },
-    "마주본 순간 화면 색": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screen color when you face each other"
+    "마주본 순간 화면 색" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen color when you face each other"
           }
         }
       }
     },
-    "마주보는 순간 화면이 그 사람 색으로 물들어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The screen fills with their color the moment you face each other."
+    "마주보는 순간 화면이 그 사람 색으로 물들어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The screen fills with their color the moment you face each other."
           }
         }
       }
     },
-    "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 멀리선 약 500 m, 가까우면 약 25 m 로 흐려진 값이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tells which way a group member is and how far away. Positions are blurred to about 500 m, or about 25 m when you're close."
+    "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줍니다. 위치는 멀리선 약 500 m, 가까우면 약 25 m 로 흐려진 값이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells which way a group member is and how far away. Positions are blurred to about 500 m, or about 25 m when you're close."
           }
         }
       }
     },
-    "멀리선 약 500m, 가까우면 약 25m 단위로 보내요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blurred to 500 m, or 25 m when close"
+    "멀리선 약 500m, 가까우면 약 25m 단위로 보내요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blurred to 500 m, or 25 m when close"
           }
         }
       }
     },
-    "정확한 위치는 보내지 않아요. 평소엔 약 500m 단위로 흐린 위치만 보내고, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 보내요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your exact location is never sent. The group gets a position blurred to about 500 m, or to about 25 m only while someone in the group is within 2 km."
+    "정확한 위치는 보내지 않아요. 평소엔 약 500m 단위로 흐린 위치만 보내고, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 보내요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your exact location is never sent. The group gets a position blurred to about 500 m, or to about 25 m only while someone in the group is within 2 km."
           }
         }
       }
     },
-    "이전 달 보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Show earlier month"
+    "이전 달 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show earlier month"
           }
         }
       }
     },
-    "빠진 날을 누르면 하트가 채워져요.\n이 기록은 이 폰에만 남아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap a missed day to fill in its heart.\nThis record stays on this phone only."
+    "빠진 날을 누르면 하트가 채워져요.\n이 기록은 이 폰에만 남아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a missed day to fill in its heart.\nThis record stays on this phone only."
           }
         }
       }
     },
-    "함께 마주본 날": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days We Faced"
+    "함께 마주본 날" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days We Faced"
           }
         }
       }
     },
-    "우리가 마주본 날": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Days we faced each other"
+    "우리가 마주본 날" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days we faced each other"
           }
         }
       }
     },
-    "%@에 처음 마주보고 %lld일째": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Day %2$lld since you first faced each other on %1$@"
+    "%@에 처음 마주보고 %lld일째" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day %2$lld since you first faced each other on %1$@"
           }
         }
       }
     },
-    "서로 마주보면 여기에 하트가 하나씩 생겨요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each time you face each other, a heart appears here"
+    "서로 마주보면 여기에 하트가 하나씩 생겨요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each time you face each other, a heart appears here"
           }
         }
       }
     },
-    "%lld일": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld day"
+    "%lld일" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
                 }
               },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld days"
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
                 }
               }
             }
@@ -1721,1010 +1721,1129 @@
         }
       }
     },
-    "두 번 탭하면 마주본 날에 더하거나 빼요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Double-tap to add or remove this day"
+    "두 번 탭하면 마주본 날에 더하거나 빼요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to add or remove this day"
           }
         }
       }
     },
-    "GLANCE_TITLE": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looking your way"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지금 당신을 보고 있어요"
-          }
-        }
-      }
-    },
-    "GLANCE_BODY": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is looking your way right now."
+    "GLANCE_TITLE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking your way"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@님이 지금 당신 쪽을 바라보고 있어요."
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 당신을 보고 있어요"
           }
         }
       }
     },
-    "나를 바라본 기록": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Who Looked My Way"
+    "GLANCE_BODY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is looking your way right now."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 지금 당신 쪽을 바라보고 있어요."
+          }
+        }
+      }
+    },
+    "나를 바라본 기록" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who Looked My Way"
+          }
+        }
+      }
+    },
+    "홈 화면 · 잠금 화면 위젯" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home & Lock Screen Widgets"
+          }
+        }
+      }
+    },
+    "여러 그룹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Than One Group"
+          }
+        }
+      }
+    },
+    "보고 있다고 알리기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let Them Know"
+          }
+        }
+      }
+    },
+    "그 사람이 언제 내 쪽을 바라봤는지 하나도 놓치지 않고 모아 봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every time they turned your way, kept in one place."
+          }
+        }
+      }
+    },
+    "그 사람 쪽을 향한 채 한 번 누르면, 지금 바라보고 있다고 알림이 가요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facing them, one tap sends a notification that you're looking their way."
+          }
+        }
+      }
+    },
+    "앱을 열지 않아도, 그 사람이 방금 나를 바라봤는지 알 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See if they just looked your way without opening the app."
+          }
+        }
+      }
+    },
+    "연인, 가족, 친구 그룹에 함께 들어가고 화면을 바꿔 가며 마주봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join your partner, family and friends, and switch between them."
+          }
         }
       }
     },
-    "홈 화면 · 잠금 화면 위젯": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home & Lock Screen Widgets"
+    "%@님이 나를 바라봤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ looked your way"
           }
         }
       }
     },
-    "여러 그룹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More Than One Group"
+    "지금 당신을 보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking your way"
           }
         }
       }
     },
-    "보고 있다고 알리기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Let Them Know"
+    "지수님이 지금 당신 쪽을 바라보고 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jisu is looking your way right now."
           }
         }
       }
     },
-    "그 사람이 언제 내 쪽을 바라봤는지 하나도 놓치지 않고 모아 봐요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every time they turned your way, kept in one place."
+    "지수 · 3분 전" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jisu · 3 min ago"
           }
         }
       }
     },
-    "그 사람 쪽을 향한 채 한 번 누르면, 지금 바라보고 있다고 알림이 가요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Facing them, one tap sends a notification that you're looking their way."
+    "지수" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jisu"
           }
         }
       }
     },
-    "앱을 열지 않아도, 그 사람이 방금 나를 바라봤는지 알 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See if they just looked your way without opening the app."
+    "엄마 · 아빠" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mom · Dad"
           }
         }
       }
     },
-    "연인, 가족, 친구 그룹에 함께 들어가고 화면을 바꿔 가며 마주봐요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join your partner, family and friends, and switch between them."
+    "민준 · 서연 · 하린" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minjun · Seoyeon · Harin"
           }
         }
       }
     },
-    "%@님이 나를 바라봤어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ looked your way"
+    "나를 바라본 순간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looked My Way"
           }
         }
       }
     },
-    "지금 당신을 보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looking your way"
+    "전에 나를 봤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ago, they looked at you"
           }
         }
       }
     },
-    "지수님이 지금 당신 쪽을 바라보고 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jisu is looking your way right now."
+    "아직 바라본 순간이 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No looks yet"
           }
         }
       }
     },
-    "지수 · 3분 전": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jisu · 3 min ago"
+    "그룹에 들어가면 여기에 보여요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Join a group to see it here"
           }
         }
       }
     },
-    "지수": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jisu"
+    "오늘 %lld번" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld today"
           }
         }
       }
     },
-    "엄마 · 아빠": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mom · Dad"
+    "그 사람이 나를 바라보면 여기에 보여요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When they look your way, it shows here"
           }
         }
       }
     },
-    "민준 · 서연 · 하린": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Minjun · Seoyeon · Harin"
+    "그 사람이 언제 내 쪽을 바라봤는지 보여 줘요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows when they last looked your way."
           }
         }
       }
     },
-    "나를 바라본 순간": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looked My Way"
+    "아직 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None yet"
           }
         }
       }
     },
-    "전에 나를 봤어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ago, they looked at you"
+    "Pro로 열기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock with Pro"
           }
         }
       }
     },
-    "아직 바라본 순간이 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No looks yet"
+    "서로나침반 Pro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PairCompass Pro"
           }
         }
       }
     },
-    "그룹에 들어가면 여기에 보여요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join a group to see it here"
+    "누군가 내 쪽을 바라보면 여기에 하나씩 쌓여요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each time someone looks your way, it's added here."
           }
         }
       }
     },
-    "오늘 %lld번": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld today"
+    "앱이나 위젯이 확인한 순간만 남아요. 이 기록은 이 폰에만 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only moments the app or widget saw are kept. This stays on this phone."
           }
         }
       }
     },
-    "그 사람이 나를 바라보면 여기에 보여요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When they look your way, it shows here"
+    "오늘 %lld번 나를 바라봤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looked your way %lld times today"
           }
         }
       }
     },
-    "그 사람이 언제 내 쪽을 바라봤는지 보여 줘요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows when they last looked your way."
+    "나를 바라본 순간들" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moments they looked your way"
           }
         }
       }
     },
-    "아직 없어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None yet"
+    "마지막으로 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last time %@"
           }
         }
       }
     },
-    "Pro로 열기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unlock with Pro"
+    "%lld번" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld times"
           }
         }
       }
     },
-    "서로나침반 Pro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PairCompass Pro"
+    "%@님이 바라봤어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ looked your way"
           }
         }
       }
     },
-    "누군가 내 쪽을 바라보면 여기에 하나씩 쌓여요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Each time someone looks your way, it's added here."
+    "%lld분 동안" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "for %lld min"
           }
         }
       }
     },
-    "앱이나 위젯이 확인한 순간만 남아요. 이 기록은 이 폰에만 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only moments the app or widget saw are kept. This stays on this phone."
+    "%@님에게 바라본 기록이 남았어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ will see you looked their way"
           }
         }
       }
     },
-    "오늘 %lld번 나를 바라봤어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looked your way %lld times today"
+    "알렸어요 · %lld초" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sent · %lld s"
           }
         }
       }
     },
-    "나를 바라본 순간들": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Moments they looked your way"
+    "그룹 바꾸기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch group"
           }
         }
       }
     },
-    "마지막으로 %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Last time %@"
+    "나를 바라본 기록을 열어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens who looked your way"
           }
         }
       }
     },
-    "%lld번": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld times"
+    "상대 폰에 지금 바라보고 있다는 알림을 보내요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifies them that you're looking their way now"
           }
         }
       }
     },
-    "%@님이 바라봤어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ looked your way"
+    "구독 관리" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Subscription"
           }
         }
       }
     },
-    "%lld분 동안": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "for %lld min"
+    "구매 복원" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
           }
         }
       }
     },
-    "%@님에게 바라본 기록이 남았어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ will see you looked their way"
+    "그룹 더하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a Group"
           }
         }
       }
     },
-    "알렸어요 · %lld초": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sent · %lld s"
+    "나침반과 마주보기, 마주본 날은 언제나 무료예요. 응원은 아무것도 잠그거나 열지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The compass, facing each other and your days together are always free. Tips don't lock or unlock anything."
           }
         }
       }
     },
-    "그룹 바꾸기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Switch group"
+    "나침반에는 고른 그룹이 보여요. 다른 그룹에도 내 방향은 계속 나눠요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The compass shows the group you pick. Your direction is still shared with your other groups."
           }
         }
       }
     },
-    "나를 바라본 기록을 열어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opens who looked your way"
+    "내 그룹" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My Groups"
           }
         }
       }
     },
-    "상대 폰에 지금 바라보고 있다는 알림을 보내요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Notifies them that you're looking their way now"
+    "내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location is removed from this group. You can rejoin with the same code. Your other groups stay as they are."
           }
         }
       }
     },
-    "구독 관리": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manage Subscription"
+    "체험을 끝낼까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "End the demo?"
           }
         }
       }
     },
-    "구매 복원": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Restore Purchases"
+    "이 그룹에서 나갈까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave this group?"
           }
         }
       }
     },
-    "그룹 더하기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add a Group"
+    "닫기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close"
           }
         }
       }
     },
-    "나침반과 마주보기, 마주본 날은 언제나 무료예요. 응원은 아무것도 잠그거나 열지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The compass, facing each other and your days together are always free. Tips don't lock or unlock anything."
+    "사용 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Active"
           }
         }
       }
     },
-    "나침반에는 고른 그룹이 보여요. 다른 그룹에도 내 방향은 계속 나눠요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The compass shows the group you pick. Your direction is still shared with your other groups."
+    "확인" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
     },
-    "내 그룹": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "My Groups"
+    "구매를 복원했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchases restored."
           }
         }
       }
     },
-    "내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your location is removed from this group. You can rejoin with the same code. Your other groups stay as they are."
+    "복원할 구매가 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No purchases to restore."
           }
         }
       }
     },
-    "체험을 끝낼까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "End the demo?"
+    "나를 바라본 순간 위젯" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looked-My-Way Widget"
           }
         }
       }
     },
-    "이 그룹에서 나갈까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leave this group?"
+    "그 사람이 방금 내 쪽을 봤는지 홈 화면에서 바로 알 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See on your Home Screen if they just looked your way."
           }
         }
       }
     },
-    "닫기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Close"
+    "초대 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Invite"
           }
         }
       }
     },
-    "사용 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Active"
+    "이미지" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
           }
         }
       }
     },
-    "확인": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
+    "글" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
           }
         }
       }
     },
-    "구매를 복원했어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Purchases restored."
+    "동영상" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video"
           }
         }
       }
     },
-    "복원할 구매가 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No purchases to restore."
+    "보낼 모양" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
           }
         }
       }
     },
-    "나를 바라본 순간 위젯": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Looked-My-Way Widget"
+    "보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
           }
         }
       }
     },
-    "그 사람이 방금 내 쪽을 봤는지 홈 화면에서 바로 알 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See on your Home Screen if they just looked your way."
+    "서로나침반 초대" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PairCompass Invite"
           }
         }
       }
     },
-    "초대 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send Invite"
+    "동영상을 만들지 못했어요. 이미지나 글로 보내 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't make the video. Send an image or text instead."
           }
         }
       }
     },
-    "이미지": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Image"
+    "동영상 만드는 중" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Making the video"
           }
         }
       }
     },
-    "글": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Text"
+    "우리 서로 마주봐요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let's face each other"
           }
         }
       }
     },
-    "동영상": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Video"
+    "서로나침반에서 이 코드를 입력해 주세요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter this code in PairCompass"
           }
         }
       }
     },
-    "보낼 모양": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Format"
+    "서로나침반" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PairCompass"
           }
         }
       }
     },
-    "보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send"
+    "%@ 그룹을 만든 사람이 나를 내보냈어요. 내 위치는 그 그룹에서 지워졌어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The creator of %@ removed you. Your location was deleted from that group."
           }
         }
       }
     },
-    "서로나침반 초대": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PairCompass Invite"
+    "%@님에게 신호 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a signal to %@"
           }
         }
       }
     },
-    "동영상을 만들지 못했어요. 이미지나 글로 보내 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't make the video. Send an image or text instead."
+    "%@님을 내보낼까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove %@ from the group?"
           }
         }
       }
     },
-    "동영상 만드는 중": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Making the video"
+    "그룹에서 내보내졌어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You were removed from a group"
           }
         }
       }
     },
-    "우리 서로 마주봐요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Let's face each other"
+    "그룹을 만든 사람은 멤버를 왼쪽으로 밀어 내보낼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As the group's creator, swipe a member left to remove them."
           }
         }
       }
     },
-    "서로나침반에서 이 코드를 입력해 주세요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter this code in PairCompass"
+    "내보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
           }
         }
       }
     },
-    "서로나침반": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PairCompass"
+    "눌러서 신호 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to send a signal"
           }
         }
       }
     },
-    "%@ 그룹을 만든 사람이 나를 내보냈어요. 내 위치는 그 그룹에서 지워졌어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The creator of %@ removed you. Your location was deleted from that group."
+    "방장" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Owner"
           }
         }
       }
     },
-    "%@님에게 신호 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send a signal to %@"
+    "상대 폰이 진동하고 화면에 빛이 날아가요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Their phone buzzes and a light flies across their screen"
           }
         }
       }
     },
-    "%@님을 내보낼까요?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove %@ from the group?"
+    "이 그룹에서 세 번 내보내져서 다시 들어갈 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You were removed from this group three times, so you can't join it again."
           }
         }
       }
     },
-    "그룹에서 내보내졌어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You were removed from a group"
+    "이번이 세 번째예요. 이 그룹에 다시 들어올 수 없게 돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the third time. They won't be able to join this group again."
           }
         }
       }
     },
-    "그룹을 만든 사람은 멤버를 왼쪽으로 밀어 내보낼 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "As the group's creator, swipe a member left to remove them."
+    "코드로 다시 들어올 수 있어요. 세 번 내보내면 다시 들어올 수 없어요. 이번이 %lld번째예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They can come back with the code. After three removals they can't. This is removal %lld."
           }
         }
       }
     },
-    "내보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove"
+    "그룹 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group name"
           }
         }
       }
     },
-    "눌러서 신호 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to send a signal"
+    "그룹 이름과 코드" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group name and code"
           }
         }
       }
     },
-    "방장": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Owner"
+    "이름은 이 폰에서만 보여요. 최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name shows only on this phone. Up to 4 people can join. After a new code, the old one stops working."
           }
         }
       }
     },
-    "상대 폰이 진동하고 화면에 빛이 날아가요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Their phone buzzes and a light flies across their screen"
+    "서로나침반 Pro를 준비하고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PairCompass Pro is on its way"
           }
         }
       }
     },
-    "이 그룹에서 세 번 내보내져서 다시 들어갈 수 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You were removed from this group three times, so you can't join it again."
+    "곧 열려요. 지금 쓰는 기능은 그대로 무료예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It opens soon. Everything you use now stays free."
           }
         }
       }
     },
-    "이번이 세 번째예요. 이 그룹에 다시 들어올 수 없게 돼요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This is the third time. They won't be able to join this group again."
+    "%@님까지 %@, 아주 가까이 있어요. 대략 %@ 쪽이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ is %2$@ away, very close. Roughly to the %3$@."
           }
         }
       }
     },
-    "코드로 다시 들어올 수 있어요. 세 번 내보내면 다시 들어올 수 없어요. 이번이 %lld번째예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "They can come back with the code. After three removals they can't. This is removal %lld."
+    "가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You're close, so roughly facing is enough"
           }
         }
       }
     },
-    "그룹 이름": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group name"
+    "%@ 그룹의 %@님이 당신 쪽을 보고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ in %1$@ is looking your way"
           }
         }
       }
     },
-    "그룹 이름과 코드": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Group name and code"
+    "보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View"
           }
         }
       }
     },
-    "이름은 이 폰에서만 보여요. 최대 4명까지 들어올 수 있어요. 코드를 바꾸면 이전 코드로는 들어올 수 없어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The name shows only on this phone. Up to 4 people can join. After a new code, the old one stops working."
+    "서로나침반을 최신 버전으로 업데이트해 주세요. 그래야 그룹에서 멤버 이름이 서로 바뀌어 보이지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please update PairCompass to the latest version so member names in our group don't get mixed up."
           }
         }
       }
     },
-    "서로나침반 Pro를 준비하고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "PairCompass Pro is on its way"
+    "업데이트가 필요한 사람이 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone needs to update"
           }
         }
       }
     },
-    "곧 열려요. 지금 쓰는 기능은 그대로 무료예요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "It opens soon. Everything you use now stays free."
+    "업데이트 링크 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send update link"
           }
         }
       }
     },
-    "%@님까지 %@, 아주 가까이 있어요. 대략 %@ 쪽이에요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@ is %2$@ away, very close. Roughly to the %3$@."
+    "나중에" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
           }
         }
       }
     },
-    "가까워서 대충 그쪽을 봐도 마주본 걸로 쳐요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're close, so roughly facing is enough"
+    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요. 업데이트해 달라고 알려 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is using an older version of PairCompass, which can mix up member names. Ask them to update."
           }
         }
       }
     },
-    "%@ 그룹의 %@님이 당신 쪽을 보고 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%2$@ in %1$@ is looking your way"
+    "다른 자리로 옮겼어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You moved to another seat"
           }
         }
       }
     },
-    "보기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "View"
+    "%@ 그룹에서 다른 사람이 내 자리에 들어와서, 비어 있는 자리로 옮겼어요. 내 이름은 그대로고 화살표 색만 바뀌어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Someone took your seat in %@, so you moved to a free one. Your name stays the same; only your arrow color changes."
           }
         }
       }
     },
-    "서로나침반을 최신 버전으로 업데이트해 주세요. 그래야 그룹에서 멤버 이름이 서로 바뀌어 보이지 않아요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please update PairCompass to the latest version so member names in our group don't get mixed up."
+    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is using an older version of PairCompass, which can mix up member names."
           }
         }
       }
     },
-    "업데이트가 필요한 사람이 있어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Someone needs to update"
+    "업데이트가 필요해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update needed"
           }
         }
       }
     },
-    "업데이트 링크 보내기": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send update link"
+    "시간" : {
+      "comment" : "Reminder time picker label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간"
+          }
         }
       }
     },
-    "나중에": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Later"
+    "알림이 꺼져 있어요. 설정에서 켜 주세요." : {
+      "comment" : "Shown when notification permission was denied; tapping opens the Settings app",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off. Turn them on in Settings."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어요. 설정에서 켜 주세요."
           }
         }
       }
     },
-    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요. 업데이트해 달라고 알려 주세요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is using an older version of PairCompass, which can mix up member names. Ask them to update."
+    "마주볼 시간 알림" : {
+      "comment" : "Settings toggle: daily reminder to face each other",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Face-to-face time reminder"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마주볼 시간 알림"
+          }
         }
       }
     },
-    "다른 자리로 옮겼어요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You moved to another seat"
+    "서로 같은 시간으로 맞춰 두면 함께 알림을 받아요." : {
+      "comment" : "Footer under the reminder toggle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set the same time on both phones and you’ll both get the reminder together."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서로 같은 시간으로 맞춰 두면 함께 알림을 받아요."
           }
         }
       }
     },
-    "%@ 그룹에서 다른 사람이 내 자리에 들어와서, 비어 있는 자리로 옮겼어요. 내 이름은 그대로고 화살표 색만 바뀌어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Someone took your seat in %@, so you moved to a free one. Your name stays the same; only your arrow color changes."
+    "마주볼 시간이에요" : {
+      "comment" : "Notification title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to face each other"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마주볼 시간이에요"
+          }
         }
       }
     },
-    "%@님은 예전 버전의 서로나침반을 쓰고 있어요. 예전 버전에서는 멤버 이름이 서로 바뀌어 보일 수 있어요.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ is using an older version of PairCompass, which can mix up member names."
+    "앱을 열고 서로 마주봐요." : {
+      "comment" : "Notification body with no names",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the app and turn toward each other."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱을 열고 서로 마주봐요."
+          }
         }
       }
     },
-    "업데이트가 필요해요": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Update needed"
+    "%@님과 서로 마주봐요." : {
+      "comment" : "Notification body; %@ is a list of names",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn toward %@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님과 서로 마주봐요."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

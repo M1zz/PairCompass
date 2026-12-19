@@ -57,7 +57,7 @@ enum PairCompassSpec: LeeoAppSpec {
         .init(id: "profile.photo", status: .planned,
               title: String(localized: "프로필 사진"),
               detail: String(localized: "화살표가 가리키는 쪽에 그 사람 사진이 보여요.")),
-        .init(id: "reminder.daily", status: .planned,
+        .init(id: "reminder.daily", status: .building,
               title: String(localized: "약속 시간 알림"),
               detail: String(localized: "매일 정한 시간에 마주보자고 알려 줘요.")),
         .init(id: "widget.home", status: .planned,
