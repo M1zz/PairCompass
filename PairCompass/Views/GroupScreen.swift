@@ -358,7 +358,7 @@ struct GroupScreen: View {
                     run { await model.leaveGroup() }
                 }
             } else {
-                TextField(model.currentMembership?.defaultTitle ?? "",
+                TextField(model.currentMembership?.defaultTitle ?? model.groupTitle,
                           text: Binding(get: { model.groupName }, set: { model.groupName = $0 }))
                     .submitLabel(.done)
                     .accessibilityLabel("그룹 이름")
