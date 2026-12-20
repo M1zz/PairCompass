@@ -194,6 +194,11 @@ extension BeaconSnapshot {
     static func fetchGroupState(code: String, from database: CKDatabase) async throws -> GroupState {
         let results = try await database.records(for: recordIDs(groupCode: code))
         let records = results.values.compactMap { try? $0.get() }
+        // Nothing read is only "nobody here" when every seat is really absent:
+        // a seat that failed to load must not look like a code no one uses.
+        if records.isEmpty {
+            for case .failure(let error) in results.values where (error as? CKError)?.code != .unknownItem { throw error }
+        }
         return GroupState(beacons: records.compactMap(BeaconSnapshot.init(record:)).sorted { $0.slot < $1.slot },
                           claims: records.compactMap(SeatClaim.init(record:)).sorted { $0.slot < $1.slot })
     }

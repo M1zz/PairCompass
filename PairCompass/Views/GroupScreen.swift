@@ -147,7 +147,9 @@ struct GroupScreen: View {
                 }
             } message: {
                 if !model.isDemoGroup {
-                    Text("내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.")
+                    Text(model.isAloneInGroup
+                         ? "내 위치가 지워지고 이 코드는 더 쓸 수 없어요. 다른 그룹은 그대로예요."
+                         : "내 위치가 이 그룹에서 지워져요. 같은 코드로 다시 들어올 수 있어요. 다른 그룹은 그대로예요.")
                 }
             }
             .confirmationDialog(kickTarget.map { String(localized: "\($0.name)님을 내보낼까요?") } ?? "",

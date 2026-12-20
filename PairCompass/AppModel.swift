@@ -16,7 +16,8 @@ final class AppModel {
     let location = LocationService()
     let push = PushService.shared
     /// Built on first use, so the demo never touches CloudKit at all.
-    @ObservationIgnored private lazy var cloudKit = CloudKitSyncService()
+    /// Internal so a test can stand in for the server.
+    @ObservationIgnored lazy var cloudKit: BeaconSyncService = CloudKitSyncService()
     /// Internal, not private, so the core-feature test can pin the partner.
     let demo = DemoSyncService()
     private let history = FacingHistory()
@@ -230,7 +231,7 @@ final class AppModel {
 
     // MARK: - Private
 
-    private let defaults = UserDefaults.standard
+    private let defaults: UserDefaults
     private var loop: Task<Void, Never>?
     private var lastPublishAt: Date?
     private var lastPublishedCoordinate: CLLocationCoordinate2D?
@@ -286,14 +287,15 @@ final class AppModel {
         set { defaults.set(newValue, forKey: Key.lastFacingAt) }
     }
 
-    init() {
-        let defaults = UserDefaults.standard
+    /// A test brings its own store, so it never mixes into the person's groups.
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
         displayName = defaults.string(forKey: Key.displayName) ?? ""
         memberID = defaults.string(forKey: Key.memberID) ?? UUID().uuidString
         let code = defaults.string(forKey: Key.groupCode) ?? ""
         let slot = defaults.integer(forKey: Key.mySlot)
         let wasDemo = defaults.bool(forKey: Key.demoMode)
-        groupCode = code
+        groupCode = wasDemo ? DemoSyncService.groupCode : code
         mySlot = slot
         isSharing = defaults.object(forKey: Key.isSharing) as? Bool ?? true
         isDemoMode = wasDemo
@@ -434,6 +436,18 @@ final class AppModel {
     var myColor: Color { GroupSlot.color(for: mySlot) }
 
     var formattedGroupCode: String { PairingCode.formatted(groupCode) }
+
+    /// What the compass calls the group on screen. The demo's code is not a
+    /// real one, so it says what is going on instead of showing it.
+    var groupTitle: String {
+        if isDemoGroup {
+            return isScreenshotScene ? DemoSyncService.partnerName : String(localized: "체험 중이에요")
+        }
+        return currentMembership?.title ?? formattedGroupCode
+    }
+
+    /// Nobody else has been here: once I leave, the code leads nowhere.
+    var isAloneInGroup: Bool { others.isEmpty && knownMembers.isEmpty }
 
     var myName: String {
         displayName.isEmpty ? String(localized: "친구") : displayName
@@ -693,6 +707,9 @@ final class AppModel {
         leaveDemoIfNeeded()
         let code = PairingCode.generate()
         activate(Membership(code: code, slot: 1, joinedAt: Date()))
+        // The seat goes up before any position does: until it is there, the
+        // person I send the code to would be told there is no such group.
+        _ = await holdSeat(in: code)
         await refreshNow()
         await offerPokes()
     }
@@ -709,6 +726,11 @@ final class AppModel {
         syncStatus = .working
         do {
             let state = try await service.fetchGroupState(code: sanitized)
+            // Nobody has ever sat there: a mistyped code, not a group to found.
+            guard !state.claims.isEmpty else {
+                syncStatus = .failed(String(localized: "이 코드의 그룹을 찾지 못했어요. 코드를 다시 확인해 주세요. 맞는 코드라면, 보낸 사람이 앱을 연 뒤에 다시 들어가 보세요."))
+                return
+            }
             let existing = state.beacons
             let account = await myAccount()
             let owner = existing.map(\.slot).min() ?? 0

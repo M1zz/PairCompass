@@ -10,8 +10,9 @@ import Foundation
 @MainActor
 final class DemoSyncService: BeaconSyncService {
 
-    /// The code the one-tap demo joins. Only uses `PairingCode.alphabet`.
-    static let groupCode = "TESTMATE"
+    /// The code the one-tap demo joins. Only store screenshots ever show it, so
+    /// it looks like any other. Only uses `PairingCode.alphabet`.
+    static let groupCode = "H7KM4QWP"
     static let partnerID = "demo-partner"
 
     static var partnerName: String { String(localized: "지훈") }

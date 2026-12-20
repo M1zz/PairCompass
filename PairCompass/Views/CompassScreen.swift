@@ -459,7 +459,7 @@ struct CompassScreen: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "person.2.fill").font(.caption)
-                Text(model.currentMembership?.title ?? model.formattedGroupCode)
+                Text(model.groupTitle)
                     .lineLimit(2).minimumScaleFactor(0.7)
                 Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.semibold))
             }
@@ -685,7 +685,7 @@ struct CompassScreen: View {
             if model.memberships.count > 1, !model.isDemoGroup {
                 groupSwitcher
             } else {
-                Text(model.currentMembership?.title ?? model.formattedGroupCode)
+                Text(model.groupTitle)
                     .font(.subheadline.weight(.semibold))
                     .lineLimit(2).minimumScaleFactor(0.7)
                     .padding(.leading, 4)

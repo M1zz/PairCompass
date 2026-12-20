@@ -2843,6 +2843,26 @@
           }
         }
       }
+    },
+    "이 코드의 그룹을 찾지 못했어요. 코드를 다시 확인해 주세요. 맞는 코드라면, 보낸 사람이 앱을 연 뒤에 다시 들어가 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No group has this code. Check it and try again. If it's right, ask the person who sent it to open the app first."
+          }
+        }
+      }
+    },
+    "내 위치가 지워지고 이 코드는 더 쓸 수 없어요. 다른 그룹은 그대로예요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your location is removed and this code stops working. Your other groups stay as they are."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
