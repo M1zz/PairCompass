@@ -1,3 +1,19 @@
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+둘이 정한 시각에 마주 보자고 함께 알려 드려요
+서로 마주 보는 동안 하늘에 오로라가 떠요
+없는 코드를 넣으면 왜 안 되는지 알려 드려요
+새 코드를 만들기 전에 먼저 물어봐요
+
+### App Store (en)
+
+A shared reminder at the time you both picked
+An aurora fills the sky while you face each other
+Wrong codes now tell you what went wrong
+We ask first before replacing your code
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어, ko)
