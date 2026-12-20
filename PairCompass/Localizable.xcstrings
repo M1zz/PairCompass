@@ -2863,6 +2863,46 @@
           }
         }
       }
+    },
+    "코드를 새로 만들까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a new code?"
+          }
+        }
+      }
+    },
+    "새 코드 만들기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make New Code"
+          }
+        }
+      }
+    },
+    "지금 코드는 더 쓸 수 없어요. 이미 보냈다면 새 코드를 다시 보내 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current code will stop working. If you've already sent it, send the new one."
+          }
+        }
+      }
+    },
+    "지금 코드로 이어진 사람과 연결이 끊겨요. 다시 마주보려면 새 코드를 보내 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You'll be disconnected from everyone on the current code. Send them the new code to face each other again."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

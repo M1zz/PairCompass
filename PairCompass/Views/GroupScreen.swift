@@ -8,6 +8,8 @@ struct GroupScreen: View {
     @State private var joinCode = ""
     @State private var isWorking = false
     @State private var confirmLeave = false
+    /// 코드를 바꾸면 이어진 사람이 끊기므로 먼저 묻는다
+    @State private var confirmNewCode = false
     /// The member the owner is about to send out.
     @State private var kickTarget: AppModel.Member?
     @FocusState private var isCodeFocused: Bool
@@ -373,9 +375,17 @@ struct GroupScreen: View {
                     .buttonStyle(.borderless)
                     .accessibilityLabel("코드 보내기")
                 }
-                Button("코드 새로 만들기") {
-                    run { await model.regenerateGroupCode() }
-                }
+                Button("코드 새로 만들기") { confirmNewCode = true }
+                    .confirmationDialog("코드를 새로 만들까요?",
+                                        isPresented: $confirmNewCode, titleVisibility: .visible) {
+                        Button("새 코드 만들기", role: .destructive) {
+                            run { await model.regenerateGroupCode() }
+                        }
+                    } message: {
+                        Text(model.isAloneInGroup
+                             ? "지금 코드는 더 쓸 수 없어요. 이미 보냈다면 새 코드를 다시 보내 주세요."
+                             : "지금 코드로 이어진 사람과 연결이 끊겨요. 다시 마주보려면 새 코드를 보내 주세요.")
+                    }
                 Button("그룹 나가기", role: .destructive) { confirmLeave = true }
             }
         } header: {
