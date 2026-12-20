@@ -842,6 +842,10 @@ struct CompassScreen: View {
                                 }
                             }
                             .transition(.opacity)
+                        // 마주 본 동안 하늘에 오로라가 일렁인다 (LeeoKit 효과).
+                        Color.clear
+                            .leeoAurora(level: .subtle)
+                            .transition(.opacity)
                     }
                 } else {
                     GeometryReader { proxy in
