@@ -507,6 +507,24 @@ final class AppModel {
 
     static let appStoreLink = "https://apps.apple.com/app/id6808478977"
 
+    /// 앱 없이 열리는 초대 링크 — 받은 사람은 앱 클립에서 내 쪽 화살표를 본다 (→ ClipInvite.swift).
+    var clipInvite: ClipInvite? {
+        isDemoGroup ? nil : ClipInvite(code: groupCode, slot: mySlot, name: displayName)
+    }
+
+    /// 초대 링크로 왔는데 Pro 가 있어야 들어갈 수 있는 코드 — 그룹 탭이 이어받는다.
+    var invitedCode: String?
+
+    /// 초대 링크(앱이 깔려 있을 때) · 앱 클립이 넘긴 초대: 그 그룹으로 바로 들어간다.
+    /// 다른 그룹에 이미 있고 Pro 가 없으면 그룹 탭에서 마저 하도록 남겨 둔다.
+    func open(_ invite: ClipInvite, hasPro: Bool) async {
+        if memberships.contains(where: { $0.code == invite.code }) || !needsProForAnotherGroup || hasPro {
+            await joinGroup(code: invite.code)
+        } else {
+            invitedCode = invite.code
+        }
+    }
+
     var shareMessage: String {
         String(localized: """
         서로나침반에서 우리 서로 마주봐요.

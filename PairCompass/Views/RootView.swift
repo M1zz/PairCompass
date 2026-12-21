@@ -1,7 +1,9 @@
+import LeeoKit
 import SwiftUI
 
 struct RootView: View {
     @Environment(AppModel.self) private var model
+    @EnvironmentObject private var pro: LeeoStore
     @State private var selection = Tab.compass
 
     enum Tab: Hashable {
@@ -30,6 +32,11 @@ struct RootView: View {
             selection = .compass
             model.widgetLink = WidgetLink(url: url)
         }
+        // 초대 링크 — 앱이 깔려 있으면 앱 클립 대신 여기로 온다 (→ ClipInvite.swift).
+        .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { open(ClipInvite(url: $0.webpageURL)) }
+        .onChange(of: model.invitedCode) { _, code in
+            if code != nil { selection = .group }
+        }
         .alert("그룹에서 내보내졌어요",
                isPresented: Binding(get: { model.kickedNotice != nil },
                                     set: { if !$0 { model.kickedNotice = nil } })) {
@@ -55,12 +62,21 @@ struct RootView: View {
         .task {
             if model.screenshotOpensGroupTab { selection = .group }
             model.start()
+            // 앱 클립에서 본 초대 — 앱을 받아 처음 열면 그 코드로 바로 들어간다.
+            open(ClipInvite.takeFromClip())
         }
+    }
+
+    private func open(_ invite: ClipInvite?) {
+        guard let invite else { return }
+        selection = .compass
+        Task { await model.open(invite, hasPro: pro.hasPro) }
     }
 }
 
 #Preview {
     RootView()
         .environment(AppModel())
+        .environmentObject(ProAccess.makeStore())
         .preferredColorScheme(.dark)
 }

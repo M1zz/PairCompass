@@ -1,0 +1,227 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "%@님이 마주보자고 해요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@님이 마주보자고 해요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wants to face you"
+          }
+        }
+      }
+    },
+    "마주보자는 초대가 왔어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마주보자는 초대가 왔어요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're invited to face each other"
+          }
+        }
+      }
+    },
+    "받은 링크를 열면 그 사람이 있는 쪽을 가리켜요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "받은 링크를 열면 그 사람이 있는 쪽을 가리켜요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the link you got and the arrow points their way"
+          }
+        }
+      }
+    },
+    "아직 위치를 나누고 있지 않아요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아직 위치를 나누고 있지 않아요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They aren't sharing a location yet"
+          }
+        }
+      }
+    },
+    "찾는 중이에요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "찾는 중이에요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding them"
+          }
+        }
+      }
+    },
+    "위치를 허용하면 그 사람 쪽을 가리켜요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위치를 허용하면 그 사람 쪽을 가리켜요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow location to see which way they are"
+          }
+        }
+      }
+    },
+    "내 위치를 찾는 중이에요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 위치를 찾는 중이에요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding where you are"
+          }
+        }
+      }
+    },
+    "%@ 떨어져 있어요 · 위가 북쪽": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 떨어져 있어요 · 위가 북쪽"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ away · north is up"
+          }
+        }
+      }
+    },
+    "%@ 떨어져 있어요": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 떨어져 있어요"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ away"
+          }
+        }
+      }
+    },
+    "초대 코드": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "초대 코드"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite code"
+          }
+        }
+      }
+    },
+    "앱을 받으면 이 코드로 바로 이어져요. 그때부터 서로의 쪽을 함께 가리켜요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱을 받으면 이 코드로 바로 이어져요. 그때부터 서로의 쪽을 함께 가리켜요."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get the app and this code connects you right away. From then on, you both point toward each other."
+          }
+        }
+      }
+    },
+    "앱 받고 바로 이어지기": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 받고 바로 이어지기"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get the App and Connect"
+          }
+        }
+      }
+    },
+    "지금은 찾을 수 없어요. 잠시 뒤 다시 찾아볼게요.": {
+      "extractionState": "manual",
+      "localizations": {
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 찾을 수 없어요. 잠시 뒤 다시 찾아볼게요."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach them right now. Trying again shortly."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -132,6 +132,13 @@ struct GroupScreen: View {
             .proPaywall($paywall, store: pro)
             .sheet(isPresented: $showsInvite) { InviteShareSheet() }
             .sheet(isPresented: $showsAddGroup) { addGroupSheet }
+            // 초대 링크로 왔지만 다른 그룹에 이미 있어 Pro 가 필요할 때: 코드를 채워 둔다.
+            .onChange(of: model.invitedCode, initial: true) { _, code in
+                guard let code else { return }
+                model.invitedCode = nil
+                joinCode = code
+                if pro.hasPro { showsAddGroup = true } else { paywall = .moreGroups }
+            }
             .sheet(isPresented: $showsGiftSupport) {
                 NavigationStack {
                     LeeoFeedbackView<PairCompassSpec>(initialType: .bug, extraInfo: pro.gifts.flatMap(\.supportLines))

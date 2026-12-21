@@ -1,30 +1,33 @@
 import AVFoundation
 import SwiftUI
 
-/// "코드 보내기": the same invitation as a picture, plain text or a short clip.
-/// Every form carries the code and the App Store link.
+/// "코드 보내기": the same invitation as a link, a picture, plain text or a short clip.
+/// The link opens without the app (App Clip, → ClipInvite.swift); the others carry
+/// the code and the App Store link.
 struct InviteShareSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    /// `-InviteKind text|video` starts on that tab, for a screenshot.
+    /// `-InviteKind image|text|video` starts on that tab, for a screenshot.
     @State private var kind = Kind(launchArgument: UserDefaults.standard.string(forKey: "InviteKind"))
     @State private var video: URL?
     @State private var videoFailed = false
 
     enum Kind: CaseIterable, Identifiable {
-        case image, text, video
+        case link, image, text, video
         var id: Self { self }
 
         init(launchArgument: String?) {
             switch launchArgument {
+            case "image": self = .image
             case "text": self = .text
             case "video": self = .video
-            default: self = .image
+            default: self = .link
             }
         }
 
         var title: LocalizedStringKey {
             switch self {
+            case .link: "링크"
             case .image: "이미지"
             case .text: "글"
             case .video: "동영상"
@@ -34,11 +37,14 @@ struct InviteShareSheet: View {
 
     private var code: String { model.formattedGroupCode }
 
+    /// The link needs a real group: the demo's code leads nowhere.
+    private var kinds: [Kind] { Kind.allCases.filter { $0 != .link || model.clipInvite != nil } }
+
     var body: some View {
         NavigationStack {
             VStack(spacing: 24) {
                 Picker("보낼 모양", selection: $kind) {
-                    ForEach(Kind.allCases) { Text($0.title).tag($0) }
+                    ForEach(kinds) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
 
@@ -55,6 +61,7 @@ struct InviteShareSheet: View {
                     Button("닫기") { dismiss() }
                 }
             }
+            .onAppear { if !kinds.contains(kind) { kind = .image } }
             .task(id: kind) {
                 guard kind == .video, video == nil else { return }
                 do { video = try await InviteVideo.make(code: code) } catch { videoFailed = true }
@@ -65,6 +72,18 @@ struct InviteShareSheet: View {
     @ViewBuilder
     private var preview: some View {
         switch kind {
+        case .link:
+            VStack(spacing: 16) {
+                Image(systemName: "location.north.fill")
+                    .font(.system(size: 62))
+                    .foregroundStyle(.orange)
+                Text("링크를 누르면 앱을 받지 않아도 바로 내 쪽을 가리키는 화살표가 보여요. 앱을 받으면 이 그룹으로 바로 들어와요.")
+                    .font(.body)
+                    .multilineTextAlignment(.center)
+            }
+            .padding(24)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 18).fill(.white.opacity(0.08)))
         case .text:
             Text(model.shareMessage)
                 .font(.body)
@@ -93,6 +112,10 @@ struct InviteShareSheet: View {
     @ViewBuilder
     private var shareButton: some View {
         switch kind {
+        case .link:
+            if let invite = model.clipInvite {
+                ShareLink(item: invite.url, message: Text("서로나침반에서 우리 서로 마주봐요.")) { shareLabel }
+            }
         case .text:
             ShareLink(item: model.shareMessage) { shareLabel }
         case .image:
