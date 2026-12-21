@@ -319,6 +319,8 @@ struct GroupScreen: View {
                     Label("구독 관리", systemImage: "calendar.badge.clock")
                 }
             }
+            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
+            LeeoMemberCardRow<PairCompassSpec>()
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<PairCompassSpec>(tipJar: tipJar)
             }
