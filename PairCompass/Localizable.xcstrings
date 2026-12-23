@@ -2953,6 +2953,23 @@
           }
         }
       }
+    },
+    "그곳은 지금 %@" : {
+      "comment" : "Compass: the local time where the other person is. %@ = time",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s %@ there"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그곳은 지금 %@"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

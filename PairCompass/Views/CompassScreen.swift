@@ -376,6 +376,10 @@ struct CompassScreen: View {
                     Text(Geo.formattedDistance(distance))
                         .font(.system(.title, design: .rounded).weight(.semibold))
                         .monospacedDigit()
+                    if distance > PartnerClock.minimumDistance {
+                        PartnerClockLine(coordinate: member.snapshot.coordinate)
+                            .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+                    }
                 }
 
                 if model.isMutual, let since = model.mutualSince {
