@@ -25,3 +25,5 @@ xcuserdata/
 # CocoaPods / Carthage (unused, but harmless to guard)
 Pods/
 Carthage/Build/
+__pycache__/
+*.xcresult

@@ -25,7 +25,7 @@
 - [ ] `Geo` · `FacingHistory` 단위 테스트 타겟 추가 (지금 predeploy 는 빌드만 본다)
 
 ## 심사 (2026-12-02 리젝 2.1 Information Needed)
-- [x] 답변 문구 작성 (APP_REVIEW_REPLY.md), APPSTORE.md 심사 메모 갱신
+- [x] 답변 문구 작성 (notes/APP_REVIEW_REPLY.md), APPSTORE.md 심사 메모 갱신
 - [x] 화면 녹화: 시뮬레이터 + -AutoDemo (실기기 녹화는 다음에 다시 요구되면)
 - [x] App Store Connect 심사 메모(Notes) 칸 갱신
 - [x] CloudKit 스키마 Production 확인 (Development와 차이 0건, 배포할 것 없음)
