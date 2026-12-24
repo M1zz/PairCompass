@@ -6,6 +6,8 @@ struct GroupScreen: View {
 
     @Environment(AppModel.self) private var model
     @State private var joinCode = ""
+    /// "앱을 더 좋게 만들 기록 보내기" — off until the person turns it on.
+    @AppStorage(LeeoImprovementData.key) private var sendsImprovementData = false
     @State private var isWorking = false
     @State private var confirmLeave = false
     /// 코드를 바꾸면 이어진 사람이 끊기므로 먼저 묻는다
@@ -104,7 +106,9 @@ struct GroupScreen: View {
                 // 의견 보내기 · 리뷰 · Siri와 단축어 · 정책 링크 · 버전 — every app of mine
                 // keeps these in the same place, so LeeoKit draws them.
                 Section {
-                    LeeoSupportSection<PairCompassSpec>()
+                    // LeeoKit's data screen says the daily "opened" mark is always sent.
+                    // Not true here, so its row is off and the switch sits below, in our words.
+                    LeeoSupportSection<PairCompassSpec>(showDataPromise: false)
                     LeeoShareAppLink<PairCompassSpec>()
                     NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
                 } header: {
@@ -120,6 +124,13 @@ struct GroupScreen: View {
                 }
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+
+                // Consent first: off until the person turns it on (→ PairCompassApp.init).
+                Section {
+                    Toggle("앱을 더 좋게 만들 기록 보내기", isOn: $sendsImprovementData)
+                } footer: {
+                    Text("켜면 앱을 연 날, 앱 버전 · 기기 종류 · 언어, 앱이 멈추거나 오류가 났을 때의 기록을 개발자에게 보내요. 위치 · 이름 · 그룹은 들어가지 않고 누가 보냈는지도 알 수 없어요. 꺼 두면 아무것도 보내지 않아요.")
+                }
 
                 if case .failed(let message) = model.syncStatus {
                     Section {

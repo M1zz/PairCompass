@@ -52,6 +52,15 @@ enum PairCompassSpec: LeeoAppSpec {
                                        term: .year)],
             tipJar: LeeoTipJarConfig(productIDs: ProAccess.tipProductIDs)))
 
+    /// Usage events go to the hub — but only while the person has the switch on
+    /// (`LeeoImprovementData`, off until they turn it on in this app).
+    static let analytics: any LeeoAnalytics = LeeoUsageAnalytics(spec: PairCompassSpec.self)
+
+    /// LeeoKit sends the daily "opened" mark whatever the switch says. Here consent
+    /// comes first, so it follows the switch too. Read once at launch: turning the
+    /// switch on starts the count from the next launch.
+    static var sendsDailyAppOpen: Bool { LeeoImprovementData.isOn }
+
     /// 그룹 탭 ▸ 앞으로 만들 기능. An `id` is never changed once given.
     static var roadmap: [LeeoRoadmapItem] {[
         .init(id: "invite.clip", status: .building,

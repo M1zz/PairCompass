@@ -28,9 +28,14 @@ struct PairCompassApp: App {
     @StateObject private var pro = ProAccess.makeStore()
     @Environment(\.scenePhase) private var scenePhase
 
-    /// Crash reports stay off: the privacy policy promises no analytics, and
-    /// with no analytics sink in the Spec no usage numbers leave the phone either.
-    init() { LeeoKit.bootstrap(PairCompassSpec.self, diagnostics: false) }
+    /// Usage counts and crash reports leave the phone only after the person turns
+    /// on the switch in 그룹 ▸ 개인정보. LeeoKit's switch starts on, so this app
+    /// registers it as off before anything reads it. Off means nothing is sent:
+    /// not even the daily "opened" mark (→ `PairCompassSpec.sendsDailyAppOpen`).
+    init() {
+        UserDefaults.standard.register(defaults: [LeeoImprovementData.key: false])
+        LeeoKit.bootstrap(PairCompassSpec.self)
+    }
 
     var body: some Scene {
         WindowGroup {
