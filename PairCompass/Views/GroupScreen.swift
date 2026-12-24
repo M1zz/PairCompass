@@ -303,31 +303,29 @@ struct GroupScreen: View {
 
     private var planSection: some View {
         Section {
-            Button { paywall = .lookHistory } label: {
-                LabeledContent {
-                    if pro.hasPro {
-                        Label("사용 중", systemImage: "checkmark.seal.fill")
-                            .labelStyle(.titleAndIcon)
-                            .foregroundStyle(.green)
-                    } else {
+            // 산 사람은 이 자리에서 내 회원 카드로, 무료면 Pro 화면으로 간다
+            if pro.hasPro {
+                LeeoMemberCardRow<PairCompassSpec>(.pairCompassPro) {
+                    ProGate(feature: .lookHistory, store: pro)
+                }
+            } else {
+                Button { paywall = .lookHistory } label: {
+                    LabeledContent {
                         Image(systemName: "chevron.forward")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.tertiary)
+                    } label: {
+                        Label("서로나침반 Pro", systemImage: "crown.fill")
                     }
-                } label: {
-                    Label("서로나침반 Pro", systemImage: "crown.fill")
                 }
+                .tint(.primary)
             }
-            .tint(.primary)
-            .disabled(pro.hasPro && !pro.purchasedProductIDs.contains(ProAccess.yearlyID))
 
             if pro.purchasedProductIDs.contains(ProAccess.yearlyID) {
                 Button { showsManageSubscription = true } label: {
                     Label("구독 관리", systemImage: "calendar.badge.clock")
                 }
             }
-            // 내 회원 카드 — 등급(요금제 · 응원)이 있을 때만 선다
-            LeeoMemberCardRow<PairCompassSpec>()
             if let tipJar = pro.tipJar {
                 LeeoTipJarLink<PairCompassSpec>(tipJar: tipJar)
             }

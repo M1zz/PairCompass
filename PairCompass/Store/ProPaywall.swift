@@ -16,7 +16,7 @@ extension View {
 }
 
 /// The paywall once there is something to buy; until then, a plain "soon".
-private struct ProGate: View {
+struct ProGate: View {
     let feature: ProFeature
     @ObservedObject var store: LeeoStore
     @Environment(\.dismiss) private var dismiss
@@ -139,5 +139,13 @@ enum ProShowcase {
         .padding(.vertical, 11)
         .frame(width: 260)
         .background(Capsule().fill(.white.opacity(selected ? 0.16 : 0.07)))
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension LeeoPlan {
+    static var pairCompassPro: LeeoPlan {
+        LeeoPlan(id: "pro", name: "Pro", features: ProFeature.allCases.map { .init($0) })
     }
 }
