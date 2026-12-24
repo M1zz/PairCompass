@@ -2,13 +2,17 @@ import LeeoKit
 import SwiftUI
 
 /// The cards LeeoKit slides up from the bottom: a new version is out, what to
-/// say to Siri. Left off while the app is driving itself for a screenshot.
+/// say to Siri, and — once the two of you have faced each other — "enjoying it?",
+/// which leads happy people to a review and unhappy ones to feedback.
+/// Left off while the app is driving itself for a screenshot.
 private struct LeeoCards: ViewModifier {
     func body(content: Content) -> some View {
         if AppModel.isScriptedLaunch {
             content
         } else {
-            content.leeoCelebrations(appName: PairCompassSpec.displayName)
+            content
+                .leeoCelebrations(appName: PairCompassSpec.displayName)
+                .leeoSatisfactionCheck(PairCompassSpec.self)
         }
     }
 }

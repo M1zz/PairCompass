@@ -1,4 +1,5 @@
 import CoreLocation
+import LeeoKit
 import Observation
 import SwiftUI
 import WidgetKit
@@ -960,6 +961,8 @@ final class AppModel {
             if !isScreenshotScene {
                 history.record()
                 facedDayCount = history.dayCount
+                // 서로 마주본 순간이 이 앱의 "해냈다" — 만족도 물음(리뷰 요청)이 이것을 센다.
+                LeeoEngagement.shared.registerSignificantEvent()
             }
         } else {
             mutualSince = nil
