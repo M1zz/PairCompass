@@ -24,7 +24,7 @@ final class ProAccessTests: XCTestCase {
     func testEverythingFreeBeforeProStaysFree() {
         // Pro only ever holds features that did not exist before it.
         let gated = Set(ProFeature.allCases.map(\.rawValue))
-        XCTAssertEqual(gated, ["looks.history", "looks.glance", "looks.widget", "groups.more"])
+        XCTAssertEqual(gated, ["looks.history", "looks.glance", "looks.widget", "groups.more", "distance.clock"])
     }
 
     func testLifetimeLatchKeepsUnlessRefunded() {

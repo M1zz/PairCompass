@@ -114,6 +114,17 @@ enum ProShowcase {
                 groupChip(String(localized: "민준 · 서연 · 하린"), slot: 3, selected: false)
             }
             .environment(\.colorScheme, .dark)
+        case .partnerClock:
+            VStack(spacing: 10) {
+                Text(Geo.formattedDistance(8_800_000))
+                    .font(.system(.title, design: .rounded).weight(.semibold))
+                // A fixed moment, so the picture does not change while it is looked at.
+                Text("그곳은 지금 \(Date(timeIntervalSince1970: 1_766_535_600).formatted(date: .omitted, time: .shortened))")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+            .monospacedDigit()
+            .environment(\.colorScheme, .dark)
         }
     }
 

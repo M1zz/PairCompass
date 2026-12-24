@@ -377,7 +377,8 @@ struct CompassScreen: View {
                         .font(.system(.title, design: .rounded).weight(.semibold))
                         .monospacedDigit()
                     if distance > PartnerClock.minimumDistance {
-                        PartnerClockLine(coordinate: member.snapshot.coordinate)
+                        PartnerClockLine(coordinate: member.snapshot.coordinate,
+                                         onLocked: pro.hasPro ? nil : { paywall = .partnerClock })
                             .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
                     }
                 }
