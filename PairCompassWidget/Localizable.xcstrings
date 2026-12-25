@@ -6,7 +6,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Who Called Me"
+            "value": "Who Reached Out"
           }
         }
       }
@@ -16,7 +16,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shows who called you and when, even with notifications off."
+            "value": "Shows who reached out to you and when, even with notifications off."
           }
         }
       }
@@ -26,7 +26,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "asked you to face them"
+            "value": "since they asked you to face them"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전에 마주보자고 했어요"
           }
         }
       }
@@ -36,7 +42,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "said they're facing you"
+            "value": "since they said they're facing you"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전에 보고 있다고 알렸어요"
           }
         }
       }
@@ -66,7 +78,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No one has called yet"
+            "value": "No one has reached out yet"
           }
         }
       }
@@ -76,7 +88,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See who called, even with notifications off"
+            "value": "See who reached out, even with notifications off"
           }
         }
       }
@@ -106,7 +118,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "ago, they looked at you"
+            "value": "since they looked your way"
           }
         }
       }

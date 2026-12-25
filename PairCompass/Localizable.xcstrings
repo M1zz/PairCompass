@@ -6,7 +6,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ is %3$lld degrees to your %2$@"
+            "value" : "%1$@ is %3$lld° to your %2$@"
           }
         }
       }
@@ -48,6 +48,12 @@
             "state" : "translated",
             "value" : "%@ is facing you too"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님도 내 쪽을 보고 있어요"
+          }
         }
       }
     },
@@ -56,7 +62,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We'll let you know when %@ turns to you"
+            "value" : "We'll let you know when %@ turns to face you"
           }
         }
       }
@@ -76,7 +82,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is facing your way. Open the app and face them back."
+            "value" : "%@ is facing your way. Open the app and turn to face them."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 내 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
           }
         }
       }
@@ -87,6 +99,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ is facing you"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 내 쪽을 보고 있어요"
           }
         }
       }
@@ -107,13 +125,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is facing your way. Open the app and face them back."
+            "value" : "%@ is facing your way. Open the app and turn to face them."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@님이 당신 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
+            "value" : "%@님이 내 쪽을 바라보고 있어요. 앱을 열고 마주봐 주세요."
           }
         }
       }
@@ -230,7 +248,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turning it off or leaving deletes your location right away."
+            "value" : "Turning off sharing or leaving the group deletes your location right away."
           }
         }
       }
@@ -350,7 +368,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Face"
+            "value" : "Face Each Other"
           }
         }
       }
@@ -450,7 +468,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sharing direction is off"
+            "value" : "Direction sharing is off"
           }
         }
       }
@@ -460,7 +478,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sharing direction is on"
+            "value" : "Direction sharing is on"
           }
         }
       }
@@ -512,6 +530,12 @@
             "state" : "translated",
             "value" : "Sends a notification asking them to open the app"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상대 폰에 알림을 보내 앱을 열어 달라고 해요"
+          }
         }
       }
     },
@@ -530,7 +554,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When someone asks you to face them, you'll be notified even if the app is closed. Silent mode or a Focus may keep it quiet."
+            "value" : "When someone asks you to face them, you'll be notified even if the app is closed. Silent Mode or a Focus may keep it quiet."
           }
         }
       }
@@ -550,7 +574,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They've switched off for now"
+            "value" : "They've turned off sharing for now"
           }
         }
       }
@@ -580,7 +604,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Something New"
+            "value" : "Start a New Group"
           }
         }
       }
@@ -660,7 +684,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Turn on notifications to know when they call you"
+            "value" : "Turn on notifications to know when they reach out"
           }
         }
       }
@@ -1042,6 +1066,12 @@
             "state" : "translated",
             "value" : "%1$@ looked your way %2$@"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@님이 %2$@ 내 쪽을 봤어요"
+          }
         }
       }
     },
@@ -1060,7 +1090,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asks a group member to face you with a notification. You can ask each person once a minute."
+            "value" : "Sends a group member a notification asking them to face you. You can ask each person once a minute."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹 사람에게 '마주보자' 알림을 보내요. 한 사람에게는 1분에 한 번 보낼 수 있어요."
           }
         }
       }
@@ -1082,6 +1118,12 @@
             "state" : "translated",
             "value" : "Opens the compass pointed at that person."
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나침반을 그 사람에게 맞춰 열어요."
+          }
         }
       }
     },
@@ -1090,7 +1132,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask to Face You"
+            "value" : "Ask Someone to Face You"
           }
         }
       }
@@ -1100,7 +1142,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Days Faced"
+            "value" : "Days You Faced Each Other"
           }
         }
       }
@@ -1120,7 +1162,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tells how many days you've faced each other. Counted on this phone only."
+            "value" : "Tells you how many days you've faced each other. Counted on this phone only."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서로 마주본 날이 며칠인지 알려 줘요. 이 폰에서만 센 수예요."
           }
         }
       }
@@ -1181,6 +1229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ was %3$@ to the %2$@ %4$@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@님까지 %2$@으로 %3$@예요. %4$@ 알린 위치예요."
           }
         }
       }
@@ -1494,7 +1548,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When you face each other"
+            "value" : "When You Face Each Other"
           }
         }
       }
@@ -1504,7 +1558,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Screen color"
+            "value" : "Screen Color"
           }
         }
       }
@@ -1554,7 +1608,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A daily time to face each other"
+            "value" : "Daily reminder to face each other"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "마주볼 시간 알림"
           }
         }
       }
@@ -1634,7 +1694,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tells which way a group member is and how far away. Positions are blurred to about 500 m, or about 25 m when you're close."
+            "value" : "Tells you which way a group member is and how far away. Positions are blurred to about 500 m, or about 25 m when you're close."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그룹 사람이 어느 방향으로 몇 km 떨어져 있는지 알려 줘요. 위치는 멀리선 약 500m, 가까우면 약 25m 단위로 흐린 값이에요."
           }
         }
       }
@@ -1664,7 +1730,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show earlier month"
+            "value" : "Show Earlier Month"
           }
         }
       }
@@ -1684,7 +1750,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Days We Faced"
+            "value" : "Days We Faced Each Other"
           }
         }
       }
@@ -1763,7 +1829,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 당신을 보고 있어요"
+            "value" : "지금 나를 보고 있어요"
           }
         }
       }
@@ -1780,7 +1846,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@님이 지금 당신 쪽을 바라보고 있어요."
+            "value" : "%@님이 지금 내 쪽을 바라보고 있어요."
           }
         }
       }
@@ -1840,7 +1906,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When they’re in another time zone, see what time it is there, right under the distance."
+            "value" : "When they're in another time zone, see what time it is there, right under the distance."
           }
         }
       }
@@ -1890,7 +1956,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Join your partner, family and friends, and switch between them."
+            "value" : "Join groups with your partner, family, and friends, and switch between them."
           }
         }
       }
@@ -1912,6 +1978,12 @@
             "state" : "translated",
             "value" : "Looking your way"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 나를 보고 있어요"
+          }
         }
       }
     },
@@ -1921,6 +1993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jisu is looking your way right now."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지수님이 지금 내 쪽을 바라보고 있어요."
           }
         }
       }
@@ -1980,7 +2058,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ago, they looked at you"
+            "value" : "since they looked your way"
           }
         }
       }
@@ -2088,9 +2166,21 @@
     "오늘 %lld번 나를 바라봤어요" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Looked your way %lld times today"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Looked your way %lld time today"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Looked your way %lld times today"
+                }
+              }
+            }
           }
         }
       }
@@ -2110,7 +2200,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last time %@"
+            "value" : "Last looked %@"
           }
         }
       }
@@ -2118,9 +2208,21 @@
     "%lld번" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld times"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld time"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld times"
+                }
+              }
+            }
           }
         }
       }
@@ -2180,7 +2282,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens who looked your way"
+            "value" : "Opens the history of who looked your way"
           }
         }
       }
@@ -2340,7 +2442,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Looked-My-Way Widget"
+            "value" : "Looked My Way widget"
           }
         }
       }
@@ -2480,7 +2582,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The creator of %@ removed you. Your location was deleted from that group."
+            "value" : "The owner of %@ removed you. Your location was deleted from that group."
           }
         }
       }
@@ -2520,7 +2622,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "As the group's creator, swipe a member left to remove them."
+            "value" : "As the group owner, you can swipe a member left to remove them."
           }
         }
       }
@@ -2610,7 +2712,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Group name and code"
+            "value" : "Group Name and Code"
           }
         }
       }
@@ -2640,7 +2742,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It opens soon. Everything you use now stays free."
+            "value" : "It'll be available soon. Everything you use now stays free."
           }
         }
       }
@@ -2651,6 +2753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ is %2$@ away, very close. Roughly to the %3$@."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@님까지 %2$@, 아주 가까이 있어요. 대략 %3$@이에요."
           }
         }
       }
@@ -2671,6 +2779,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%2$@ in %1$@ is looking your way"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 그룹의 %2$@님이 내 쪽을 보고 있어요"
           }
         }
       }
@@ -2710,7 +2824,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send update link"
+            "value" : "Send Update Link"
           }
         }
       }
@@ -2815,7 +2929,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Face-to-face time reminder"
+            "value" : "Reminder to Face Each Other"
           }
         },
         "ko" : {
@@ -2832,7 +2946,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set the same time on both phones and you’ll both get the reminder together."
+            "value" : "Set the same time on both phones and you'll both get the reminder together."
           }
         },
         "ko" : {
@@ -3010,7 +3124,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It’s %@ there"
+            "value" : "It's %@ there"
           }
         },
         "ko" : {
