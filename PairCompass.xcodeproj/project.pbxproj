@@ -581,6 +581,7 @@
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PairCompass-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "서로나침반";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "상대가 어느 쪽에 있는지 계산하기 위해 대략적인 위치를 사용합니다. 정확한 위치는 보내지 않습니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -610,6 +611,7 @@
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "PairCompass-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "서로나침반";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "상대가 어느 쪽에 있는지 계산하기 위해 대략적인 위치를 사용합니다. 정확한 위치는 보내지 않습니다.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -884,7 +886,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.100.2;
+				minimumVersion = 4.0.3;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

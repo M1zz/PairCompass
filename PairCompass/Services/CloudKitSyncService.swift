@@ -294,6 +294,156 @@ final class CloudKitSyncService: BeaconSyncService {
         }
     }
 
+    // MARK: - Old positions and the provision record
+
+    /// There is no server to sweep old positions, so whoever next opens the
+    /// group does it. Checked again on the server's copy: the sitter may have
+    /// come back in between, and then the save fails and theirs stays.
+    func clearOldLocation(groupCode: String, slot: Int) async throws {
+        do {
+            guard let record = try await serverRecord(recordID(groupCode: groupCode, slot: slot)),
+                  let updatedAt = record["updatedAt"] as? Date, !SeatClaim.holds(updatedAt: updatedAt)
+            else { return }
+            record["latitude"] = nil
+            record["longitude"] = nil
+            _ = try await save(record)
+        } catch let error as CKError where error.code == .serverRecordChanged {
+            return
+        } catch {
+            throw Self.translate(error)
+        }
+    }
+
+    func saveProvision(_ entry: ProvisionEntry, memberID: String) async throws {
+        let id = CKRecord.ID(recordName: ProvisionEntry.recordName(memberID: memberID, entryID: entry.id))
+        let record = CKRecord(recordType: ProvisionEntry.recordType, recordID: id)
+        record["memberID"] = memberID as CKRecordValue
+        record["groupCode"] = entry.groupCode as CKRecordValue
+        record["recipients"] = entry.recipients.isEmpty ? nil : entry.recipients.map(\.memberID) as CKRecordValue
+        record["firstAt"] = entry.firstAt as CKRecordValue
+        record["lastAt"] = entry.lastAt as CKRecordValue
+        record["count"] = entry.count as CKRecordValue
+        do {
+            let result = try await database().modifyRecords(saving: [record], deleting: [], savePolicy: .allKeys)
+            if case .failure(let error) = result.saveResults[id] { throw error }
+        } catch {
+            throw Self.translate(error)
+        }
+    }
+
+    func deleteProvisions(_ entryIDs: [String], memberID: String) async throws {
+        let ids = entryIDs.map { CKRecord.ID(recordName: ProvisionEntry.recordName(memberID: memberID, entryID: $0)) }
+        do {
+            // CloudKit takes at most 400 at a time.
+            for start in stride(from: 0, to: ids.count, by: 300) {
+                let batch = Array(ids[start..<min(start + 300, ids.count)])
+                let result = try await database().modifyRecords(saving: [], deleting: batch, atomically: false)
+                for case .failure(let error) in result.deleteResults.values
+                where (error as? CKError)?.code != .unknownItem { throw error }
+            }
+        } catch {
+            throw Self.translate(error)
+        }
+    }
+
+    // MARK: - 만나기 약속
+
+    /// The server's copy of each promise, so a change carries its change tag.
+    private var meetupRecords: [CKRecord.ID: CKRecord] = [:]
+
+    func fetchMeetups(ids: [String]) async throws -> [Meetup] {
+        do {
+            let results = try await database().records(for: ids.map { CKRecord.ID(recordName: $0) })
+            var found: [Meetup] = []
+            for (id, result) in results {
+                switch result {
+                case .success(let record):
+                    meetupRecords[id] = record
+                    if let meetup = Meetup(record: record) { found.append(meetup) }
+                case .failure(let error) where (error as? CKError)?.code == .unknownItem:
+                    meetupRecords[id] = nil
+                case .failure(let error):
+                    // One that failed to load must not look called off.
+                    throw error
+                }
+            }
+            return found
+        } catch {
+            throw Self.translate(error)
+        }
+    }
+
+    /// The other side writes this record too, so the `_icloud` role must have
+    /// Write on `Meetup`, as on `Beacon`.
+    func saveMeetup(_ meetup: Meetup) async throws {
+        let id = CKRecord.ID(recordName: meetup.id)
+        let record = meetupRecords[id] ?? CKRecord(recordType: Meetup.recordType, recordID: id)
+        meetup.apply(to: record)
+        do {
+            meetupRecords[id] = try await save(record)
+        } catch let error as CKError where error.code == .serverRecordChanged {
+            meetupRecords[id] = error.serverRecord
+            throw SyncError.meetupChanged
+        } catch {
+            meetupRecords[id] = nil
+            throw Self.translate(error)
+        }
+    }
+
+    /// Three per group, one per thing worth saying: asked, agreed, called off.
+    /// Kept apart from the pokes so a container without `Meetup` yet cannot
+    /// take 마주보자 down with it.
+    func syncMeetupSubscriptions(_ seats: [Seat]) async throws {
+        let key = "meetupSubscriptionIDs"
+        let stored = Set(UserDefaults.standard.stringArray(forKey: key) ?? [])
+        var wanted: [String: CKQuerySubscription] = [:]
+        for seat in seats {
+            for state in [Meetup.State.pending, .agreed, .off] {
+                let id = "meetups-\(state.rawValue)-\(seat.groupCode.uppercased())-\(seat.slot)"
+                wanted[id] = Self.meetupSubscription(id: id, seat: seat, state: state)
+            }
+        }
+        let missing = wanted.filter { !stored.contains($0.key) }
+        let stale = stored.subtracting(wanted.keys)
+        guard !missing.isEmpty || !stale.isEmpty else { return }
+        do {
+            let result = try await database().modifySubscriptions(saving: Array(missing.values), deleting: Array(stale))
+            let failed = result.saveResults.filter { if case .failure = $0.value { return true } else { return false } }
+            UserDefaults.standard.set(wanted.keys.filter { failed[$0] == nil }.sorted(), forKey: key)
+            if case .failure(let error)? = failed.values.first { throw error }
+        } catch {
+            throw Self.translate(error)
+        }
+    }
+
+    private static func meetupSubscription(id: String, seat: Seat, state: Meetup.State) -> CKQuerySubscription {
+        let subscription = CKQuerySubscription(
+            recordType: Meetup.recordType,
+            predicate: NSPredicate(format: "groupCode == %@ AND notifySlot == %d AND state == %@",
+                                   seat.groupCode.uppercased(), seat.slot, state.rawValue),
+            subscriptionID: id,
+            options: [.firesOnRecordCreation, .firesOnRecordUpdate])
+        let info = CKSubscription.NotificationInfo()
+        let words: String
+        switch state {
+        case .pending: words = "MEETUP_ASKED"
+        case .agreed: words = "MEETUP_AGREED"
+        case .off: words = "MEETUP_OFF"
+        }
+        info.titleLocalizationKey = words + "_TITLE"
+        info.alertLocalizationKey = words + "_BODY"
+        info.alertLocalizationArgs = ["changedByName"]
+        info.soundName = "default"
+        info.shouldBadge = true
+        info.category = PushService.meetupCategory
+        info.desiredKeys = Meetup.payloadKeys
+        // Wakes the app for a moment to plan (or drop) the alarm for the agreed
+        // time. It reads the promise and nothing else: no position is involved.
+        info.shouldSendContentAvailable = true
+        subscription.notificationInfo = info
+        return subscription
+    }
+
     nonisolated private static func translate(_ error: Error) -> Error {
         if error is CancellationError { return error }
         guard let ckError = error as? CKError else {

@@ -129,6 +129,8 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
     case moreGroups = "groups.more"
     /// What time it is where they are, under the distance.
     case partnerClock = "distance.clock"
+    /// Making a promise to meet. Receiving and answering one is free.
+    case meetup = "meetup.make"
 
     var leeoTitle: String {
         switch self {
@@ -137,6 +139,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .widget: return String(localized: "홈 화면 · 잠금 화면 위젯")
         case .moreGroups: return String(localized: "여러 그룹")
         case .partnerClock: return String(localized: "그곳의 지금 시각")
+        case .meetup: return String(localized: "만나기 약속")
         }
     }
 
@@ -147,6 +150,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .widget: return String(localized: "앱을 열지 않아도, 그 사람이 방금 나를 바라봤는지 알 수 있어요.")
         case .moreGroups: return String(localized: "연인, 가족, 친구 그룹에 함께 들어가고 화면을 바꿔 가며 마주봐요.")
         case .partnerClock: return String(localized: "시간대가 다른 곳에 있는 사람의 지금 시각이 거리 아래에 보여요.")
+        case .meetup: return String(localized: "날짜와 시간을 정해 약속을 보내요. 상대는 무료로 답할 수 있어요.")
         }
     }
 
@@ -157,6 +161,7 @@ enum ProFeature: String, CaseIterable, LeeoProFeature {
         case .widget: return "rectangle.on.rectangle"
         case .moreGroups: return "person.3.fill"
         case .partnerClock: return "clock.fill"
+        case .meetup: return "calendar.badge.clock"
         }
     }
 

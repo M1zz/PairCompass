@@ -134,7 +134,10 @@ extension BeaconSnapshot {
         guard record.recordType == Self.recordType,
               let latitude = record["latitude"] as? Double,
               let longitude = record["longitude"] as? Double,
-              let updatedAt = record["updatedAt"] as? Date
+              let updatedAt = record["updatedAt"] as? Date,
+              // A position is kept for a week at most. An older one is not shown
+              // while it waits to be cleared (`clearOldLocation`).
+              SeatClaim.holds(updatedAt: updatedAt)
         else { return nil }
 
         self.init(groupCode: record["groupCode"] as? String ?? "",

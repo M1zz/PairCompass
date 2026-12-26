@@ -57,6 +57,7 @@ struct CompassScreen: View {
                         topBar
                         notificationHint
                         lookerElsewhereBanner
+                        meetupBanner
                     }
 
                     Group {
@@ -416,6 +417,7 @@ struct CompassScreen: View {
                     } else if member.snapshot.isStale || !member.isFacingMe {
                         pokeButton(slot: member.slot, name: member.name, color: member.color)
                     }
+                    meetupButton(member)
                 }
 
                 if case .failed(let message) = model.syncStatus {
@@ -631,9 +633,14 @@ struct CompassScreen: View {
 
     private func lookerBanner(text: String, color: Color, id: String,
                               action: @escaping () -> Void) -> some View {
+        banner(icon: "eye.fill", text: text, color: color, id: id, action: action)
+    }
+
+    private func banner(icon: String, text: String, color: Color, id: String,
+                        action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Image(systemName: "eye.fill")
+                Image(systemName: icon)
                 Text(text)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
@@ -648,6 +655,52 @@ struct CompassScreen: View {
         .buttonStyle(.plain)
         .sensoryFeedback(.impact(weight: .light), trigger: id)
         .transition(.move(edge: .top).combined(with: .opacity))
+    }
+
+    // MARK: - 만나기 약속
+
+    /// Somebody waits for my answer, or it is time to meet.
+    @ViewBuilder
+    private var meetupBanner: some View {
+        let _ = now
+        if let meetup = model.meetups.happening(), !model.isMutual {
+            let pair = model.meetups.pair(for: meetup)
+            banner(icon: "calendar.badge.clock", text: String(localized: "\(pair.name)님과 만날 시간이에요"),
+                   color: pair.color, id: "time-\(meetup.id)") { model.goMeet(pair) }
+        } else if let meetup = model.meetups.asked() {
+            let pair = model.meetups.pair(for: meetup)
+            banner(icon: "calendar.badge.plus", text: String(localized: "\(pair.name)님이 만나자고 해요. \(meetup.when)"),
+                   color: pair.color, id: "asked-\(meetup.id)") { model.openedMeetup = pair }
+        }
+    }
+
+    /// The promise with the person on the compass, or a way to make one.
+    @ViewBuilder
+    private func meetupButton(_ member: AppModel.Member) -> some View {
+        let _ = now
+        let meetup = model.meetups.current(with: member.memberID, in: model.groupCode)
+        // An unanswered ask is already in the banner.
+        if meetup?.awaitsAnswer(from: model.memberID) != true,
+           let pair = model.meetupPairsHere.first(where: { $0.partner.memberID == member.memberID }) {
+            Button { model.openedMeetup = pair } label: {
+                HStack(spacing: 6) {
+                    if let meetup {
+                        MeetupStateLabel(meetup: meetup)
+                        Text(verbatim: meetup.when)
+                    } else {
+                        Image(systemName: "calendar.badge.clock")
+                        Text("만나기 약속 잡기")
+                        if !pro.hasPro { ProBadge() }
+                    }
+                }
+                .font(.body)
+                .lineLimit(2).minimumScaleFactor(0.7)
+                .foregroundStyle(isColored ? AnyShapeStyle(.white) : AnyShapeStyle(.secondary))
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     /// Shown until this phone can be invited. Without it the only way to find
@@ -720,7 +773,7 @@ struct CompassScreen: View {
         let isOn = model.isSharing
         return Button {
             UIImpactFeedbackGenerator(style: isOn ? .rigid : .medium).impactOccurred()
-            model.isSharing.toggle()
+            model.setSharing(!isOn)
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "power").font(.caption.weight(.bold))

@@ -23,6 +23,7 @@ struct GroupScreen: View {
     @State private var showsGiftSupport = false
     @State private var showsManageSubscription = false
     @State private var restoreMessage: String?
+    @State private var confirmWithdraw = false
 
     var body: some View {
         @Bindable var model = model
@@ -52,6 +53,7 @@ struct GroupScreen: View {
                     if !model.oldBuildMembers.isEmpty {
                         oldBuildSection
                     }
+                    MeetupSection(opened: $model.openedMeetup)
                     invitationSection
                     // 둘이 정한 시간에 마주보자는 알림 — 무료 (→ Services/ComebackReminder.swift)
                     Section {
@@ -125,6 +127,8 @@ struct GroupScreen: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 
+                locationSection
+
                 // Consent first: off until the person turns it on (→ PairCompassApp.init).
                 Section {
                     Toggle("앱을 더 좋게 만들 기록 보내기", isOn: $sendsImprovementData)
@@ -192,6 +196,27 @@ struct GroupScreen: View {
             return String(localized: "이번이 세 번째예요. 이 그룹에 다시 들어올 수 없게 돼요.")
         }
         return String(localized: "코드로 다시 들어올 수 있어요. 세 번 내보내면 다시 들어올 수 없어요. 이번이 \(next)번째예요.")
+    }
+
+    // MARK: - 위치 동의와 제공 내역
+
+    private var locationSection: some View {
+        Section {
+            NavigationLink("위치기반서비스 이용약관") { LocationTermsScreen() }
+            if model.ledger.consent != nil {
+                NavigationLink("내 위치 제공 내역") { ProvisionLogScreen() }
+                Button("위치 동의 철회", role: .destructive) { confirmWithdraw = true }
+                    .confirmationDialog("위치 동의를 철회할까요?", isPresented: $confirmWithdraw, titleVisibility: .visible) {
+                        Button("철회하기", role: .destructive) {
+                            run { await model.withdrawLocationConsent() }
+                        }
+                    } message: {
+                        Text("방향 나누기가 꺼지고 내 위치와 제공 내역을 지워요. 그룹과 약속은 그대로예요. 다시 켜면 동의를 새로 물어봐요.")
+                    }
+            }
+        } header: {
+            Text("위치 동의")
+        }
     }
 
     // MARK: - Not in a group

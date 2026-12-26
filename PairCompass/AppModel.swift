@@ -25,6 +25,16 @@ final class AppModel {
 
     private var service: BeaconSyncService { isDemoMode ? demo : cloudKit }
 
+    /// Consent to the location terms, and the record of who received my position.
+    let ledger: LocationLedger
+    /// 만나기 약속 in all my groups.
+    @ObservationIgnored private(set) lazy var meetups = MeetupBook(
+        defaults: defaults,
+        service: { [unowned self] in service },
+        pairs: { [unowned self] in meetupPairs },
+        me: { [unowned self] in (memberID, myName) },
+        isDemo: { [unowned self] in isDemoMode })
+
     // MARK: - Persisted settings
 
     var displayName: String {
@@ -94,7 +104,7 @@ final class AppModel {
     var isSharing: Bool {
         didSet {
             defaults.set(isSharing, forKey: Key.isSharing)
-            SharedStore.isSharing = isSharing
+            SharedStore.isSharing = isSharing && ledger.hasConsent
             guard isSharing != oldValue else { return }
             if isSharing {
                 Task { await refreshNow() }
@@ -300,6 +310,7 @@ final class AppModel {
         mySlot = slot
         isSharing = defaults.object(forKey: Key.isSharing) as? Bool ?? true
         isDemoMode = wasDemo
+        ledger = LocationLedger(defaults: defaults, isBypassed: Self.isScriptedLaunch)
         var saved = defaults.data(forKey: Key.memberships)
             .flatMap { try? JSONDecoder().decode([Membership].self, from: $0) } ?? []
         // Builds with a single group: that group becomes the first membership.
@@ -315,7 +326,14 @@ final class AppModel {
 
         defaults.set(memberID, forKey: Key.memberID)
         SharedStore.memberID = memberID
-        SharedStore.isSharing = isSharing
+        SharedStore.isSharing = isSharing && ledger.hasConsent
+        // People from before the terms: asked once, before anything else is sent.
+        asksConsent = !ledger.hasConsent && isSharing && !saved.isEmpty && !wasDemo
+        #if DEBUG
+        // `-AskConsent YES`: the UI test of the consent screen.
+        if defaults.bool(forKey: "AskConsent") { asksConsent = true }
+        #endif
+        location.mayStart = ledger.hasConsent
         if !isDemoMode { SharedStore.groupCode = groupCode }
         SharedStore.facedDayCount = facedDayCount
         demo.anchorProvider = { [weak self] in self?.myCoordinate }
@@ -323,6 +341,8 @@ final class AppModel {
 
         push.mySlot = mySlot
         push.onPokeOpened = { [weak self] poke in self?.handleOpenedPoke(poke) }
+        push.onMeetupOpened = { [weak self] tap in self?.handleOpenedMeetup(tap) }
+        push.onMeetupChanged = { [weak self] in Task { await self?.meetups.refresh() } }
         location.onHeadingChange = { [weak self] in
             MainActor.assumeIsolated { self?.updateFacing() }
         }
@@ -536,9 +556,9 @@ final class AppModel {
     // MARK: - Lifecycle
 
     func start() {
-        location.requestAuthorization()
-        location.start()
+        startLocation()
         push.clearBadge()
+        if let tap = push.openedMeetup { handleOpenedMeetup(tap) }
         // A tap that cold-launched the app arrives before this model exists, so
         // the invitation waits in the buffer until there is somebody to act on it.
         if let poke = push.openedPoke { handleOpenedPoke(poke) }
@@ -561,6 +581,156 @@ final class AppModel {
         loop?.cancel()
         loop = nil
         location.stop()
+        ledger.save()
+    }
+
+    // MARK: - Location terms
+
+    /// The consent screen should be up.
+    var asksConsent = false
+
+    /// My position may leave this phone: the switch is on and the terms are
+    /// agreed to. The demo sends nothing anywhere, so it needs no consent.
+    var maySendLocation: Bool { isSharing && (isDemoMode || ledger.hasConsent) }
+
+    private func startLocation() {
+        location.mayStart = ledger.hasConsent
+        guard ledger.hasConsent else {
+            if isDemoMode { location.startHeadingOnly() }
+            return
+        }
+        location.requestAuthorization()
+        location.start()
+    }
+
+    /// The one way to turn sharing on: without consent it asks for that first.
+    func setSharing(_ on: Bool) {
+        if on, !isDemoMode, !ledger.hasConsent {
+            asksConsent = true
+        } else {
+            isSharing = on
+        }
+    }
+
+    func agreeToLocationTerms() {
+        ledger.agree()
+        asksConsent = false
+        SharedStore.isSharing = isSharing
+        startLocation()
+        Task {
+            if isSharing { await refreshNow() } else { isSharing = true }
+            await offerPokes()
+        }
+    }
+
+    /// Not now: the app still opens, with sharing off.
+    func postponeLocationTerms() {
+        asksConsent = false
+        if isDemoMode { return }
+        isSharing = false
+        Task { await offerPokes() }
+    }
+
+    /// Takes the agreement back: sharing stops, my position leaves every group,
+    /// and the record of whom it went to is deleted here and on the server.
+    func withdrawLocationConsent() async {
+        location.stop()
+        location.mayStart = false
+        let gone = ledger.withdraw()
+        if isSharing { isSharing = false } else { await holdSeatsEverywhere() }
+        try? await cloudKit.deleteProvisions(gone.map(\.id), memberID: memberID)
+    }
+
+    /// Writes down that a group just received my position.
+    private func noteProvision(to groupCode: String, others: [KnownMember]) {
+        guard !isDemoMode else { return }
+        ledger.note(groupCode: groupCode, to: others.map { .init(memberID: $0.memberID, name: $0.name) })
+    }
+
+    /// Copies the record to the server and drops what is past its six months.
+    private func settleProvisions() async {
+        guard !isDemoMode, ledger.hasConsent, !isSettling else { return }
+        isSettling = true
+        defer { isSettling = false }
+        for entry in ledger.log.unsaved() {
+            do {
+                try await cloudKit.saveProvision(entry, memberID: memberID)
+                ledger.markSaved(entry)
+            } catch {
+                // It stays on this phone and goes up on a later look.
+                nextSettleAt = Date().addingTimeInterval(600)
+                break
+            }
+        }
+        let old = ledger.log.expired()
+        if !old.isEmpty, (try? await cloudKit.deleteProvisions(old.map(\.id), memberID: memberID)) != nil {
+            ledger.remove(old)
+        }
+    }
+    private var isSettling = false
+    private var nextSettleAt = Date.distantPast
+
+    /// Seats whose old position this phone has already tried to clear.
+    private var clearedSeats: Set<String> = []
+
+    private func clearOldLocations(in state: GroupState, code: String) async {
+        guard !isDemoMode else { return }
+        for claim in state.claims where claim.hasLocation && !claim.holdsSeat && claim.memberID != memberID {
+            guard clearedSeats.insert("\(code)-\(claim.slot)").inserted else { continue }
+            try? await service.clearOldLocation(groupCode: code, slot: claim.slot)
+        }
+    }
+
+    // MARK: - 만나기 약속
+
+    /// The promise screen to open, from a notification or a banner.
+    var openedMeetup: MeetupBook.Pair?
+    /// It is time to meet but sharing is off: whom to ask about.
+    var asksSharingToMeet: String?
+
+    /// Everyone I could make a promise with, in every group.
+    private var meetupPairs: [MeetupBook.Pair] {
+        func pairs(_ code: String, _ slot: Int, _ known: [KnownMember]) -> [MeetupBook.Pair] {
+            known.map { MeetupBook.Pair(groupCode: code, mySlot: slot,
+                                        partner: .init(memberID: $0.memberID, name: $0.name, slot: $0.slot)) }
+        }
+        if isDemoMode { return pairs(groupCode, mySlot, knownMembers) }
+        return memberships.flatMap { membership in
+            pairs(membership.code, membership.slot,
+                  membership.code == groupCode ? knownMembers : Self.loadKnownMembers(membership.code, defaults))
+        }
+    }
+
+    /// The people of the group on screen.
+    var meetupPairsHere: [MeetupBook.Pair] { meetupPairs.filter { $0.groupCode == groupCode } }
+
+    /// Asking or answering is the moment the notification question makes sense.
+    func allowMeetupAlarms() async {
+        guard !isScripted, push.authorizationStatus == .notDetermined else { return }
+        await enablePokes()
+    }
+
+    private func handleOpenedMeetup(_ tap: PushService.MeetupTap) {
+        push.openedMeetup = nil
+        guard let membership = memberships.first(where: { $0.code == tap.groupCode.uppercased() }) else { return }
+        Task {
+            if membership.code != groupCode || isDemoMode { await switchGroup(to: membership.code) }
+            await meetups.refresh()
+            guard let pair = meetupPairsHere.first(where: { $0.partner.memberID == tap.partnerID }) else { return }
+            if tap.isTime { goMeet(pair) } else { openedMeetup = pair }
+        }
+    }
+
+    /// Time to meet: the compass, on them.
+    func goMeet(_ pair: MeetupBook.Pair) {
+        Task {
+            if pair.groupCode != groupCode { await switchGroup(to: pair.groupCode) }
+            showCompass(slot: pair.partner.slot)
+            if !maySendLocation {
+                asksSharingToMeet = pair.partner.name.isEmpty ? String(localized: "친구") : pair.partner.name
+            }
+            await refreshNow()
+        }
     }
 
     /// Fast while somebody is turned towards somebody — that is when a second
@@ -726,11 +896,17 @@ final class AppModel {
         leaveDemoIfNeeded()
         let code = PairingCode.generate()
         activate(Membership(code: code, slot: 1, joinedAt: Date()))
+        askConsentIfNeeded()
         // The seat goes up before any position does: until it is there, the
         // person I send the code to would be told there is no such group.
         _ = await holdSeat(in: code)
         await refreshNow()
         await offerPokes()
+    }
+
+    /// Being in a group is what the location terms are about.
+    private func askConsentIfNeeded() {
+        if !ledger.hasConsent { asksConsent = true }
     }
 
     func joinGroup(code: String) async {
@@ -776,6 +952,9 @@ final class AppModel {
                 slot = free
             }
             activate(Membership(code: sanitized, slot: slot, joinedAt: Date()))
+            askConsentIfNeeded()
+            // Named before my position is, so the seat is mine either way.
+            if !ledger.hasConsent { _ = await holdSeat(in: sanitized) }
             syncStatus = .ok
             await refreshNow()
             await offerPokes()
@@ -799,6 +978,7 @@ final class AppModel {
             leaveDemoIfNeeded()
             return
         }
+        await meetups.callOffAll(in: groupCode)
         await withdraw(from: currentMembership?.seat)
         memberships.removeAll { $0.code == groupCode }
         defaults.removeObject(forKey: Key.knownMembers(groupCode))
@@ -814,6 +994,7 @@ final class AppModel {
     }
 
     func regenerateGroupCode() async {
+        await meetups.callOffAll(in: groupCode)
         await withdraw(from: currentMembership?.seat)
         memberships.removeAll { $0.code == groupCode }
         defaults.removeObject(forKey: Key.knownMembers(groupCode))
@@ -834,6 +1015,9 @@ final class AppModel {
     private func leaveDemoIfNeeded() {
         guard isDemoMode else { return }
         isDemoMode = false
+        meetups.reset()
+        // The demo turned sharing on for itself.
+        if !ledger.hasConsent { isSharing = false; location.stop() }
         if let first = memberships.first {
             groupCode = first.code
             mySlot = first.slot
@@ -912,6 +1096,8 @@ final class AppModel {
         demo.reservedSlot = 1
         resetLiveState()
         if !isSharing { isSharing = true }
+        meetups.reset()
+        startLocation()
         Task { await refreshNow() }
     }
 
@@ -934,7 +1120,7 @@ final class AppModel {
     /// Runs on every heading change, so the moment is felt without lag.
     func updateFacing() {
         var target: String?
-        if isSharing, isInGroup, let member = focusedMember, !member.snapshot.isStale,
+        if maySendLocation, isInGroup, let member = focusedMember, !member.snapshot.isStale,
            let angle = member.needleAngle {
             let wasFacing = facingMemberID == member.memberID
             let band = (wasFacing ? facingLeave : facingEnter) + member.directionSlack
@@ -961,6 +1147,7 @@ final class AppModel {
             if !isScreenshotScene {
                 history.record()
                 facedDayCount = history.dayCount
+                if let facingMemberID { meetups.noteFacing(facingMemberID, in: groupCode) }
                 // 서로 마주본 순간이 이 앱의 "해냈다" — 만족도 물음(리뷰 요청)이 이것을 센다.
                 LeeoEngagement.shared.registerSignificantEvent()
             }
@@ -1049,7 +1236,7 @@ final class AppModel {
         guard let membership = memberships.first(where: { $0.code.uppercased() == poke.groupCode.uppercased() })
         else { return }
         push.openedPoke = nil
-        if !isSharing { isSharing = true }
+        if !maySendLocation { setSharing(true) }
         Task {
             // The invitation may come from a group that is not on screen.
             if membership.code != groupCode || isDemoMode { await switchGroup(to: membership.code) }
@@ -1070,7 +1257,8 @@ final class AppModel {
     /// first moment the question makes sense. Left to a button in 그룹 탭, most
     /// people never found it, and every invitation sent to them went nowhere.
     private func offerPokes() async {
-        guard isInGroup, push.authorizationStatus == .notDetermined else { return }
+        // One question at a time: the location terms first.
+        guard isInGroup, !asksConsent, push.authorizationStatus == .notDetermined else { return }
         await enablePokes()
     }
 
@@ -1084,6 +1272,8 @@ final class AppModel {
         let seats = memberships.map(\.seat)
         let key = seats.map { "\($0.groupCode)-\($0.slot)" }.joined(separator: ",")
         guard pokeSubscriptionKey != key, seats.isEmpty || push.isAuthorized else { return }
+        // Its own failure is not the pokes' problem; tried again on the next launch.
+        try? await cloudKit.syncMeetupSubscriptions(seats)
         do {
             try await cloudKit.syncPokeSubscriptions(seats)
             pokeSubscriptionKey = key
@@ -1115,7 +1305,7 @@ final class AppModel {
     /// the polling loop is stopped. Follows the same switch as the app: with
     /// sharing off nothing is sent or fetched, so this returns false.
     func refreshForSiri() async -> Bool {
-        guard isInGroup, !isDemoMode, isSharing else { return false }
+        guard isInGroup, !isDemoMode, maySendLocation else { return false }
         if location.location == nil || (location.location?.timestamp.timeIntervalSinceNow ?? -.infinity) < -120 {
             _ = await location.requestOnce()
         }
@@ -1128,19 +1318,24 @@ final class AppModel {
     func refreshNow() async {
         await publishIfNeeded(force: true)
         await fetchGroup()
+        await meetups.refreshIfDue()
         await refreshPokeSubscription()
     }
 
     private func tick() async {
         // Being invitable matters most exactly while sharing is off.
         await refreshPokeSubscription()
-        guard isSharing else {
-            await holdSeatsIfDue()
+        // A promise stands whether or not sharing is on right now.
+        await meetups.refreshIfDue()
+        guard maySendLocation else {
+            // Undecided about the terms: leave the group as it is until they answer.
+            if !asksConsent { await holdSeatsIfDue() }
             return
         }
         await publishIfNeeded(force: false)
         await fetchGroup()
         await publishToOtherGroups()
+        if Date() > nextSettleAt { await settleProvisions() }
     }
 
     /// The groups not on screen still need to know where I am, just not every
@@ -1151,7 +1346,9 @@ final class AppModel {
         guard !isDemoMode, let raw = myCoordinate else { return }
         for membership in memberships where membership.code != groupCode {
             if let last = backgroundPublishAt[membership.code], Date().timeIntervalSince(last) < 60 { continue }
-            let theirs = (try? await service.fetchGroup(code: membership.code)) ?? []
+            let state = try? await service.fetchGroupState(code: membership.code)
+            let theirs = state?.beacons ?? []
+            if let state { await clearOldLocations(in: state, code: membership.code) }
             let nearby = location.hasFullAccuracy && theirs.contains {
                 $0.memberID != memberID && !$0.isExpired
                     && Geo.distance(from: raw, to: $0.coordinate) < Geo.nearbyRange
@@ -1173,6 +1370,7 @@ final class AppModel {
             do {
                 try await service.publish(snapshot)
                 backgroundPublishAt[membership.code] = Date()
+                noteProvision(to: membership.code, others: Self.loadKnownMembers(membership.code, defaults))
             } catch SyncError.seatTaken {
                 await relocate(in: membership.code)
             } catch {
@@ -1182,7 +1380,7 @@ final class AppModel {
     }
 
     private func publishIfNeeded(force: Bool) async {
-        guard isInGroup, isSharing, let raw = myCoordinate, !isPublishing else { return }
+        guard isInGroup, maySendLocation, let raw = myCoordinate, !isPublishing else { return }
         let precise = wantsPrecise(near: raw)
         location.isPrecise = precise || backgroundNearby.values.contains(true)
         let coordinate = Geo.blurred(raw, precise: precise)
@@ -1216,6 +1414,7 @@ final class AppModel {
         defer { isPublishing = false }
         do {
             try await service.publish(snapshot)
+            if snapshot.groupCode == groupCode { noteProvision(to: groupCode, others: knownMembers) }
             lastPublishedCoordinate = coordinate
             lastPublishedFacing = snapshot.facingMemberID
             lastPublishAt = Date()
@@ -1259,6 +1458,8 @@ final class AppModel {
             noteOldBuilds(in: others, code: code)
             remember(others)
             noteLooks(all)
+            await clearOldLocations(in: state, code: code)
+            guard code == groupCode else { return }
             if !isDemoMode, SeatClaim.isTaken(mySlot, in: state.claims, from: memberID) {
                 await relocate(in: code)
             }

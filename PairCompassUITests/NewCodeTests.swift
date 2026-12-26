@@ -15,7 +15,7 @@ final class NewCodeTests: XCTestCase {
             return false
         }
         app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR"]
+        app.launchArguments = ["-AppleLanguages", "(ko)", "-AppleLocale", "ko_KR", "-LocationConsent", "YES"]
         app.launch()
     }
 
@@ -34,7 +34,7 @@ final class NewCodeTests: XCTestCase {
         let old = code.label
 
         let newCode = app.buttons["코드 새로 만들기"].firstMatch
-        for _ in 0..<6 where !newCode.isHittable { app.swipeUp() }
+        for _ in 0..<12 where !(newCode.exists && newCode.isHittable) { app.swipeUp(velocity: .slow) }
         newCode.tap()
         let confirm = app.buttons["새 코드 만들기"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "묻지 않고 코드를 바꿨다")

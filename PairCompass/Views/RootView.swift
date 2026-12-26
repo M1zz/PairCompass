@@ -5,6 +5,8 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @EnvironmentObject private var pro: LeeoStore
     @State private var selection = Tab.compass
+    @State private var showsLocationNotice = false
+    @Environment(\.scenePhase) private var scenePhase
 
     enum Tab: Hashable {
         case compass, group
@@ -58,6 +60,32 @@ struct RootView: View {
             Button("확인", role: .cancel) {}
         } message: {
             Text("\(model.seatMovedNotice ?? "") 그룹에서 다른 사람이 내 자리에 들어와서, 비어 있는 자리로 옮겼어요. 내 이름은 그대로고 화살표 색만 바뀌어요.")
+        }
+        .alert("만날 시간이에요",
+               isPresented: Binding(get: { model.asksSharingToMeet != nil && !model.asksConsent },
+                                    set: { if !$0 { model.asksSharingToMeet = nil } })) {
+            Button("켜기") { model.setSharing(true) }
+            Button("나중에", role: .cancel) {}
+        } message: {
+            Text("\(model.asksSharingToMeet ?? "")님과 마주보려면 방향 나누기를 켜야 해요.")
+        }
+        .fullScreenCover(isPresented: Binding(get: { model.asksConsent }, set: { _ in })) {
+            LocationConsentScreen()
+        }
+        .sheet(item: Binding(get: { model.openedMeetup }, set: { model.openedMeetup = $0 })) { MeetupSheet(pair: $0) }
+        // 30일에 한 번, 누구에게 위치를 제공했는지 — 알림을 못 받는 사람도 앱에서 본다.
+        .sheet(isPresented: $showsLocationNotice, onDismiss: { model.ledger.markNoticed() }) {
+            NavigationStack {
+                ProvisionLogScreen()
+                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("확인") { showsLocationNotice = false } } }
+            }
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            guard phase == .active, !model.isScripted, !model.asksConsent else { return }
+            if model.push.openedLocationNotice || model.ledger.isNoticeDue() {
+                model.push.openedLocationNotice = false
+                showsLocationNotice = true
+            }
         }
         .task {
             if model.screenshotOpensGroupTab { selection = .group }

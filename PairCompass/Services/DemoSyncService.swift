@@ -77,6 +77,22 @@ final class DemoSyncService: BeaconSyncService {
 
     func syncPokeSubscriptions(_ seats: [Seat]) async throws {}
 
+    // MARK: - 만나기 약속
+
+    private var meetups: [String: Meetup] = [:]
+
+    /// The partner takes a moment to see it, then says yes.
+    func fetchMeetups(ids: [String]) async throws -> [Meetup] {
+        for (id, meetup) in meetups where Date().timeIntervalSince(meetup.changedAt) > 4 {
+            if let answer = meetup.accepted(by: Self.partnerID) { meetups[id] = answer }
+        }
+        return ids.compactMap { meetups[$0] }
+    }
+
+    func saveMeetup(_ meetup: Meetup) async throws {
+        meetups[meetup.id] = meetup
+    }
+
     // MARK: - The imaginary partner
 
     private func key(_ code: String, _ slot: Int) -> String {

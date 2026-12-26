@@ -49,6 +49,10 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         authorizationStatus = manager.authorizationStatus
     }
 
+    /// False until the location terms are agreed to: a permission granted
+    /// earlier must not start the updates by itself.
+    var mayStart = true
+
     func requestAuthorization() {
         guard authorizationStatus == .notDetermined else { return }
         manager.requestWhenInUseAuthorization()
@@ -60,6 +64,12 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
         if isHeadingHardwareAvailable {
             manager.startUpdatingHeading()
         }
+    }
+
+    /// Which way the phone points, and nothing about where it is. Needs no
+    /// permission; the demo uses it before the location terms are agreed to.
+    func startHeadingOnly() {
+        if isHeadingHardwareAvailable { manager.startUpdatingHeading() }
     }
 
     /// Waiting for a single fix (Siri, with the app in the background).
@@ -90,7 +100,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         authorizationStatus = manager.authorizationStatus
-        if isAuthorized { start() }
+        if isAuthorized, mayStart { start() }
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {

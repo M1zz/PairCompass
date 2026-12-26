@@ -29,6 +29,32 @@ protocol BeaconSyncService: AnyObject {
     /// This phone's iCloud account as CloudKit names it, so a kick can follow
     /// the person across reinstalls. Nil when unknown.
     func accountName() async -> String?
+
+    /// Takes the position off a seat whose sitter has been gone longer than a
+    /// seat is held. The seat itself, and the name on it, stay as they are.
+    func clearOldLocation(groupCode: String, slot: Int) async throws
+
+    /// Keeps a copy of one day's provision record (`ProvisionEntry`).
+    func saveProvision(_ entry: ProvisionEntry, memberID: String) async throws
+    func deleteProvisions(_ entryIDs: [String], memberID: String) async throws
+
+    /// 만나기 약속, by record name. Missing ones are simply not returned.
+    func fetchMeetups(ids: [String]) async throws -> [Meetup]
+    /// Throws `SyncError.meetupChanged`, writing nothing, when the other side
+    /// changed it since it was last read.
+    func saveMeetup(_ meetup: Meetup) async throws
+    /// Like `syncPokeSubscriptions`, for promises.
+    func syncMeetupSubscriptions(_ seats: [Seat]) async throws
+}
+
+/// What a stand-in without a server has no use for.
+extension BeaconSyncService {
+    func clearOldLocation(groupCode: String, slot: Int) async throws {}
+    func saveProvision(_ entry: ProvisionEntry, memberID: String) async throws {}
+    func deleteProvisions(_ entryIDs: [String], memberID: String) async throws {}
+    func fetchMeetups(ids: [String]) async throws -> [Meetup] { [] }
+    func saveMeetup(_ meetup: Meetup) async throws {}
+    func syncMeetupSubscriptions(_ seats: [Seat]) async throws {}
 }
 
 extension BeaconSyncService {
@@ -53,6 +79,8 @@ enum SyncError: LocalizedError {
     /// Someone else holds the seat I tried to write. Never shown: the app
     /// moves to a free seat instead.
     case seatTaken
+    /// The promise changed on the other phone a moment before mine.
+    case meetupChanged
     case underlying(String)
 
     var errorDescription: String? {
@@ -69,6 +97,8 @@ enum SyncError: LocalizedError {
             return String(localized: "알림이 꺼져 있어요. 설정 앱에서 서로나침반 알림을 켜 주세요.")
         case .seatTaken:
             return nil
+        case .meetupChanged:
+            return String(localized: "그 사이 상대가 약속을 바꿨어요. 다시 확인해 주세요.")
         case .underlying(let message):
             return message
         }

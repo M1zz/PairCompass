@@ -43,6 +43,34 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
     var onPokeOpened: (@MainActor (Poke) -> Void)?
 
     static let category = "POKE"
+    static let meetupCategory = "MEETUP"
+
+    /// A notification about a promise, or about its time having come.
+    struct MeetupTap: Equatable {
+        var groupCode: String
+        var partnerID: String
+        /// It is time to meet, rather than news about the promise.
+        var isTime: Bool
+    }
+
+    /// Buffered like `openedPoke`, for a tap that cold-launches the app.
+    var openedMeetup: MeetupTap?
+    var onMeetupOpened: (@MainActor (MeetupTap) -> Void)?
+    /// A promise changed while the app is open.
+    var onMeetupChanged: (@MainActor () -> Void)?
+    /// The monthly notice of who received my position was tapped.
+    var openedLocationNotice = false
+
+    private func meetupTap(from content: UNNotificationContent) -> MeetupTap? {
+        let isTime = content.categoryIdentifier == MeetupAlarm.category
+        guard isTime || content.categoryIdentifier == Self.meetupCategory else { return nil }
+        let info = content.userInfo
+        let fields = (CKNotification(fromRemoteNotificationDictionary: info) as? CKQueryNotification)?.recordFields
+        guard let groupCode = (fields?["groupCode"] ?? info["groupCode"]) as? String else { return nil }
+        return MeetupTap(groupCode: groupCode,
+                         partnerID: (fields?["changedBy"] ?? info["changedBy"]) as? String ?? "",
+                         isTime: isTime)
+    }
     static let turnOnSharingAction = "TURN_ON_SHARING"
 
     var isAuthorized: Bool {
@@ -140,7 +168,9 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 willPresent notification: UNNotification) async
     -> UNNotificationPresentationOptions {
-        if let poke = poke(from: notification.request.content.userInfo) {
+        if meetupTap(from: notification.request.content) != nil {
+            onMeetupChanged?()
+        } else if let poke = poke(from: notification.request.content.userInfo) {
             lastReceivedPoke = poke
         }
         return [.banner, .sound, .list]
@@ -148,7 +178,18 @@ final class PushService: NSObject, UNUserNotificationCenterDelegate {
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
                                 didReceive response: UNNotificationResponse) async {
-        guard let poke = poke(from: response.notification.request.content.userInfo) else { return }
+        let content = response.notification.request.content
+        if content.categoryIdentifier == LocationNotice.category {
+            openedLocationNotice = true
+            return
+        }
+        if let tap = meetupTap(from: content) {
+            openedMeetup = tap
+            onMeetupOpened?(tap)
+            clearBadge()
+            return
+        }
+        guard let poke = poke(from: content.userInfo) else { return }
         lastReceivedPoke = poke
         openedPoke = poke
         onPokeOpened?(poke)
@@ -207,6 +248,17 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didRegisterForRemoteNotificationsWithDeviceToken token: Data) {
         MainActor.assumeIsolated { PushService.shared.didRegisterWithAPNs() }
+    }
+
+    /// A promise changed while the app was away: plan its alarm, or drop it.
+    /// Nothing about position happens here.
+    func application(_ application: UIApplication,
+                     didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+                     fetchCompletionHandler done: @escaping (UIBackgroundFetchResult) -> Void) {
+        Task { @MainActor in
+            await AppModel.shared.meetups.refresh()
+            done(.newData)
+        }
     }
 
     func application(_ application: UIApplication,

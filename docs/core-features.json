@@ -29,6 +29,20 @@
       "expect": "그 순간이 한 줄로만 남고 이름과 시간이 맞다"
     },
     {
+      "id": "meetup-promise",
+      "test": "PairCompassTests/MeetupTests",
+      "title": "만나기 약속이 상대 답으로 체결되고 그때 울림",
+      "steps": ["한 폰에서 내일 시간으로 약속을 보낸다", "다른 폰에서 좋아요를 누른다", "약속한 시간까지 기다린다"],
+      "expect": "답하기 전에는 미체결, 답하면 두 폰 모두 체결로 보이고, 10분 전과 정각에 두 폰이 울린다"
+    },
+    {
+      "id": "location-consent",
+      "test": "PairCompassTests/LocationConsentTests",
+      "title": "동의하기 전에는 위치가 나가지 않음",
+      "steps": ["처음 여는 폰에서 그룹을 만든다", "나중에 할게요를 누른다", "방향 나누기를 켠다"],
+      "expect": "동의하기 전에는 상대에게 내 쪽이 보이지 않고, 켜려고 하면 동의를 다시 묻는다"
+    },
+    {
       "id": "purchase-rules",
       "test": "PairCompassTests/ProAccessTests",
       "title": "결제가 맞게 열림",

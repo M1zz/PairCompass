@@ -3134,6 +3134,878 @@
           }
         }
       }
+    },
+    "그 사이 상대가 약속을 바꿨어요. 다시 확인해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They just changed the plan. Please take another look."
+          }
+        }
+      }
+    },
+    "%@님이 만나자고 해요. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ wants to meet. %2$@"
+          }
+        }
+      }
+    },
+    "만나기 약속 잡기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan a time to meet"
+          }
+        }
+      }
+    },
+    "위치 동의 철회" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw Location Consent"
+          }
+        }
+      }
+    },
+    "위치 동의를 철회할까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw your location consent?"
+          }
+        }
+      }
+    },
+    "철회하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Withdraw"
+          }
+        }
+      }
+    },
+    "방향 나누기가 꺼지고 내 위치와 제공 내역을 지워요. 그룹과 약속은 그대로예요. 다시 켜면 동의를 새로 물어봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sharing turns off, and your location and sharing history are deleted. Your groups and plans stay. If you turn sharing back on, we'll ask for consent again."
+          }
+        }
+      }
+    },
+    "위치 동의" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Consent"
+          }
+        }
+      }
+    },
+    "위치기반서비스 이용약관" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Service Terms"
+          }
+        }
+      }
+    },
+    "내 위치 제공 내역" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location Sharing History"
+          }
+        }
+      }
+    },
+    "서로의 방향을 보려면\n위치가 필요해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To point you to each other,\nwe need your location"
+          }
+        }
+      }
+    },
+    "정확한 위치는 보내지 않아요. 평소엔 약 500m, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 흐려서 보내요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your exact location is never sent. It's blurred to about 500 m, or about 25 m only when someone in your group is within 2 km."
+          }
+        }
+      }
+    },
+    "모두 동의해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree to all"
+          }
+        }
+      }
+    },
+    "위치기반서비스 이용약관에 동의해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I agree to the Location Service Terms"
+          }
+        }
+      }
+    },
+    "약관 보기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read the terms"
+          }
+        }
+      }
+    },
+    "같은 그룹 사람에게 내 위치를 제공해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share my location with people in my groups"
+          }
+        }
+      }
+    },
+    "서로의 방향과 거리를 보여 주려고 제공해요. 누구에게 언제 제공했는지는 30일마다 모아서 알려 드려요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's used to show each other's direction and distance. Every 30 days, we'll tell you who received it and when."
+          }
+        }
+      }
+    },
+    "만 14세 이상이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I'm 14 or older"
+          }
+        }
+      }
+    },
+    "나중에 할게요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Now"
+          }
+        }
+      }
+    },
+    "시작하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        }
+      }
+    },
+    "상호: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business name: %@"
+          }
+        }
+      }
+    },
+    "주소: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address: %@"
+          }
+        }
+      }
+    },
+    "전화: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone: %@"
+          }
+        }
+      }
+    },
+    "이메일: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email: %@"
+          }
+        }
+      }
+    },
+    "위치정보관리책임자: 대표자가 맡고 있어요. 위 연락처로 문의해 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Location information manager: the owner. Please use the contact details above."
+          }
+        }
+      }
+    },
+    "1. 사업자" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Who Runs This Service"
+          }
+        }
+      }
+    },
+    "2. 서비스 내용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. What the Service Does"
+          }
+        }
+      }
+    },
+    "같은 그룹에 있는 사람이 어느 쪽에, 얼마나 멀리 있는지 보여 주고 서로 마주보게 도와요. 기본 기능은 무료이고, 더 쓰고 싶은 기능은 Pro로 살 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It shows which way and how far away the people in your group are, and helps you face each other. The basics are free, and extra features are available with Pro."
+          }
+        }
+      }
+    },
+    "3. 위치를 얻고 쓰는 방법" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. How Your Location Is Used"
+          }
+        }
+      }
+    },
+    "앱을 쓰는 동안에만 아이폰의 위치 기능으로 위치를 얻어요. 폰을 떠나기 전에 약 500m 단위로, 그룹 사람이 2km 안에 있을 때만 약 25m 단위로 흐려요. 앱을 닫으면 위치를 얻지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app reads your location from iPhone only while you're using it. Before it leaves your phone, it's blurred to about 500 m, or about 25 m only when someone in your group is within 2 km. When the app is closed, your location isn't read."
+          }
+        }
+      }
+    },
+    "4. 위치를 받는 사람과 목적" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Who Receives It and Why"
+          }
+        }
+      }
+    },
+    "내가 들어가 있는 그룹의 사람에게, 서로의 방향과 거리를 보여 주려고 제공해요. 그 밖의 누구에게도 제공하지 않고 광고나 분석에 쓰지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It goes to the people in your groups, to show each other's direction and distance. It's never given to anyone else or used for ads or analytics."
+          }
+        }
+      }
+    },
+    "5. 제공 내역 알림" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Sharing Notices"
+          }
+        }
+      }
+    },
+    "받은 사람, 제공한 때, 목적을 30일마다 모아서 이 폰으로 알려 드려요. 그 전에도 그룹 탭의 내 위치 제공 내역에서 언제든 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every 30 days, this phone tells you who received your location, when, and why. You can check any time under Location Sharing History in the Group tab."
+          }
+        }
+      }
+    },
+    "6. 보관하는 기간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. How Long It's Kept"
+          }
+        }
+      }
+    },
+    "마지막으로 보낸 흐린 위치 하나만 두고, 새로 보내면 덮어써요. 방향 나누기를 끄거나 그룹을 나가면 바로 지워요. 앱을 오래 열지 않으면 7일이 지난 뒤부터 아무에게도 보이지 않고, 그 뒤 그룹 사람이 앱을 열 때 지워져요. 지나온 길은 저장하지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only your last blurred location is kept, and each new one replaces it. It's deleted as soon as you turn sharing off or leave the group. If you don't open the app for 7 days, nobody can see it anymore, and it's deleted the next time someone in the group opens the app. Where you've been is never stored."
+          }
+        }
+      }
+    },
+    "7. 제공 기록의 보관" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Sharing Records"
+          }
+        }
+      }
+    },
+    "위치정보법 제16조 제2항에 따라 누구에게 언제 제공했는지를 자동으로 기록하고 6개월 동안 보관해요. 이 기록에 위치는 들어가지 않아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under Article 16(2) of Korea's Location Information Act, a record of who received your location and when is made automatically and kept for 6 months. It doesn't include the location itself."
+          }
+        }
+      }
+    },
+    "8. 내 권리" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "8. Your Rights"
+          }
+        }
+      }
+    },
+    "방향 나누기를 꺼서 언제든 잠시 멈출 수 있어요. 그룹 탭의 위치 동의 철회로 동의를 거둘 수 있고, 그러면 내 위치와 제공 기록을 바로 지워요. 기록을 보여 달라거나 잘못된 것을 고쳐 달라고 요청할 수도 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can pause any time by turning sharing off. To withdraw consent, use Withdraw Location Consent in the Group tab, and your location and sharing records are deleted right away. You can also ask to see your records or have mistakes corrected."
+          }
+        }
+      }
+    },
+    "9. 만 14세 미만" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "9. Under 14"
+          }
+        }
+      }
+    },
+    "만 14세 미만은 이 서비스를 쓸 수 없어요. 만 14세 미만의 위치를 받은 것을 알게 되면 바로 지워요. 법정대리인도 지워 달라고 요청할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service isn't for anyone under 14. If we learn we've received the location of someone under 14, we delete it right away. A legal guardian can also ask for this."
+          }
+        }
+      }
+    },
+    "10. 손해배상과 분쟁" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "10. Damages and Disputes"
+          }
+        }
+      }
+    },
+    "사업자가 위치정보법을 어겨 손해가 생기면 배상을 요구할 수 있어요. 다툼이 풀리지 않으면 방송미디어통신위원회에 재정을 신청하거나 개인정보분쟁조정위원회에 조정을 신청할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you're harmed because we broke the Location Information Act, you can claim damages. If a dispute can't be settled, you can apply to the Korea Media Communications Commission for a ruling or to the Personal Information Dispute Mediation Committee for mediation."
+          }
+        }
+      }
+    },
+    "11. 시행일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "11. Effective Date"
+          }
+        }
+      }
+    },
+    "이 약관은 2026년 12월 26일부터 시행해요. 바뀌면 앱에서 먼저 알리고, 중요한 내용이면 다시 동의를 받아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These terms take effect on December 26, 2026. We'll tell you in the app before they change, and ask for your consent again if the change matters."
+          }
+        }
+      }
+    },
+    "받은 사람: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Received by: %@"
+          }
+        }
+      }
+    },
+    "%@부터 %@까지 %lld번" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ to %2$@, %3$lld times"
+          }
+        }
+      }
+    },
+    "서로의 방향과 거리를 보여 주려고 제공했어요. 위치 자체는 기록하지 않고, 내역은 6개월 뒤에 지워요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shared to show each other's direction and distance. The location itself isn't recorded, and this history is deleted after 6 months."
+          }
+        }
+      }
+    },
+    "아직 제공한 내역이 없어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing Shared Yet"
+          }
+        }
+      }
+    },
+    "위치 제공 내역을 알려 드려요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Location Sharing Summary"
+          }
+        }
+      }
+    },
+    "지난 30일 동안 %@님에게 방향과 거리를 보여 주려고 내 위치를 제공했어요. 날짜별 내역은 앱에서 볼 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over the last 30 days, your location was shared with %@ to show direction and distance. Open the app to see it day by day."
+          }
+        }
+      }
+    },
+    "%@님과 만날 시간이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's time to meet %@"
+          }
+        }
+      }
+    },
+    "10분 뒤에 %@님과 만나요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meeting %@ in 10 minutes"
+          }
+        }
+      }
+    },
+    "만나기 약속" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan to Meet"
+          }
+        }
+      }
+    },
+    "%@님과 만나기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meet %@"
+          }
+        }
+      }
+    },
+    "날짜와 시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Date and time"
+          }
+        }
+      }
+    },
+    "내일부터 고를 수 있어요. %@님이 좋다고 하면 약속이 체결돼요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick any time from tomorrow. It's confirmed once %@ says yes."
+          }
+        }
+      }
+    },
+    "약속 보내기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
+          }
+        }
+      }
+    },
+    "약속대로 만났어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You met as planned"
+          }
+        }
+      }
+    },
+    "%@님이 만나자고 해요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wants to meet"
+          }
+        }
+      }
+    },
+    "%@님의 답을 기다리고 있어요. 아직 못 봤을 수도 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for %@ to answer. They may not have seen it yet."
+          }
+        }
+      }
+    },
+    "10분 전과 정각에 알려 드려요. 그때 앱을 열고 서로 마주봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll remind you 10 minutes before and right on time. Open the app then and face each other."
+          }
+        }
+      }
+    },
+    "좋아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sounds good"
+          }
+        }
+      }
+    },
+    "어려워요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I can't"
+          }
+        }
+      }
+    },
+    "알렸어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminded"
+          }
+        }
+      }
+    },
+    "다시 알리기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind again"
+          }
+        }
+      }
+    },
+    "약속 취소" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel plan"
+          }
+        }
+      }
+    },
+    "체결" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmed"
+          }
+        }
+      }
+    },
+    "미체결" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unconfirmed"
+          }
+        }
+      }
+    },
+    "시간을 정해 두고, 그때 함께 앱을 열어 마주봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a time, then open the app together and face each other."
+          }
+        }
+      }
+    },
+    "약속 잡기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan"
+          }
+        }
+      }
+    },
+    "날짜와 시간을 정해 약속하고, 그때 함께 앱을 열어 마주봐요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agree on a date and time, then open the app together and face each other."
+          }
+        }
+      }
+    },
+    "날짜와 시간을 정해 약속을 보내요. 상대는 무료로 답할 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a date and time and send it. They can answer for free."
+          }
+        }
+      }
+    },
+    "엄마" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mom"
+          }
+        }
+      }
+    },
+    "만날 시간이에요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's Time to Meet"
+          }
+        }
+      }
+    },
+    "%@님과 마주보려면 방향 나누기를 켜야 해요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on sharing to face %@."
+          }
+        }
+      }
+    },
+    "MEETUP_ASKED_TITLE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A plan to meet"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "만나기 약속이 왔어요"
+          }
+        }
+      }
+    },
+    "MEETUP_ASKED_BODY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wants to meet. Open the app to see the time and answer."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 만나자고 해요. 앱을 열어 시간을 보고 답해 주세요."
+          }
+        }
+      }
+    },
+    "MEETUP_AGREED_TITLE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your plan is confirmed"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약속이 체결됐어요"
+          }
+        }
+      }
+    },
+    "MEETUP_AGREED_BODY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ said yes. Open the app to check the time."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 좋다고 했어요. 앱을 열어 시간을 확인해 주세요."
+          }
+        }
+      }
+    },
+    "MEETUP_OFF_TITLE" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The plan is off"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "약속이 없어졌어요"
+          }
+        }
+      }
+    },
+    "MEETUP_OFF_BODY" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ can't make it this time."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@님이 이번 약속은 어렵다고 해요."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

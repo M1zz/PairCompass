@@ -63,6 +63,9 @@ enum PairCompassSpec: LeeoAppSpec {
 
     /// 그룹 탭 ▸ 앞으로 만들 기능. An `id` is never changed once given.
     static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "meetup", status: .building,
+              title: String(localized: "만나기 약속"),
+              detail: String(localized: "날짜와 시간을 정해 약속하고, 그때 함께 앱을 열어 마주봐요.")),
         .init(id: "invite.clip", status: .building,
               title: String(localized: "친구에게 링크로 마주보기 보내기"),
               detail: String(localized: "링크를 누르면 앱을 받지 않아도 바로 내 쪽 화살표가 보여요. 앱을 받으면 그 그룹으로 바로 이어져요.")),

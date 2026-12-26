@@ -114,6 +114,12 @@ enum ProShowcase {
                 groupChip(String(localized: "민준 · 서연 · 하린"), slot: 3, selected: false)
             }
             .environment(\.colorScheme, .dark)
+        case .meetup:
+            VStack(spacing: 10) {
+                meetupCard(String(localized: "지수"), slot: 4, state: .agreed)
+                meetupCard(String(localized: "엄마"), slot: 2, state: .pending)
+            }
+            .environment(\.colorScheme, .dark)
         case .partnerClock:
             VStack(spacing: 10) {
                 Text(Geo.formattedDistance(8_800_000))
@@ -126,6 +132,25 @@ enum ProShowcase {
             .monospacedDigit()
             .environment(\.colorScheme, .dark)
         }
+    }
+
+    /// Tomorrow's promise, as the 그룹 탭 shows it.
+    private static func meetupCard(_ name: String, slot: Int, state: Meetup.State) -> some View {
+        let person = Meetup.Person(memberID: "", name: name, slot: slot)
+        let meetup = Meetup(groupCode: "", from: person, to: person, meetAt: Meetup.suggested(),
+                            state: state, changedBy: "", changedAt: .now)
+        return HStack(spacing: 10) {
+            Circle().fill(GroupSlot.color(for: slot)).frame(width: 10, height: 10)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: name).fontWeight(.semibold)
+                Text(verbatim: meetup.when).foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+            MeetupStateLabel(meetup: meetup)
+        }
+        .padding(14)
+        .frame(width: 310)
+        .background(RoundedRectangle(cornerRadius: 18).fill(.white.opacity(0.1)))
     }
 
     private static var lockScreenLine: some View {
