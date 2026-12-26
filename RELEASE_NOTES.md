@@ -1,3 +1,21 @@
+## 2026.52.2
+
+### 앱스토어 (한국어)
+
+만날 시간을 약속하고 상대의 답을 받을 수 있어요
+체결된 약속은 10분 전과 정각에 알려 드려요
+상대가 있는 곳이 지금 몇 시인지 보여 드려요
+초대 링크를 누르면 앱 없이도 화살표가 보여요
+위치를 나누기 전에 먼저 동의를 여쭤봐요
+
+### App Store (en)
+
+Plan a time to meet and get their answer
+Reminders 10 minutes before and on time
+See what time it is where they are
+Invite links work even without the app
+We ask before sharing your location
+
 ## 2026.52.1
 
 ### 앱스토어 (한국어)

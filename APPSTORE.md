@@ -47,6 +47,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 홈 화면과 잠금 화면 위젯
 알림을 꺼 두어도 누가 불렀는지 위젯에서 보기
 여러 그룹에 들어가 화면을 바꿔 가며 마주보기
+날짜와 시간을 정해 만나기 약속 보내기 (받고 답하는 건 무료)
 마주보는 중에 지금 보고 있다고 알리기
 Pro는 1년 구독이나 한 번 사서 평생 쓸 수 있고, 소중한 사람에게 선물할 수도 있어요.
 1년 구독은 갱신일 24시간 전까지 끄지 않으면 저절로 이어지고, App Store 계정 설정에서 관리할 수 있어요.
@@ -125,6 +126,7 @@ See every time they looked your way
 Home Screen and Lock Screen widgets
 See who called you in a widget, even with notifications off
 Join more groups and switch between them
+Send a plan to meet at a set date and time (answering is free)
 Let them know you're looking their way, while you face them
 Get Pro yearly or once for life, or give it to someone you love.
 The yearly plan renews automatically unless turned off at least 24 hours before it renews. Manage it in your App Store account settings.
