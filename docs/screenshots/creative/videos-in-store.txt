@@ -1,0 +1,5 @@
+검색 결과 영상(search.mp4)과 앱 미리보기 영상(app-preview.mp4)은 App Store 에 올라가 있어 레포에서 지웠다.
+DeployBar 가 스토어의 영상을 지킨다: search.png 가 있어도 영상을 그림으로 바꾸지 않는다.
+
+올라가 있는지 보기:  DeployBar --searchvideo 서로나침반
+되살리기:            git checkout 0439aee -- docs/screenshots/creative docs/screenshots/preview
