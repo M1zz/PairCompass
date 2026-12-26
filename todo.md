@@ -12,7 +12,7 @@
 - [x] 만나기 약속: 내일부터, 미체결 → 체결, 10분 전 · 정각 알림. 만들기는 Pro, 답하기는 무료
 - [x] CloudKit Development 에 Meetup · Provision 추가 (cktool)
 - [x] LeeoKit 4.0.3
-- [ ] 사람: 약관에 넣을 주소 · 전화번호 정하기 (`OperatorInfo`, 출시 전 필수)
+- [x] 약관에 신고서와 같은 주소 · 전화번호 (`OperatorInfo`)
 - [ ] 사람: CloudKit Console 에서 스키마를 Production 으로 배포 (Meetup · Provision, 출시 전 필수)
 - [ ] 두 실기기로 확인: 약속 푸시 도착, 체결 뒤 보낸 쪽 폰이 닫혀 있어도 정각에 울리나
 - [ ] QA 세션: `PairCompassUITests/QA` 실행 인자에 `-LocationConsent YES` 더하기 (안 하면 동의 화면에 막힘)

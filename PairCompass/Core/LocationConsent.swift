@@ -17,9 +17,9 @@ struct LocationConsent: Codable, Equatable {
 enum OperatorInfo {
     static let name = "리이오"
     static let email = PairCompassSpec.developerEmail
-    /// Both belong in the terms. Published only once the owner says so.
-    static let address: String? = nil
-    static let phone: String? = nil
+    /// The law wants both in the terms. The same as on the filed report (2026-12-26).
+    static let address = "경기도 용인시 수지구 풍덕천로 76, 908동 1803호(풍덕천동, 용인수지신정마을9단지)"
+    static let phone = "010-2375-5880"
 }
 
 // MARK: - 제공 기록

@@ -56,6 +56,15 @@ final class LocationConsentTests: XCTestCase {
         XCTAssertTrue(again.ledger.log.entries.isEmpty)
     }
 
+    /// 위치정보법이 약관에 적으라고 한 사업자 정보.
+    func testTermsNameTheOperator() throws {
+        let first = try XCTUnwrap(LocationTermsScreen.articles.first).body
+        for fact in [OperatorInfo.name, OperatorInfo.address, OperatorInfo.phone, OperatorInfo.email] {
+            XCTAssertFalse(fact.isEmpty)
+            XCTAssertTrue(first.contains(fact))
+        }
+    }
+
     func testRecordIsOnePerGroupPerDay() {
         var log = ProvisionLog()
         let day = Date(timeIntervalSince1970: 1_798_200_000)

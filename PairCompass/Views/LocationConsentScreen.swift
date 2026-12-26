@@ -120,11 +120,13 @@ struct LocationTermsScreen: View {
     }
 
     static var articles: [Article] {
-        var contact = [String(localized: "상호: \(OperatorInfo.name)")]
-        if let address = OperatorInfo.address { contact.append(String(localized: "주소: \(address)")) }
-        if let phone = OperatorInfo.phone { contact.append(String(localized: "전화: \(phone)")) }
-        contact.append(String(localized: "이메일: \(OperatorInfo.email)"))
-        contact.append(String(localized: "위치정보관리책임자: 대표자가 맡고 있어요. 위 연락처로 문의해 주세요."))
+        let contact = [
+            String(localized: "상호: \(OperatorInfo.name)"),
+            String(localized: "주소: \(OperatorInfo.address)"),
+            String(localized: "전화: \(OperatorInfo.phone)"),
+            String(localized: "이메일: \(OperatorInfo.email)"),
+            String(localized: "위치정보관리책임자: 대표자가 맡고 있어요. 위 연락처로 문의해 주세요."),
+        ]
         return [
             .init(title: String(localized: "1. 사업자"), body: contact.joined(separator: "\n")),
             .init(title: String(localized: "2. 서비스 내용"),
