@@ -125,4 +125,13 @@ final class MeetupTests: XCTestCase {
         await yours.refresh()
         XCTAssertTrue(yours.live().isEmpty, "취소하면 상대 폰에서도 사라진다")
     }
+
+    func testWaitingFigureComesNearerAsITurn() {
+        XCTAssertEqual(Meetup.approach(offAxis: 180), 0)
+        XCTAssertEqual(Meetup.approach(offAxis: 0), 1)
+        XCTAssertLessThan(Meetup.approach(offAxis: 120), Meetup.approach(offAxis: 60))
+        // The last of the turn covers the most ground.
+        XCTAssertLessThan(Meetup.approach(offAxis: 90), 0.5)
+        XCTAssertEqual(Meetup.approach(offAxis: 400), 0)
+    }
 }

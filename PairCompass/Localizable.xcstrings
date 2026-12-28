@@ -4006,6 +4006,26 @@
           }
         }
       }
+    },
+    "%@님이 기다리고 있어요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is waiting for you"
+          }
+        }
+      }
+    },
+    "화살표 쪽으로 돌아서 만나러 가요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn toward the arrow and go meet them"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

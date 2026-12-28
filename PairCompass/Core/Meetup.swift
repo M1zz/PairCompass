@@ -74,6 +74,14 @@ struct Meetup: Codable, Equatable, Identifiable {
             && now < meetAt.addingTimeInterval(Self.late)
     }
 
+    /// How near I am to someone already waiting at the promised time, from
+    /// how far I still have to turn: 0 with my back to them, 1 face to face.
+    /// The last of the turn covers the most ground, like the last steps of a walk.
+    static func approach(offAxis: Double) -> Double {
+        let turned = 1 - min(max(offAxis, 0), 180) / 180
+        return turned * turned
+    }
+
     func partner(of memberID: String) -> Person { from.memberID == memberID ? to : from }
 
     /// They asked and I have not answered.

@@ -81,31 +81,89 @@ struct SignalPop: Identifiable {
     }
 }
 
-/// Laid over the dial; draws every flight still in the air. Not clipped: the
-/// light leaves past the edge of the screen and comes in from beyond it.
+/// The lights in the air and the bursts where two of them met. Kept apart
+/// from the compass screen so a light coming or going redraws only the layer
+/// that draws them, not the whole screen.
+@MainActor
+@Observable
+final class SignalStage {
+    private(set) var flights: [SignalFlight] = []
+    private(set) var pops: [SignalPop] = []
+
+    /// Puts a light in the air. Mine going out and theirs coming in on the
+    /// same line meet halfway and burst: then this returns how long until
+    /// they do.
+    @discardableResult
+    func launch(_ flight: SignalFlight) -> TimeInterval? {
+        var flight = flight
+        var wait: TimeInterval?
+        if let index = flights.firstIndex(where: {
+            $0.inbound != flight.inbound && $0.endsAt == nil
+                && abs(Geo.shortestDelta(from: $0.angle, to: flight.angle)) < 25
+        }), let meeting = SignalFlight.meeting(flights[index], flight) {
+            flights[index].endsAt = meeting.date
+            flight.endsAt = meeting.date
+            let pop = SignalPop(start: meeting.date, angle: flight.angle, distance: meeting.distance,
+                                colors: [flights[index].color, flight.color])
+            pops.append(pop)
+            let until = meeting.date.timeIntervalSinceNow
+            wait = until
+            Task {
+                try? await Task.sleep(for: .seconds(until + SignalPop.lifetime))
+                pops.removeAll { $0.id == pop.id }
+            }
+        }
+        flights.append(flight)
+        let id = flight.id
+        Task {
+            try? await Task.sleep(for: .seconds(SignalFlight.lifetime))
+            flights.removeAll { $0.id == id }
+        }
+        return wait
+    }
+}
+
+/// Laid over the dial; draws every flight still in the air. Not clipped to
+/// the dial: the light leaves past the edge of the screen and comes in from
+/// beyond it.
 struct SignalFlightsLayer: View {
-    let flights: [SignalFlight]
-    var pops: [SignalPop] = []
+    let stage: SignalStage
+
+    /// Heart and sparkle glyphs are laid out once a frame at this size and
+    /// scaled as they are drawn. Laying each one out at its own size every
+    /// frame is what made a burst stutter.
+    private static let glyphSize: CGFloat = 26
+
+    private struct Glyph: Hashable {
+        var symbol: String
+        var color: Color
+    }
 
     var body: some View {
         GeometryReader { proxy in
-            // Far enough to be off screen in every direction. A canvas only
-            // draws inside itself, so it is made that big around the dial.
+            // How far a light travels: well past the screen in every direction.
             let reach = max(proxy.size.width, proxy.size.height) * 1.5
-            let side = reach * 2 + 80
+            // The canvas covers the screen and no more. Nothing beyond the
+            // edge can be seen, and a canvas as wide as the flight itself was
+            // some twenty screens of pixels to fill on every frame.
+            let dial = proxy.frame(in: .global)
+            let screen = UIScreen.main.bounds.size
+            let center = CGPoint(x: dial.midX, y: dial.midY)
+            let flights = stage.flights
+            let pops = stage.pops
             TimelineView(.animation(paused: flights.isEmpty && pops.isEmpty)) { timeline in
                 Canvas { context, _ in
-                    let center = CGPoint(x: side / 2, y: side / 2)
                     for flight in flights {
                         draw(flight, at: timeline.date, center: center, reach: reach, in: &context)
                     }
+                    var glyphs: [Glyph: GraphicsContext.ResolvedText] = [:]
                     for pop in pops {
-                        draw(pop, at: timeline.date, center: center, reach: reach, in: &context)
+                        draw(pop, at: timeline.date, center: center, reach: reach, glyphs: &glyphs, in: &context)
                     }
                 }
             }
-            .frame(width: side, height: side)
-            .position(x: proxy.size.width / 2, y: proxy.size.height / 2)
+            .frame(width: screen.width, height: screen.height)
+            .position(x: screen.width / 2 - dial.minX, y: screen.height / 2 - dial.minY)
         }
         .allowsHitTesting(false)
     }
@@ -114,6 +172,16 @@ struct SignalFlightsLayer: View {
         let radians = angle * .pi / 180
         return CGPoint(x: center.x + sin(radians) * reach * distance,
                        y: center.y - cos(radians) * reach * distance)
+    }
+
+    /// A soft round light. A gradient rather than a blur: it looks the same
+    /// and costs a fraction to draw.
+    private func glow(at p: CGPoint, radius: CGFloat, color: Color, in context: inout GraphicsContext) {
+        let gradient = Gradient(stops: [.init(color: color, location: 0),
+                                        .init(color: color.opacity(0.55), location: 0.35),
+                                        .init(color: color.opacity(0), location: 1)])
+        context.fill(Path(ellipseIn: CGRect(x: p.x - radius, y: p.y - radius, width: radius * 2, height: radius * 2)),
+                     with: .radialGradient(gradient, center: p, startRadius: 0, endRadius: radius))
     }
 
     private func draw(_ flight: SignalFlight, at now: Date, center: CGPoint, reach: CGFloat,
@@ -155,10 +223,7 @@ struct SignalFlightsLayer: View {
         let d = flight.distance(at: now)
         let s = size(d)
         let p = point(angle: flight.angle, distance: d, center: center, reach: reach)
-        var glow = context
-        glow.addFilter(.blur(radius: s * 0.9))
-        glow.fill(Path(ellipseIn: CGRect(x: p.x - s, y: p.y - s, width: s * 2, height: s * 2)),
-                  with: .color(flight.color.opacity(0.75)))
+        glow(at: p, radius: s * 2.4, color: flight.color.opacity(0.75), in: &context)
         context.fill(Path(ellipseIn: CGRect(x: p.x - s / 2, y: p.y - s / 2, width: s, height: s)),
                      with: .color(flight.color))
         let core = s * 0.38
@@ -167,6 +232,7 @@ struct SignalFlightsLayer: View {
     }
 
     private func draw(_ pop: SignalPop, at now: Date, center: CGPoint, reach: CGFloat,
+                      glyphs: inout [Glyph: GraphicsContext.ResolvedText],
                       in context: inout GraphicsContext) {
         let elapsed = now.timeIntervalSince(pop.start)
         guard elapsed >= 0, elapsed < SignalPop.lifetime else { return }
@@ -176,27 +242,31 @@ struct SignalFlightsLayer: View {
         // A quick white flash where they met.
         if k < 0.3 {
             let f = k / 0.3
-            let r = 12 + 50 * f
-            var flash = context
-            flash.addFilter(.blur(radius: 8))
-            flash.fill(Path(ellipseIn: CGRect(x: origin.x - r, y: origin.y - r, width: r * 2, height: r * 2)),
-                       with: .color(.white.opacity(0.8 * (1 - f))))
+            glow(at: origin, radius: 28 + 50 * f, color: .white.opacity(0.8 * (1 - f)), in: &context)
         }
 
         // Bits spring out, overshoot their size, drift down a little and fade.
         let spread = 1 - pow(1 - k, 3)
         let scale = k < 0.15 ? k / 0.15 * 1.25 : 1.25 - (k - 0.15) / 0.85 * 1.25
         for bit in pop.bits {
-            let p = CGPoint(x: origin.x + cos(bit.angle) * bit.speed * spread,
-                            y: origin.y + sin(bit.angle) * bit.speed * spread + 40 * k * k)
             let s = bit.size * max(scale, 0)
             guard s > 0.5 else { continue }
+            let key = Glyph(symbol: bit.symbol, color: bit.color)
+            let glyph: GraphicsContext.ResolvedText
+            if let known = glyphs[key] {
+                glyph = known
+            } else {
+                glyph = context.resolve(Text(Image(systemName: bit.symbol))
+                    .font(.system(size: Self.glyphSize, weight: .bold))
+                    .foregroundColor(bit.color))
+                glyphs[key] = glyph
+            }
             var piece = context
             piece.opacity = 1 - k * k
-            piece.draw(Text(Image(systemName: bit.symbol))
-                        .font(.system(size: s, weight: .bold))
-                        .foregroundColor(bit.color),
-                       at: p)
+            piece.translateBy(x: origin.x + cos(bit.angle) * bit.speed * spread,
+                              y: origin.y + sin(bit.angle) * bit.speed * spread + 40 * k * k)
+            piece.scaleBy(x: s / Self.glyphSize, y: s / Self.glyphSize)
+            piece.draw(glyph, at: .zero)
         }
     }
 }
