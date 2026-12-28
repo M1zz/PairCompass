@@ -1,3 +1,17 @@
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+마주보고 신호를 주고받을 때 더 부드러워요
+약속 시간에 먼저 온 상대가 화면에 보여요
+돌아설수록 기다리는 사람이 가까워져요
+
+### App Store (en)
+
+Smoother signals while facing each other
+See them waiting when it's time to meet
+They come closer as you turn toward them
+
 ## 2026.52.2
 
 ### 앱스토어 (한국어)
