@@ -25,6 +25,9 @@ struct CompassDial: View {
     /// Counts heartbeats while facing each other. Every change makes the dial
     /// throb once and send a ring outward.
     var beat: Int = 0
+    /// At the promised time they are already waiting: how near I am to them,
+    /// 0 far away to 1 arrived. Their figure in the middle comes closer as I turn.
+    var waitingApproach: Double?
     /// My back is turned on the focused member. Purely for fun: the dial
     /// tosses its head and sulks.
     var isSulking: Bool = false
@@ -115,6 +118,19 @@ struct CompassDial: View {
                 bezel(size: size)
                     .rotationEffect(.degrees(dialRotation))
 
+                if let waitingApproach {
+                    // Under the arrows: the one who is waiting, far and faint
+                    // at first, nearer and clearer with every step of the turn.
+                    Image(systemName: waitingApproach > 0.8 ? "figure.wave" : "figure.stand")
+                        .font(.system(size: size * 0.3, weight: .medium))
+                        .contentTransition(.symbolEffect(.replace))
+                        .foregroundStyle(.white.opacity(0.22 + 0.7 * waitingApproach))
+                        .scaleEffect(0.2 + 0.8 * waitingApproach)
+                        .animation(.easeOut(duration: 0.3), value: waitingApproach)
+                        .transition(.opacity)
+                        .accessibilityHidden(true)
+                }
+
                 if needles.isEmpty {
                     Image(systemName: "questionmark")
                         .font(.system(size: size * 0.12, weight: .semibold))
@@ -139,6 +155,7 @@ struct CompassDial: View {
 
                 topMarker(size: size)
             }
+            .animation(.easeInOut(duration: 0.4), value: waitingApproach != nil)
             .animation(.spring(duration: 0.35, bounce: 0.6), value: isSulking)
             // 흥! One sharp toss of the head as the back turns.
             .keyframeAnimator(initialValue: 0.0, trigger: isSulking) { dial, angle in

@@ -18,8 +18,7 @@ struct CompassScreen: View {
     /// Heartbeats since the two of us turned to each other.
     /// Bumped by every signal sent or received; the dial and the screen pulse once.
     @State private var beat = 0
-    @State private var flights: [SignalFlight] = []
-    @State private var pops: [SignalPop] = []
+    @State private var stage = SignalStage()
     @State private var lastSignalTap = Date.distantPast
     /// My back is turned on the person the compass is about.
     @State private var isSulking = false
@@ -198,30 +197,8 @@ struct CompassScreen: View {
     }
 
     private func launch(_ flight: SignalFlight) {
-        var flight = flight
-        // Mine going out and theirs coming in, on the same line: they meet
-        // halfway and burst.
-        if let index = flights.firstIndex(where: {
-            $0.inbound != flight.inbound && $0.endsAt == nil
-                && abs(Geo.shortestDelta(from: $0.angle, to: flight.angle)) < 25
-        }), let meeting = SignalFlight.meeting(flights[index], flight) {
-            flights[index].endsAt = meeting.date
-            flight.endsAt = meeting.date
-            let pop = SignalPop(start: meeting.date, angle: flight.angle, distance: meeting.distance,
-                                colors: [flights[index].color, flight.color])
-            pops.append(pop)
-            let wait = meeting.date.timeIntervalSinceNow
-            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { Self.feelPop() }
-            Task {
-                try? await Task.sleep(for: .seconds(wait + SignalPop.lifetime))
-                pops.removeAll { $0.id == pop.id }
-            }
-        }
-        flights.append(flight)
-        Task {
-            try? await Task.sleep(for: .seconds(SignalFlight.lifetime))
-            flights.removeAll { $0.id == flight.id }
-        }
+        guard let wait = stage.launch(flight) else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) { Self.feelPop() }
     }
 
     /// On a screen full of their colour, their light would vanish.
@@ -272,6 +249,18 @@ struct CompassScreen: View {
         return off < 60 ? Int(off / 6) + 1 : 0
     }
 
+    /// It is the promised time and they are already there, looking my way:
+    /// how near I am to them as I turn. Nil when nobody is waiting.
+    private var waitingApproach: Double? {
+        let _ = now
+        guard !model.isMutual, let member = model.focusedMember, member.isFacingMe,
+              !member.snapshot.isStale, let angle = member.needleAngle,
+              let meetup = model.meetups.current(with: member.memberID, in: model.groupCode),
+              meetup.isTime(), !model.meetups.isKept(meetup)
+        else { return nil }
+        return Meetup.approach(offAxis: Geo.offAxis(angle))
+    }
+
     // MARK: - The compass
 
     private var compass: some View {
@@ -288,6 +277,7 @@ struct CompassScreen: View {
                         isMutual: model.isMutual,
                         mutualColor: isColored ? .white : model.focusedMember?.color ?? .orange,
                         beat: beat,
+                        waitingApproach: waitingApproach,
                         isSulking: isSulking)
                 .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).midY } action: { dialCenterY = $0 }
                 // The dial is the screen: it takes the room first, the words fit around it.
@@ -298,7 +288,7 @@ struct CompassScreen: View {
                 .animation(.easeInOut(duration: 0.4), value: model.isMutual)
                 .accessibilityElement()
                 .accessibilityLabel(accessibilityDial)
-                .overlay { SignalFlightsLayer(flights: flights, pops: pops) }
+                .overlay { SignalFlightsLayer(stage: stage) }
 
             readout
         }
@@ -333,6 +323,13 @@ struct CompassScreen: View {
                     Text(member.isFacingMe
                          ? String(localized: "\(member.name)님이 보고 있는데요")
                          : String(localized: "삐진 게 아니라면 돌아서 주세요"))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                } else if waitingApproach != nil {
+                    Text("\(member.name)님이 기다리고 있어요")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(member.color)
+                    Text("화살표 쪽으로 돌아서 만나러 가요")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 } else if member.isFacingMe {
