@@ -360,7 +360,7 @@
 				};
 			};
 			buildConfigurationList = AA000000000000000000000A /* Build configuration list for PBXProject "PairCompass" */;
-			developmentRegion = ko;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				ko,
