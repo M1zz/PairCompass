@@ -9,6 +9,8 @@ struct GroupScreen: View {
     /// "앱을 더 좋게 만들 기록 보내기" — off until the person turns it on.
     @AppStorage(LeeoImprovementData.key) private var sendsImprovementData = false
     @State private var isWorking = false
+    /// 코드로 들어가기가 실패한 횟수 — 코드 칸을 흔든다.
+    @State private var joinFailures = 0
     @State private var confirmLeave = false
     /// 코드를 바꾸면 이어진 사람이 끊기므로 먼저 묻는다
     @State private var confirmNewCode = false
@@ -79,6 +81,7 @@ struct GroupScreen: View {
                     } label: {
                         LabeledContent {
                             Text("\(model.facedDayCount)일")
+                                .leeoRolling(model.facedDayCount)
                         } label: {
                             Label("함께 마주본 날", systemImage: "heart.fill")
                         }
@@ -256,9 +259,13 @@ struct GroupScreen: View {
                     .labelStyle(.iconOnly)
                     .buttonBorderShape(.capsule)
                 }
+                .leeoShake(trigger: joinFailures)
                 Button("들어가기") {
                     isCodeFocused = false
-                    run { await model.joinGroup(code: joinCode) }
+                    run {
+                        await model.joinGroup(code: joinCode)
+                        if case .failed = model.syncStatus { joinFailures += 1 }
+                    }
                 }
                 .disabled(!PairingCode.isComplete(joinCode))
             } header: {

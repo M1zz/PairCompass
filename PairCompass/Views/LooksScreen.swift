@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// 나를 바라본 기록 (Pro): every time somebody turned my way, by day.
@@ -63,6 +64,7 @@ struct LooksScreen: View {
                     .font(.headline)
                 Spacer()
                 Text("\(looks.count)번")
+                    .leeoRolling(looks.count)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(LooksPalette.heart)
             }
