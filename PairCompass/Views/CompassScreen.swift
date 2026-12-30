@@ -384,7 +384,7 @@ struct CompassScreen: View {
                 if model.isMutual, let since = model.mutualSince {
                     Text("\(Int(now.timeIntervalSince(since)))초째 마주보는 중")
                         .font(.footnote.weight(.medium))
-                        .monospacedDigit()
+                        .leeoRolling(Int(now.timeIntervalSince(since)))
                         .foregroundStyle(isColored ? .white : member.color)
                     signalButton(member)
                 } else {
@@ -520,6 +520,7 @@ struct CompassScreen: View {
 
         return VStack(spacing: 6) {
             pokeCapsule(slot: slot, name: name, color: color, remaining: remaining)
+                .leeoShake(trigger: model.pokeError, when: model.pokeError != nil)
             // A failed send used to be reported only in 그룹 탭, so the button
             // looked as if it had worked.
             if remaining == 0, let error = model.pokeError {
@@ -571,6 +572,7 @@ struct CompassScreen: View {
             .buttonStyle(.plain)
             .disabled(remaining > 0)
             .accessibilityHint("상대 폰에 지금 바라보고 있다는 알림을 보내요")
+            .leeoShake(trigger: model.pokeError, when: model.pokeError != nil)
 
             if remaining == 0, let error = model.pokeError {
                 Text(error)

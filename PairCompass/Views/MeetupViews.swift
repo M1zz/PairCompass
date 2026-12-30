@@ -65,9 +65,14 @@ struct MeetupSheet: View {
                 LabeledContent {
                     if !pro.hasPro { ProBadge() }
                 } label: {
-                    Label("약속 보내기", systemImage: "paperplane.fill")
+                    Label {
+                        Text("약속 보내기")
+                    } icon: {
+                        LeeoPhaseIcon(model.meetups.isSending ? .loading : .idle, idle: "paperplane.fill")
+                    }
                 }
             }
+            .leeoShake(trigger: model.meetups.error, when: model.meetups.error != nil)
         }
     }
 
@@ -103,6 +108,7 @@ struct MeetupSheet: View {
                         await model.allowMeetupAlarms()
                     }
                 } label: { Label("좋아요", systemImage: "checkmark.circle.fill") }
+                .leeoShake(trigger: model.meetups.error, when: model.meetups.error != nil)
                 Button(role: .destructive) { callOff(meetup) } label: { Label("어려워요", systemImage: "xmark.circle") }
             } else {
                 if meetup.state == .pending {
