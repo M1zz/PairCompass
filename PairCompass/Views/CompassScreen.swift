@@ -384,7 +384,6 @@ struct CompassScreen: View {
                 if model.isMutual, let since = model.mutualSince {
                     Text("\(Int(now.timeIntervalSince(since)))초째 마주보는 중")
                         .font(.footnote.weight(.medium))
-                        .leeoRolling(Int(now.timeIntervalSince(since)))
                         .foregroundStyle(isColored ? .white : member.color)
                     signalButton(member)
                 } else {
