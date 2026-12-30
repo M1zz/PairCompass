@@ -1,3 +1,4 @@
+import LeeoKit
 import SwiftUI
 
 /// Asked once, before any position is read or sent: the location terms, handing
@@ -46,6 +47,8 @@ struct LocationConsentScreen: View {
                 .padding(24)
                 .frame(maxWidth: .infinity)
             }
+            // 피사계 심도: 약관을 읽는 동안 동의 화면이 뒤로 물러난다 (→ LeeoCamera)
+            .leeoDepth(showsTerms)
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
                     Button { model.agreeToLocationTerms() } label: {

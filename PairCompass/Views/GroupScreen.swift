@@ -145,6 +145,8 @@ struct GroupScreen: View {
                     }
                 }
             }
+            // 피사계 심도: 시트가 뜬 동안 뒤의 설정 목록이 물러난다 (→ LeeoCamera)
+            .leeoDepth(showsInvite || showsAddGroup || showsGiftSupport || paywall != nil)
             .navigationTitle("그룹")
             .disabled(isWorking)
             .proPaywall($paywall, store: pro)
