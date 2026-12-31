@@ -1348,6 +1348,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방금 보냈어요. %lld초 뒤에 다시 보낼 수 있어요."
+          }
         }
       }
     },
@@ -1389,6 +1395,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서로 마주본 날이 %lld일이에요."
           }
         }
       }
@@ -1804,6 +1816,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
+          }
         }
       }
     },
@@ -2182,6 +2200,12 @@
               }
             }
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 %lld번 나를 바라봤어요"
+          }
         }
       }
     },
@@ -2223,6 +2247,12 @@
                 }
               }
             }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld번"
           }
         }
       }
