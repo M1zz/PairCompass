@@ -1,3 +1,15 @@
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+기록 보내기를 한 번만 물어요
+영어로 나오던 화면 글을 한국어로 고쳤어요
+
+### App Store (en)
+
+Record sharing now asks only once
+Korean screen text fixes
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
