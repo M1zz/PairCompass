@@ -13,6 +13,7 @@ private struct LeeoCards: ViewModifier {
             content
                 .leeoCelebrations(appName: PairCompassSpec.displayName)
                 .leeoSatisfactionCheck(PairCompassSpec.self)
+                .modifier(ImprovementDataAsk())
         }
     }
 }
