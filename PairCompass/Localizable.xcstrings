@@ -193,6 +193,16 @@
         }
       }
     },
+    "괜찮아요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Thanks"
+          }
+        }
+      }
+    },
     "그룹" : {
       "localizations" : {
         "en" : {
@@ -503,6 +513,16 @@
         }
       }
     },
+    "보낼게요" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send Records"
+          }
+        }
+      }
+    },
     "보냈어요 · %lld초" : {
       "localizations" : {
         "en" : {
@@ -705,6 +725,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Help Improve the App"
+          }
+        }
+      }
+    },
+    "앱을 더 좋게 만들도록 도와주실래요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Would you help make this app better?"
+          }
+        }
+      }
+    },
+    "앱을 연 날, 앱 버전 · 기기 종류 · 언어, 오류 기록을 보내요. 위치와 이름은 들어가지 않고, 그룹 화면에서 언제든 끌 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It sends the days you open the app, the app version, device type and language, and error reports. Your location and names are never included, and you can turn it off anytime on the Group screen."
           }
         }
       }
