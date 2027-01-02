@@ -12,6 +12,8 @@ private struct LeeoCards: ViewModifier {
         } else {
             content
                 .leeoCelebrations(appName: PairCompassSpec.displayName)
+                // 보낸 의견에 답장이 오면 앱을 열 때 알려 준다
+                .leeoFeedbackReplyNotice(PairCompassSpec.self)
                 .leeoSatisfactionCheck(PairCompassSpec.self)
                 .modifier(ImprovementDataAsk())
         }
